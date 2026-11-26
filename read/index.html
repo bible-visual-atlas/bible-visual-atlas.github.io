@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="按卷、章、节阅读中英文圣经，浏览配图与读后默想。"><title>整本经文 · Bible Visual Atlas</title><style>:root{color-scheme:light;--paper:#f9f6ee;--ink:#2a302b;--sub:#59615b;--rule:#cfc9b9;--green:#284c42;--gold:#805d2e;--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{background:transparent;border:1px solid var(--rule);border-radius:4px;padding:7px 13px}button:disabled{opacity:.43;cursor:default}button:not(:disabled):hover,summary:hover,a:hover{color:var(--green);background:#e8e9dd}a{color:var(--green);text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}.skip{position:absolute;transform:translateY(-150%)}.skip:focus{transform:none;background:white;z-index:2}
-.mast{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--rule);background:#f3efe4}.mastinner{max-width:1220px;margin:auto;min-height:68px;padding:12px 32px;display:flex;align-items:center;gap:19px}.wordmark{font:bold 23px/1.2 Georgia,serif;letter-spacing:-.035em}#edition{color:var(--sub);font-size:12px;border-left:1px solid var(--rule);padding-left:18px}.language{margin-left:auto;display:flex;border:1px solid #b9b9a8;border-radius:5px;overflow:hidden}.language button{border:none;border-radius:0;font-size:14px;min-height:34px}.language button[aria-pressed=true],.pager button#next:not(:disabled){background:var(--green);color:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{background:transparent;border:1px solid var(--rule);border-radius:4px;padding:7px 13px}button:disabled{opacity:.43;cursor:default}button:not(:disabled):hover,summary:hover,a:hover{color:var(--green);background:#e8e9dd}a{color:var(--green);text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}.skip{position:absolute;transform:translateY(-150%)}.skip:focus{transform:none;background:white;z-index:21}
+.pager button#next:not(:disabled){background:var(--green);color:#fff}
 main{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:204px minmax(0,750px);gap:clamp(30px,6.1vw,100px);padding:48px 32px 70px}aside{align-self:start;border-right:1px solid var(--rule);padding-right:20px}aside h2{font:600 21px var(--serif);margin:0 0 18px}.selectors{display:grid;grid-template-columns:1fr 1fr;gap:8px}.selectors label:first-child{grid-column:1/-1}label span{display:block;color:var(--sub);font-size:12px;margin:3px 0}select{width:100%;border:1px solid #bdbbab;background:#fffdf7;border-radius:3px;padding:7px 3px;min-height:38px}#pages,.samples{margin-top:24px}#pages a,.samples a{display:block;text-decoration:none;color:var(--sub);padding:4px 6px;border-left:2px solid transparent;font-size:13px}.samples h3{font:600 15px var(--serif);margin:0 0 7px}#pages a[aria-current=page]{color:var(--green);font-weight:620;border-color:var(--green);background:#e8ebdf}
-.chapter-head,.verse{scroll-margin-top:75px}.chapter-head{border-bottom:1px solid var(--rule);padding-bottom:20px}.kicker,#span,#counter{font:600 12px/1.5 var(--sans);letter-spacing:.06em;color:var(--gold)}h1{font:500 clamp(32px,4.2vw,56px)/1.17 var(--serif);margin:10px 0 8px}.chapter-head p{font-size:13px;color:var(--sub);margin:0}.segmenthead{display:flex;gap:10px;justify-content:space-between;align-items:baseline;margin:23px 0 15px}.segmenthead h2{font:600 23px/1.35 var(--serif);margin:0}#span{white-space:nowrap}.v{font:400 22px/1.9 var(--serif);margin:0 0 8px;scroll-margin-block-start:14px;overflow-wrap:anywhere}html[lang=en] .v{font-family:Georgia,serif;font-size:22px;line-height:1.65}.num{font:600 12px/1.4 var(--sans);color:var(--gold);vertical-align:.42em;padding:0 7px 0 0}.footnote{font:normal 12px/1.5 var(--sans);color:var(--sub);display:block;margin:0 0 9px}.footnote p{margin:4px 0;padding-left:10px;border-left:2px solid var(--rule)}#passage{outline:none}#status:not(:empty){background:#eee7d5;padding:8px 12px;margin-bottom:12px;font-size:14px}
+.chapter-head,.verse{scroll-margin-top:calc(var(--atlas-nav-height, 68px) + 8px)}.chapter-head{border-bottom:1px solid var(--rule);padding-bottom:20px}.kicker,#span,#counter{font:600 12px/1.5 var(--sans);letter-spacing:.06em;color:var(--gold)}h1{font:500 clamp(32px,4.2vw,56px)/1.17 var(--serif);margin:10px 0 8px}.chapter-head p{font-size:13px;color:var(--sub);margin:0}.segmenthead{display:flex;gap:10px;justify-content:space-between;align-items:baseline;margin:23px 0 15px}.segmenthead h2{font:600 23px/1.35 var(--serif);margin:0}#span{white-space:nowrap}.v{font:400 22px/1.9 var(--serif);margin:0 0 8px;scroll-margin-block-start:calc(var(--atlas-nav-height, 68px) + 8px);overflow-wrap:anywhere}html[lang=en] .v{font-family:Georgia,serif;font-size:22px;line-height:1.65}.num{font:600 12px/1.4 var(--sans);color:var(--gold);vertical-align:.42em;padding:0 7px 0 0}.footnote{font:normal 12px/1.5 var(--sans);color:var(--sub);display:block;margin:0 0 9px}.footnote p{margin:4px 0;padding-left:10px;border-left:2px solid var(--rule)}#passage{outline:none}#status:not(:empty){background:#eee7d5;padding:8px 12px;margin-bottom:12px;font-size:14px}
 #extras{margin:20px 0 0}.after{border-top:1px solid var(--rule);margin:14px 0}.after summary,.credits summary{padding:9px 0;color:var(--green);font-weight:570;font-size:14px}.after p{margin:5px 0 13px}.art{margin:6px 0 16px}.art button{border:0;padding:0;display:block;cursor:zoom-in}.art img{max-width:100%;max-height:450px;display:block}.art figcaption{color:var(--sub);font-size:14px;margin-top:8px}.quietbtn{color:var(--green);margin:4px 0}.pager{border-block:1px solid var(--rule);padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:22px}.pager button{font-size:14px;min-height:40px}.credits{margin-top:16px}.credits p,.credits a{font-size:13px;color:var(--sub)}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:10px}.dialoghead span{font:italic 18px Georgia,serif}.dialoghead button,.return{font-size:14px}dialog{max-width:min(650px,94vw);width:100%;max-height:90dvh;border:1px solid var(--rule);border-radius:6px;padding:25px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#202c27bd}dialog h2{font:500 28px var(--serif)}#quietVerses{max-height:47dvh;overflow:auto}.return{background:var(--green);color:white}#picture{max-width:min(1080px,96vw);width:auto;padding:13px}#bigArt{display:block;max-width:100%;max-height:76dvh;object-fit:contain;margin:8px auto 0}
-@media(max-width:760px){.mastinner{padding:12px 18px;min-height:58px;gap:10px}.wordmark{font-size:19px}#edition{display:none}.language button{padding:5px 10px}main{display:block;padding:15px 18px 45px}aside{border:0;border-bottom:1px solid var(--rule);padding:0 0 12px;margin:0 0 20px}aside h2{display:none}.selectors{grid-template-columns:minmax(0,2fr) minmax(54px,1fr) minmax(54px,1fr);gap:8px}.selectors label:first-child{grid-column:auto}#pages{display:none}.samples{margin-top:8px;display:flex;gap:8px;align-items:start}.samples h3{font:500 11px/24px var(--sans);white-space:nowrap;margin:0}.samples a{font-size:12px;display:inline-block;padding:2px 4px}.chapter-head{padding-bottom:14px}.v{font-size:20px}.segmenthead h2{font-size:21px}.segmenthead{margin:14px 0 12px}.pager{gap:3px}dialog{padding:17px}html[lang=en] .v{font-size:20px}}
-</style></head>
+@media(max-width:760px){main{display:block;padding:15px 18px 45px}aside{border:0;border-bottom:1px solid var(--rule);padding:0 0 12px;margin:0 0 20px}aside h2{display:none}.selectors{grid-template-columns:minmax(0,2fr) minmax(54px,1fr) minmax(54px,1fr);gap:8px}.selectors label:first-child{grid-column:auto}#pages{display:none}.samples{margin-top:8px;display:flex;gap:8px;align-items:start}.samples h3{font:500 11px/24px var(--sans);white-space:nowrap;margin:0}.samples a{font-size:12px;display:inline-block;padding:2px 4px}.chapter-head{padding-bottom:14px}.v{font-size:20px}.segmenthead h2{font-size:21px}.segmenthead{margin:14px 0 12px}.pager{gap:3px}dialog{padding:17px}html[lang=en] .v{font-size:20px}}
+</style><link rel="stylesheet" href="../atlas-nav.css"></head>
 <body><a href="#passage" class="skip" id="skip">跳到经文</a>
-<header class="mast"><div class="mastinner"><a class="wordmark" href="../" style="color:inherit;text-decoration:none">Bible Visual Atlas</a><span id="edition">整本经文 · V0.3</span><div class="language" role="group" aria-label="经文语言 / Scripture language"><button type="button" id="zh" lang="zh-CN">中文</button><button type="button" id="en" lang="en">English</button></div></div></header>
+<header id="atlas-header"><nav id="nav"></nav></header><script src="../atlas-nav.js"></script>
 <main><aside><h2 id="library">书卷目录</h2><div class="selectors"><label><span id="bookLabel">书卷</span><select id="books"></select></label><label><span id="chapterLabel">章</span><select id="chapters"></select></label><label><span id="verseLabel">节</span><select id="verses"></select></label></div>
 <nav id="pages" aria-label="本章段落"></nav><div class="samples"><h3 id="sampleTitle">配图章节</h3><div id="examples"></div></div></aside>
 <section class="reading"><div id="status" role="status"></div><header class="chapter-head"><div id="testament" class="kicker"></div><h1 id="title"></h1><p id="translation"></p></header>
@@ -60,8 +60,9 @@ function passageURL(id,ch,v=1){return urlHash({...state,book:id,chapter:ch,verse
 function labels(){
   const zh=state.lang==='zh';
   document.documentElement.lang=zh?'zh-CN':'en';
-  $('zh').setAttribute('aria-pressed',String(zh));$('en').setAttribute('aria-pressed',String(!zh));
-  const labels={edition:['整本经文 · V0.3','Scripture reader · V0.3'],library:['书卷目录','Library'],bookLabel:['书卷','Book'],chapterLabel:['章','Chapter'],verseLabel:['节','Verse'],sampleTitle:['配图章节','Illustrated'],skip:['跳到经文','Skip to passage'],sourceLabel:['译本与制作说明','Editions and artwork'],closeQuiet:['关闭','Close'],returnQuiet:['回到经文','Return to the passage'],closePicture:['关闭','Close']};
+  updateReaderNav(state);
+  try { localStorage.setItem('bva-language', state.lang); } catch {}
+  const labels={library:['书卷目录','Library'],bookLabel:['书卷','Book'],chapterLabel:['章','Chapter'],verseLabel:['节','Verse'],sampleTitle:['配图章节','Illustrated'],skip:['跳到经文','Skip to passage'],sourceLabel:['译本与制作说明','Editions and artwork'],closeQuiet:['关闭','Close'],returnQuiet:['回到经文','Return to the passage'],closePicture:['关闭','Close']};
   for(const [id,words] of Object.entries(labels))$(id).textContent=t(...words);
   if(state.book==='PSA')$('chapterLabel').textContent=t('篇','Psalm');
   $('pages').setAttribute('aria-label',t('本章段落','Passages in this chapter'));
@@ -159,23 +160,31 @@ function turn(direction){
 function anchorVerse(){
   if(!userScrolled)return state.verse;
   const rows=[...$('scripture').querySelectorAll('.verse')];
-  const top=document.querySelector('.mast').getBoundingClientRect().bottom+4;
+  const top=document.getElementById('atlas-header').getBoundingClientRect().bottom+4;
   if(!rows.length || $('scripture').getBoundingClientRect().top>top)return state.verse;
   const visible=rows.find(el=>el.getBoundingClientRect().bottom>top);
   return Number((visible||rows.at(-1)).dataset.v);
 }
-function switchLanguage(lang){
-  if(!state||state.lang===lang)return;
-  const verse=anchorVerse(),next={...state,verse,lang};let changed=false;
+function translatedPosition(position, verse, lang) {
+  const next = {...position, verse, lang};
+  let changed = false;
   // These placements follow the two editions. One-to-many boundaries use the shared row.
-  if(state.book==='ROM' && lang==='en' && state.chapter===16 && verse>=25){next.chapter=14;next.verse=verse-1;changed=true;}
-  if(state.book==='ROM' && lang==='zh' && state.chapter===14 && verse>=24){next.chapter=16;next.verse=verse+1;changed=true;}
-  if(state.book==='3JN' && lang==='en' && verse===15){next.verse=14;changed=true;}
-  if(state.book==='REV' && lang==='en' && state.chapter===12 && verse===18){next.chapter=13;next.verse=1;changed=true;}
-  if(state.book==='JHN' && lang==='zh' && state.chapter===7 && verse===53){next.chapter=8;next.verse=1;changed=true;}
+  if(position.book==='ROM' && lang==='en' && position.chapter===16 && verse>=25){next.chapter=14;next.verse=verse-1;changed=true;}
+  if(position.book==='ROM' && lang==='zh' && position.chapter===14 && verse>=24){next.chapter=16;next.verse=verse+1;changed=true;}
+  if(position.book==='3JN' && lang==='en' && verse===15){next.verse=14;changed=true;}
+  if(position.book==='REV' && lang==='en' && position.chapter===12 && verse===18){next.chapter=13;next.verse=1;changed=true;}
+  if(position.book==='JHN' && lang==='zh' && position.chapter===7 && verse===53){next.chapter=8;next.verse=1;changed=true;}
+  return { next, changed };
+}
+function switchLanguage(lang) {
+  if (!state || state.lang === lang) return;
+  const { next, changed } = translatedPosition(state, anchorVerse(), lang);
   show(next,{push:true,message:changed?(lang==='en'?'This edition numbers this passage differently.':'此处两译本分节不同，已定位到对应经文。'):''});
 }
-$('zh').onclick=()=>switchLanguage('zh');$('en').onclick=()=>switchLanguage('en');
+function updateReaderNav(position) {
+  const toggle = () => switchLanguage(position.lang === 'zh' ? 'en' : 'zh');
+  AtlasNav.update('read', position.lang, toggle, urlHash(position));
+}
 $('books').onchange=e=>go(e.target.value,1);$('chapters').onchange=e=>go(state.book,Number(e.target.value));
 $('verses').onchange=e=>go(state.book,state.chapter,Number(e.target.value));
 $('next').onclick=()=>turn(1);$('prev').onclick=()=>turn(-1);
@@ -195,5 +204,16 @@ window.addEventListener('scroll',()=>{
   },150);
 },{passive:true});
 window.addEventListener('pagehide',()=>{if(state){state.verse=anchorVerse();remember();}});
-const initial=parse(location.hash||stored());show(initial,{scroll:initial.verse!==1});
+let initial = parse(location.hash || stored());
+const entry = new URL(location.href);
+const requestedLanguage = entry.searchParams.get('lang');
+if (requestedLanguage) {
+  if (!entry.hash && ['zh', 'en'].includes(requestedLanguage) && initial.lang !== requestedLanguage) {
+    initial = translatedPosition(initial, initial.verse, requestedLanguage).next;
+  }
+  entry.searchParams.delete('lang');
+  history.replaceState(null, '', entry);
+}
+updateReaderNav(initial);
+show(initial, {scroll: initial.verse !== 1});
 </script></body></html>
