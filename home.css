@@ -1,0 +1,30 @@
+.hero-art .photo-credit {position:absolute;bottom:9px;right:11px;background:#17201dcc;color:#fff9e9;padding:2px 7px;border-radius:2px;font-size:11px}
+atlas-carousel {display:block;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--white)}
+.study-track {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.study-track::-webkit-scrollbar {display:none}
+.study-slide {flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);scroll-snap-align:start;color:inherit}
+.study-slide:focus-visible {outline-offset:-4px}
+.study-image {display:grid;place-items:center;background:#202725;height:clamp(260px,31vw,420px)}
+.study-image img {width:100%;height:100%;min-height:0;object-fit:contain}
+.study-description {align-self:center;padding:clamp(22px,4vw,60px);display:grid;justify-items:start;gap:13px}
+.study-reference,.study-open {color:#785c2d;font-size:14px}
+.study-name {font:500 clamp(25px,3vw,42px)/1.2 Georgia,"Songti SC",serif}
+.study-summary {color:#515953;font-size:16px}
+.study-open {margin-top:12px;border-bottom:1px solid #cab389}
+.study-controls,.study-paging {display:flex;align-items:center;gap:12px}
+.study-controls {border-top:1px solid var(--line);padding:8px 14px;justify-content:space-between}
+.study-controls button {min-width:42px;min-height:40px;background:transparent;border:1px solid var(--line);border-radius:3px;font-size:14px;padding:0 12px}
+.study-paging button {font-size:23px;line-height:1}
+.study-position {font:14px/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.method-list {margin:18px 0 0;border-block:1px solid var(--line)}
+.method-list .evidence {display:grid;grid-template-columns:minmax(170px,23%) 1fr;gap:18px;align-items:baseline;padding:16px 12px;border:0;border-bottom:1px solid var(--line)}
+.method-list .evidence:last-child {border:0}
+.method-list dt {display:flex;align-items:center;gap:10px;font-weight:650}
+.method-list dd {margin:0;color:#515953;max-width:80ch;font-size:15px}
+@media(max-width:700px){
+  .study-slide {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .study-image {height:auto;aspect-ratio:3/2}
+  .study-description {gap:6px;padding:16px 18px;align-self:start}
+  .study-open {margin-top:4px}
+  .method-list .evidence {grid-template-columns:1fr;gap:7px;padding:14px 0}
+}
