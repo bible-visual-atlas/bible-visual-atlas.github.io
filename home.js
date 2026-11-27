@@ -98,20 +98,17 @@ customElements.define('atlas-carousel', class extends HTMLElement {
 
 function editorialMethod() {
   const explanations = {
-    A: t('Read the passage in context. For a narrative, an instruction or a vision, record the actions, numbers and positions the text gives, together with their verses.',
-      '先读完整段落，辨明叙事、指示或异象。把经文明说的动作、数量和位置逐一标上节号，作为校图的起点。'),
-    B: t('Check maps and historical sources when drawing a setting or an object. Record the source and mark any disputed location.',
-      '描绘地貌、建筑和器物时，查考地图与历史资料，记下出处。地点若有多种说法，就在图注中标明。'),
-    C: t('Use surrounding verses to infer how figures or objects relate. Record the verses behind each inference and check that the arrangement holds across scenes.',
-      '从前后经节推敲人物、器物的相对位置。记下推断所据的经节，再用相邻场景复核空间关系。'),
-    D: t('Identify the tradition and source behind a symbolic reading. Invite a second reader to review the interpretation and record points of disagreement.',
-      '说明象征意象采用哪一种解读，并列出相应传统与出处。请另一位读者复核，把不同意见记入审阅记录。'),
-    E: t('Choose colour, light and framing where the text leaves room. Keep versioned references for recurring figures and objects, then compare each finished painting with the passage and record corrections.',
-      '经文留白处的色彩、光线和取景由画者决定。给反复出现的人物、器物留存造型、比例与版本；完成画作后对照经文审图，记下修订。')
+    A: t('Stated directly by the passage.', '经文直接说明。'),
+    B: t('Supported by external historical or geographic evidence.', '外部历史或地理证据支持。'),
+    C: t('Reasonable inference from textual context.', '经文上下文合理推断。'),
+    D: t('Interpretation, with tradition and sources to be documented.', '解释，需注明传统与出处。'),
+    E: t('Visual decisions not prescribed by the text.', '经文未规定的艺术决定。')
   };
   return `<section id="method" aria-labelledby="method-title"><div class="eyebrow">EDITORIAL METHOD</div>
     <h2 id="method-title">${t('Editorial method', '创作方法')}</h2>
-    <p class="method-intro">${t('What comes from the passage, and what does the artist bring to it? We use five labels when making and reviewing a painting.', '画里的细节从哪里来？我们用以下五类标记记录创作依据，也用它们逐项审图。')}</p>
+    <p class="method-intro">${t('Make Scripture visible, without losing its meaning.','让圣经变得可见，而不失去其原有内涵。')}</p>
+    <p class="muted">${t('A repeatable Scripture-to-visual workflow, with explicit provenance and editorial review.','可复用的经文到视觉创作流程，明确来源与审核。')}</p>
+    <h3 class="method-categories">${t('Evidence is not a ranking of belief','依据分类，不是信仰等级')}</h3>
     <dl class="method-list">${Object.entries(EVIDENCE).map(([id, label]) =>
       `<div class="evidence"><dt><span class="ev ${id}">${id}</span> ${p(label)}</dt><dd>${explanations[id]}</dd></div>`
     ).join('')}</dl></section>`;

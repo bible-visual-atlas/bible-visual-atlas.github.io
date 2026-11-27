@@ -16,7 +16,8 @@ atlas-carousel {display:block;border:1px solid var(--line);border-radius:3px;ove
 .study-controls button {min-width:42px;min-height:40px;background:transparent;border:1px solid var(--line);border-radius:3px;font-size:14px;padding:0 12px}
 .study-paging button {font-size:23px;line-height:1}
 .study-position {font:14px/1 Georgia,serif;font-variant-numeric:tabular-nums}
-.method-list {margin:18px 0 0;border-block:1px solid var(--line)}
+.method-categories {margin:22px 0 8px;font-size:20px}
+.method-list {margin:8px 0 0;border-block:1px solid var(--line)}
 .method-list .evidence {display:grid;grid-template-columns:minmax(170px,23%) 1fr;gap:18px;align-items:baseline;padding:16px 12px;border:0;border-bottom:1px solid var(--line)}
 .method-list .evidence:last-child {border:0}
 .method-list dt {display:flex;align-items:center;gap:10px;font-weight:650}
