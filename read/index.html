@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>整本经文 · Bible Visual Atlas</title>
-<meta name="description" content="按卷、章打开简体神版和 ESV 2025 的官方经文，回到展厅观看原创画作与默想。">
+<meta name="description" content="按卷、章在线阅读 ESV 2025 或打开新标点和合本简体神版，在导读章节看画、思考与默想。">
 <link rel="stylesheet" href="../atlas-nav.css"><link rel="stylesheet" href="reader.css">
 </head><body>
 <header id="atlas-header"><nav id="nav"></nav></header><script src="../atlas-nav.js"></script>
 <main>
   <h1 id="title">整本经文</h1>
-  <p id="intro">选择书卷与章节，前往出版方提供的译本页面阅读全文。</p>
+  <p id="intro">选择书卷与章节，阅读经文。</p>
   <div class="selectors">
     <label><span id="bookLabel">书卷</span><select id="book"></select></label>
     <label><span id="chapterLabel">章</span><select id="chapter"></select></label>
@@ -17,6 +17,7 @@
   <section class="opening" aria-labelledby="reference">
     <h2 id="reference"></h2>
     <div id="versions"></div>
+    <div id="embedded"></div>
   </section>
   <section id="guides" hidden><h2 id="guideTitle"></h2><div id="studies"></div></section>
   <noscript>请启用 JavaScript 选择章节，或直接打开 <a href="https://www.bible.com/zh-CN/versions/48">简体神版</a> 或 <a href="https://www.esv.org/">ESV</a>。</noscript>

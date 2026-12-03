@@ -2,396 +2,462 @@ const catalog = {
   "books": [
     {
       "id": "GEN",
+      "osis": "Gen",
       "zh": "创世记",
       "en": "Genesis",
       "chapters": 50
     },
     {
       "id": "EXO",
+      "osis": "Exod",
       "zh": "出埃及记",
       "en": "Exodus",
       "chapters": 40
     },
     {
       "id": "LEV",
+      "osis": "Lev",
       "zh": "利未记",
       "en": "Leviticus",
       "chapters": 27
     },
     {
       "id": "NUM",
+      "osis": "Num",
       "zh": "民数记",
       "en": "Numbers",
       "chapters": 36
     },
     {
       "id": "DEU",
+      "osis": "Deut",
       "zh": "申命记",
       "en": "Deuteronomy",
       "chapters": 34
     },
     {
       "id": "JOS",
+      "osis": "Josh",
       "zh": "约书亚记",
       "en": "Joshua",
       "chapters": 24
     },
     {
       "id": "JDG",
+      "osis": "Judg",
       "zh": "士师记",
       "en": "Judges",
       "chapters": 21
     },
     {
       "id": "RUT",
+      "osis": "Ruth",
       "zh": "路得记",
       "en": "Ruth",
       "chapters": 4
     },
     {
       "id": "1SA",
+      "osis": "1Sam",
       "zh": "撒母耳记上",
       "en": "1 Samuel",
       "chapters": 31
     },
     {
       "id": "2SA",
+      "osis": "2Sam",
       "zh": "撒母耳记下",
       "en": "2 Samuel",
       "chapters": 24
     },
     {
       "id": "1KI",
+      "osis": "1Kgs",
       "zh": "列王纪上",
       "en": "1 Kings",
       "chapters": 22
     },
     {
       "id": "2KI",
+      "osis": "2Kgs",
       "zh": "列王纪下",
       "en": "2 Kings",
       "chapters": 25
     },
     {
       "id": "1CH",
+      "osis": "1Chr",
       "zh": "历代志上",
       "en": "1 Chronicles",
       "chapters": 29
     },
     {
       "id": "2CH",
+      "osis": "2Chr",
       "zh": "历代志下",
       "en": "2 Chronicles",
       "chapters": 36
     },
     {
       "id": "EZR",
+      "osis": "Ezra",
       "zh": "以斯拉记",
       "en": "Ezra",
       "chapters": 10
     },
     {
       "id": "NEH",
+      "osis": "Neh",
       "zh": "尼希米记",
       "en": "Nehemiah",
       "chapters": 13
     },
     {
       "id": "EST",
+      "osis": "Esth",
       "zh": "以斯帖记",
       "en": "Esther",
       "chapters": 10
     },
     {
       "id": "JOB",
+      "osis": "Job",
       "zh": "约伯记",
       "en": "Job",
       "chapters": 42
     },
     {
       "id": "PSA",
+      "osis": "Ps",
       "zh": "诗篇",
       "en": "Psalms",
       "chapters": 150
     },
     {
       "id": "PRO",
+      "osis": "Prov",
       "zh": "箴言",
       "en": "Proverbs",
       "chapters": 31
     },
     {
       "id": "ECC",
+      "osis": "Eccl",
       "zh": "传道书",
       "en": "Ecclesiastes",
       "chapters": 12
     },
     {
       "id": "SNG",
+      "osis": "Song",
       "zh": "雅歌",
       "en": "Song of Solomon",
       "chapters": 8
     },
     {
       "id": "ISA",
+      "osis": "Isa",
       "zh": "以赛亚书",
       "en": "Isaiah",
       "chapters": 66
     },
     {
       "id": "JER",
+      "osis": "Jer",
       "zh": "耶利米书",
       "en": "Jeremiah",
       "chapters": 52
     },
     {
       "id": "LAM",
+      "osis": "Lam",
       "zh": "耶利米哀歌",
       "en": "Lamentations",
       "chapters": 5
     },
     {
       "id": "EZK",
+      "osis": "Ezek",
       "zh": "以西结书",
       "en": "Ezekiel",
       "chapters": 48
     },
     {
       "id": "DAN",
+      "osis": "Dan",
       "zh": "但以理书",
       "en": "Daniel",
       "chapters": 12
     },
     {
       "id": "HOS",
+      "osis": "Hos",
       "zh": "何西阿书",
       "en": "Hosea",
       "chapters": 14
     },
     {
       "id": "JOL",
+      "osis": "Joel",
       "zh": "约珥书",
       "en": "Joel",
       "chapters": 3
     },
     {
       "id": "AMO",
+      "osis": "Amos",
       "zh": "阿摩司书",
       "en": "Amos",
       "chapters": 9
     },
     {
       "id": "OBA",
+      "osis": "Obad",
       "zh": "俄巴底亚书",
       "en": "Obadiah",
       "chapters": 1
     },
     {
       "id": "JON",
+      "osis": "Jonah",
       "zh": "约拿书",
       "en": "Jonah",
       "chapters": 4
     },
     {
       "id": "MIC",
+      "osis": "Mic",
       "zh": "弥迦书",
       "en": "Micah",
       "chapters": 7
     },
     {
       "id": "NAM",
+      "osis": "Nah",
       "zh": "那鸿书",
       "en": "Nahum",
       "chapters": 3
     },
     {
       "id": "HAB",
+      "osis": "Hab",
       "zh": "哈巴谷书",
       "en": "Habakkuk",
       "chapters": 3
     },
     {
       "id": "ZEP",
+      "osis": "Zeph",
       "zh": "西番雅书",
       "en": "Zephaniah",
       "chapters": 3
     },
     {
       "id": "HAG",
+      "osis": "Hag",
       "zh": "哈该书",
       "en": "Haggai",
       "chapters": 2
     },
     {
       "id": "ZEC",
+      "osis": "Zech",
       "zh": "撒迦利亚书",
       "en": "Zechariah",
       "chapters": 14
     },
     {
       "id": "MAL",
+      "osis": "Mal",
       "zh": "玛拉基书",
       "en": "Malachi",
       "chapters": 4
     },
     {
       "id": "MAT",
+      "osis": "Matt",
       "zh": "马太福音",
       "en": "Matthew",
       "chapters": 28
     },
     {
       "id": "MRK",
+      "osis": "Mark",
       "zh": "马可福音",
       "en": "Mark",
       "chapters": 16
     },
     {
       "id": "LUK",
+      "osis": "Luke",
       "zh": "路加福音",
       "en": "Luke",
       "chapters": 24
     },
     {
       "id": "JHN",
+      "osis": "John",
       "zh": "约翰福音",
       "en": "John",
       "chapters": 21
     },
     {
       "id": "ACT",
+      "osis": "Acts",
       "zh": "使徒行传",
       "en": "Acts",
       "chapters": 28
     },
     {
       "id": "ROM",
+      "osis": "Rom",
       "zh": "罗马书",
       "en": "Romans",
       "chapters": 16
     },
     {
       "id": "1CO",
+      "osis": "1Cor",
       "zh": "哥林多前书",
       "en": "1 Corinthians",
       "chapters": 16
     },
     {
       "id": "2CO",
+      "osis": "2Cor",
       "zh": "哥林多后书",
       "en": "2 Corinthians",
       "chapters": 13
     },
     {
       "id": "GAL",
+      "osis": "Gal",
       "zh": "加拉太书",
       "en": "Galatians",
       "chapters": 6
     },
     {
       "id": "EPH",
+      "osis": "Eph",
       "zh": "以弗所书",
       "en": "Ephesians",
       "chapters": 6
     },
     {
       "id": "PHP",
+      "osis": "Phil",
       "zh": "腓立比书",
       "en": "Philippians",
       "chapters": 4
     },
     {
       "id": "COL",
+      "osis": "Col",
       "zh": "歌罗西书",
       "en": "Colossians",
       "chapters": 4
     },
     {
       "id": "1TH",
+      "osis": "1Thess",
       "zh": "帖撒罗尼迦前书",
       "en": "1 Thessalonians",
       "chapters": 5
     },
     {
       "id": "2TH",
+      "osis": "2Thess",
       "zh": "帖撒罗尼迦后书",
       "en": "2 Thessalonians",
       "chapters": 3
     },
     {
       "id": "1TI",
+      "osis": "1Tim",
       "zh": "提摩太前书",
       "en": "1 Timothy",
       "chapters": 6
     },
     {
       "id": "2TI",
+      "osis": "2Tim",
       "zh": "提摩太后书",
       "en": "2 Timothy",
       "chapters": 4
     },
     {
       "id": "TIT",
+      "osis": "Titus",
       "zh": "提多书",
       "en": "Titus",
       "chapters": 3
     },
     {
       "id": "PHM",
+      "osis": "Phlm",
       "zh": "腓利门书",
       "en": "Philemon",
       "chapters": 1
     },
     {
       "id": "HEB",
+      "osis": "Heb",
       "zh": "希伯来书",
       "en": "Hebrews",
       "chapters": 13
     },
     {
       "id": "JAS",
+      "osis": "Jas",
       "zh": "雅各书",
       "en": "James",
       "chapters": 5
     },
     {
       "id": "1PE",
+      "osis": "1Pet",
       "zh": "彼得前书",
       "en": "1 Peter",
       "chapters": 5
     },
     {
       "id": "2PE",
+      "osis": "2Pet",
       "zh": "彼得后书",
       "en": "2 Peter",
       "chapters": 3
     },
     {
       "id": "1JN",
+      "osis": "1John",
       "zh": "约翰一书",
       "en": "1 John",
       "chapters": 5
     },
     {
       "id": "2JN",
+      "osis": "2John",
       "zh": "约翰二书",
       "en": "2 John",
       "chapters": 1
     },
     {
       "id": "3JN",
+      "osis": "3John",
       "zh": "约翰三书",
       "en": "3 John",
       "chapters": 1
     },
     {
       "id": "JUD",
+      "osis": "Jude",
       "zh": "犹大书",
       "en": "Jude",
       "chapters": 1
     },
     {
       "id": "REV",
+      "osis": "Rev",
       "zh": "启示录",
       "en": "Revelation",
       "chapters": 22

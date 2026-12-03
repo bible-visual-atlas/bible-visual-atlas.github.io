@@ -31,7 +31,7 @@ function render() {
   document.title = ref + ' · Bible Visual Atlas';
   get('reference').textContent = ref;
   get('title').textContent = text('整本经文','Bible reader');
-  get('intro').textContent = text('选择书卷与章节，前往译本网站阅读全文。阅读后可回到展厅看画、思考与默想。','Choose a book and chapter to read on the Bible provider’s site. Return here for artwork and reflection in the guided chapters.');
+  get('intro').textContent = text('简体神版在 YouVersion 阅读，英文 ESV 2025 可在本页阅读。','Read the ESV 2025 here. The Simplified Chinese Shen edition opens on YouVersion.');
   get('bookLabel').textContent = text('书卷','Book');
   get('chapterLabel').textContent = text(book.id === 'PSA' ? '篇' : '章','Chapter');
   const groups = [books.slice(0,39),books.slice(39)].map((part,i) => {
@@ -49,14 +49,28 @@ function render() {
   const passage = book.id+'.'+chapter;
   const esvBook = book.id === 'PSA' ? 'Psalm' : book.en;
   const esvPath = esvBook.replaceAll(' ','+')+'+'+chapter;
-  const translations = [
-    [text('新标点和合本 · 简体神版','Chinese Union Version · Simplified Shen'), 'https://www.bible.com/zh-CN/bible/48/'+passage+'.CUNPSS-%E7%A5%9E'],
-    ['English Standard Version · 2025', 'https://www.esv.org/'+esvPath+'/']
-  ];
+  const chineseChapter = 'https://www.bible.com/zh-CN/bible/48/'+passage+'.CUNPSS-%E7%A5%9E';
   function link(label, url) {
     const a = element('a',label+' ↗'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; return a;
   }
-  get('versions').replaceChildren(...translations.map(([label,url])=>link(label,url)));
+  const chinese = link(text('阅读简体神版','Read in Chinese · Simplified Shen'), chineseChapter);
+  const versions = get('versions');
+  const embedded = get('embedded');
+  embedded.replaceChildren();
+  if (zh) {
+    const english = element('a','在本页读英文 ESV 2025');
+    english.href = fragment(book.id, chapter, verse, 'en');
+    versions.replaceChildren(chinese, english);
+  } else {
+    versions.replaceChildren(link('Read on ESV.org', 'https://www.esv.org/'+esvPath+'/'), chinese);
+    const frame = document.createElement('iframe');
+    const url = new URL('https://www.stepbible.org/');
+    url.searchParams.set('q', 'version=ESV|reference='+book.osis+'.'+chapter);
+    frame.src = url.href;
+    frame.title = ref+' · English Standard Version 2025 · STEP Bible';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    embedded.append(element('p', 'English Standard Version · 2025 · STEP Bible'), frame);
+  }
   if(verse>1){
     const specific = zh ? 'https://www.bible.com/zh-CN/bible/48/'+passage+'.'+verse+'.CUNPSS-%E7%A5%9E' : 'https://www.esv.org/'+esvPath+':'+verse+'/';
     get('versions').append(link(text('转到第 '+verse+' 节','Open verse '+verse), specific));
