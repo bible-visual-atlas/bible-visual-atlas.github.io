@@ -1,16 +1,16 @@
 const SOURCES = {
-  "ex": "https://ebible.org/eng-web/EXO25.htm",
-  "ex24": "https://ebible.org/eng-web/EXO24.htm",
-  "rev": "https://ebible.org/eng-web/REV04.htm",
-  "rev1": "https://ebible.org/eng-web/REV01.htm",
+  "ex": "https://www.esv.org/Exodus+25/",
+  "ex24": "https://www.esv.org/Exodus+24/",
+  "rev": "https://www.esv.org/Revelation+4/",
+  "rev1": "https://www.esv.org/Revelation+1/",
   "sinai": "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-egypt/what-is-the-sinai/",
   "sinaiGeo": "https://www.openbible.info/geo/modern/mb374b4",
   "patmos": "https://www.keybiodiversityareas.org/en/site/factsheet/1109",
   "film": "https://www.biblefilmproject.com/",
   "illustrated": "https://illustrated-bible.com/",
-  "copyright": "https://www.ebible.org/eng-web/copyright.htm",
-  "ez": "https://ebible.org/eng-web/EZK01.htm",
-  "isa": "https://ebible.org/eng-web/ISA06.htm"
+  "copyright": "https://www.crossway.org/permissions/",
+  "ez": "https://www.esv.org/Ezekiel+1/",
+  "isa": "https://www.esv.org/Isaiah+6/"
 };
 const BOOKS = {
   "ex": {
@@ -27,7 +27,7 @@ const BOOKS = {
       "en": "Instructions & sacred objects",
       "zh": "指示与圣所器物"
     },
-    "source": "https://ebible.org/eng-web/EXO25.htm",
+    "source": "https://www.esv.org/Exodus+25/",
     "place": "sinai"
   },
   "rev": {
@@ -44,7 +44,7 @@ const BOOKS = {
       "en": "Apocalyptic vision",
       "zh": "启示文学与异象"
     },
-    "source": "https://ebible.org/eng-web/REV04.htm",
+    "source": "https://www.esv.org/Revelation+4/",
     "place": "patmos"
   }
 };
@@ -86,7 +86,7 @@ const PLACES = {
       "en": "John identifies Patmos as his earthly setting in Revelation 1:9. The heavenly scene of chapter 4 has no terrestrial coordinates.",
       "zh": "启示录1:9记载约翰在拔摩岛；第4章天上宝座属于异象，不具有可在地球地图上标注的坐标。"
     },
-    "source": "https://ebible.org/eng-web/REV01.htm",
+    "source": "https://www.esv.org/Revelation+1/",
     "coords": "https://www.keybiodiversityareas.org/en/site/factsheet/1109"
   }
 };

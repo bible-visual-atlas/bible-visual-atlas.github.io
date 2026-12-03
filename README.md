@@ -1,5 +1,5 @@
 # Bible Visual Atlas · 圣经视觉图谱
 
-[公开展厅](https://bible-visual-atlas.github.io/) · [双语经文](https://bible-visual-atlas.github.io/read/) · [双章画册](https://bible-visual-atlas.github.io/folio/)
+[公开展厅](https://bible-visual-atlas.github.io/) · [逐章阅读入口](https://bible-visual-atlas.github.io/read/) · [双章画册](https://bible-visual-atlas.github.io/folio/)
 
-V0.3 收录旧约39卷、新约27卷，提供五个按章编写的导读和十一幅原创 AI 辅助绘画。译本来源为 eBible.org 的[新标点和合本](https://ebible.org/find/details.php?id=cmn-cu89s)与 [World English Bible Classic](https://ebible.org/find/details.php?id=eng-web)。
+展厅提供 66 卷、1,189 章的官方阅读入口。中文选用新标点和合本简体神版，英文选用 ESV 2025。正文由译本网站提供，展厅收录本项目的原创画作、导读和默想。
