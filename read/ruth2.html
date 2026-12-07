@@ -198,6 +198,18 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 .lineage{list-style:none;display:flex;flex-wrap:wrap;align-items:center;padding:0;gap:.35rem;color:var(--ink);font:1.1rem/1.8 var(--serif)}
 .lineage li:not(:last-child)::after{content:" →";color:var(--gold)}
 @media(max-width:700px){#bookChapters a{min-height:44px}}
+
+#parts h3{margin:1rem 0 .3rem;font:600 1rem/1.6 var(--serif);color:var(--ink)}
+#parts li>a{font:500 .9rem/1.5 var(--sans)}
+.esv-passage{margin:1em 0 1.5em;scroll-margin-top:6rem}
+.esv-passage iframe{display:block;width:100%;height:204px;border:1px solid var(--line);border-radius:3px;background:var(--paper)}
+.esv-passage>a{font:.85rem/1.7 var(--sans);color:var(--soft);text-underline-offset:.2em}
+@media(max-width:650px){
+  #parts{display:flex;flex-wrap:wrap;gap:.3rem}
+  #parts li{display:contents}
+  #parts h3{flex-basis:100%;margin:.45rem 0 .15rem}
+  #parts li>a{display:grid;place-items:center;height:auto;min-height:44px;padding:.3rem .7rem}
+}
 </style></head>
 <body><a href="#reading" id="skip" class="skip">跳到本段经文</a>
 <header id="atlas-header"><nav id="nav"></nav></header>
@@ -209,7 +221,7 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 <button type="button" id="returnToStudy" hidden></button>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-inner"><header class="panel-header"><span id="panelType" class="overline"></span><button type="button" id="closePanel"></button></header><h2 id="panelTitle"></h2><div id="panelContent"></div></div></dialog>
 <noscript>请用启用 JavaScript 的浏览器打开样章。Please enable JavaScript to read this edition.</noscript>
-<script type="application/json" id="chapter-data">{"meta":{"book":"RUT","chapter":2,"length":23,"bookLength":4,"title":["路得记 2","Ruth 2"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["跟着路得走进田间，再和她一同回家，看拿俄米先问起什么。","Follow Ruth into the field and home again. Listen for Naomi’s first questions."],"sources":[["https://www.bible.com/zh-CN/bible/48/RUT.2.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/RUT.2.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/RUT.2.NIV","NIV","NIV"]],"publisherStudy":true,"personalProof":false,"defaultLanguage":"zh","chineseEdition":"CUVS"},"passages":[{"start":1,"end":7,"title":["来到收割的人身后","Behind the reapers"],"groups":[1,2,4,5],"question":{"title":["是谁先提出到田间去？","Whose idea is it to go to the fields?"],"body":["对照路得对拿俄米的请求与仆人后来对她的描述。哪些行动是她自己作的决定？","Compare Ruth’s request to Naomi with the worker’s report. What choices has Ruth already made?"],"refs":[2,3,7]},"quiet":{"title":["留意一天的开始","The start of a working day"],"body":["停在第2节的问与答。把今天一件需要开口求助的小事带到祷告里。","Stay with the exchange in verse 2. Bring to prayer one small thing for which you need to ask help today."],"ref":[2,2]}},{"start":8,"end":16,"title":["田间的水与席上的饼","Water in the field, bread at the meal"],"groups":[8,10,11,14,15],"question":{"title":["波阿斯的话怎样改变了路得这一天？","What difference do Boaz’s words make to Ruth’s day?"],"body":["从水、饼和麦捆中各找一个细节。哪些话是当着路得说的，哪些是吩咐收割者的？","Follow the water, bread and bundles. Which words are spoken to Ruth, and which are instructions to the reapers?"],"refs":[9,14,15,16]},"quiet":{"title":["给别人留下什么","What we leave for someone else"],"body":["再读第15、16节。想一个具体做法，让别人可以领受帮助，也保有尊严。","Read verses 15–16 again. Consider one practical way to offer help while respecting the person who receives it."],"ref":[15,16]},"illustrations":[{"afterVerse":16,"plates":[{"id":"ruth-gleaning","kind":"ai-original","size":[1536,1024],"ref":[15,16],"title":["为她留下的麦穗","Grain left for her"],"alt":["收割后的田里，路得弯身拾穗，后方的收割者从怀中的麦捆抽出麦秆。","Ruth gathers fallen barley as a reaper draws stalks from a sheaf behind her."],"caption":["路得拾取落穗，收割者从麦捆中抽出一些留下。画中的衣着、面容与田间光线是创作设定，经文没有记下路得的确切年龄。","Ruth gathers what has fallen while a reaper draws stalks from a bundle. The clothing, features and light are artistic choices. Ruth’s exact age is not recorded."]}]}]},{"start":17,"end":23,"title":["把收获带回去","Bringing the harvest home"],"groups":[17,19,21,23],"question":{"title":["拿俄米先看见什么，后来才知道什么？","What does Naomi see before she knows a name?"],"body":["顺着她的问题读下去。听见波阿斯的名字之前和之后，她分别怎样说祝福的话？","Trace her questions. How does she speak blessing before, and then after, she hears Boaz’s name?"],"refs":[18,19,20]},"quiet":{"title":["说出一份具体的感谢","Give thanks for one particular kindness"],"body":["停在路得把食物交给拿俄米的那一刻。今天有什么可以带回去，与另一个人分享？","Pause as Ruth hands her food to Naomi. What could you take home today to share with someone?"],"ref":[18,18]}}],"editionInfo":{"editions":["简体和合本 · CUVS","English Standard Version · 2025"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图帮助辨认经文中的地点，配图旁注明创作方式或作品来源。","Bible Visual Atlas writes the reading guides, reflection questions, and Quiet Time prompts. Maps locate places mentioned in Scripture. Image captions identify how an illustration was made or where the artwork comes from."],"readingLinks":["https://www.biblegateway.com/passage/?search=Ruth%202&version=CUVS","https://www.esv.org/Ruth+2/"]},"headings":[],"layout":{"zh":[["p",[[1,"拿俄米的丈夫以利米勒的亲族中，有一个人名叫波阿斯，是个大财主。","1"]]],["p",[[2,"摩押女子路得对拿俄米说：容我往田间去，我蒙谁的恩，就在谁的身後拾取麦穗。拿俄米说：女儿啊，你只管去。","2"],[3,"路得就去了，来到田间，在收割的人身後拾取麦穗。他恰巧到了以利米勒本族的人波阿斯那块田里。","3"]]],["p",[[4,"波阿斯正从伯利恒来，对收割的人说：愿耶和华与你们同在！他们回答说：愿耶和华赐福与你！","4"]]],["p",[[5,"波阿斯问监管收割的仆人说：那是谁家的女子？","5"],[6,"监管收割的仆人回答说：是那摩押女子，跟随拿俄米从摩押地回来的。","6"],[7,"他说：请你容我跟着收割的人拾取打捆剩下的麦穗。他从早晨直到如今，除了在屋子里坐一会儿，常在这里。","7"]]],["p",[[8,"波阿斯对路得说：女儿啊，听我说，不要往别人田里拾取麦穗，也不要离开这里，要常与我使女们在一处。","8"],[9,"我的仆人在那块田收割，你就跟着他们去。我已经吩咐仆人不可欺负你；你若渴了，就可以到器皿那里喝仆人打来的水。","9"]]],["p",[[10,"路得就俯伏在地叩拜，对他说：我既是外邦人，怎麽蒙你的恩，这样顾恤我呢？","10"]]],["p",[[11,"波阿斯回答说：自从你丈夫死後，凡你向婆婆所行的，并你离开父母和本地，到素不认识的民中，这些事人全都告诉我了。","11"],[12,"愿耶和华照你所行的赏赐你。你来投靠耶和华─以色列神的翅膀下，愿你满得他的赏赐。","12"],[13,"路得说：我主啊，愿在你眼前蒙恩。我虽然不及你的一个使女，你还用慈爱的话安慰我的心。","13"]]],["p",[[14,"到了吃饭的时候，波阿斯对路得说：你到这里来吃饼，将饼蘸在醋里。路得就在收割的人旁边坐下；他们把烘了的穗子递给他。他吃饱了，还有馀剩的。","14"]]],["p",[[15,"他起来又拾取麦穗，波阿斯吩咐仆人说：他就是在捆中拾取麦穗，也可以容他，不可羞辱他；","15"],[16,"并要从捆里抽出些来，留在地下任他拾取，不可叱吓他。","16"]]],["p",[[17,"这样，路得在田间拾取麦穗，直到晚上，将所拾取的打了，约有一伊法大麦。","17"],[18,"他就把所拾取的带进城去给婆婆看，又把他吃饱了所剩的给了婆婆。","18"]]],["p",[[19,"婆婆问他说：你今日在哪里拾取麦穗，在哪里做工呢？愿那顾恤你的得福。路得就告诉婆婆说：我今日在一个名叫波阿斯的人那里做工。","19"],[20,"拿俄米对儿妇说：愿那人蒙耶和华赐福，因为他不断地恩待活人死人。拿俄米又说：那是我们本族的人，是一个至近的亲属。","20"]]],["p",[[21,"摩押女子路得说：他对我说：你要紧随我的仆人拾取麦穗，直等他们收完了我的庄稼。","21"],[22,"拿俄米对儿妇路得说：女儿啊，你跟着他的使女出去，不叫人遇见你在别人田间，这才为好。","22"]]],["p",[[23,"於是路得与波阿斯的使女常在一处拾取麦穗，直到收完了大麦和小麦。路得仍与婆婆同住。","23"]]]],"en":[]},"paintings":{"ruth-gleaning":"ruth-gleaning.jpg"},"scripture":{"zh":[],"en":[]}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
+<script type="application/json" id="chapter-data">{"meta":{"book":"RUT","chapter":2,"length":23,"bookLength":4,"title":["路得记 2","Ruth 2"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["跟着路得走进田间，再和她一同回家，看拿俄米先问起什么。","Follow Ruth into the field and home again. Listen for Naomi’s first questions."],"sources":[["https://www.bible.com/zh-CN/bible/48/RUT.2.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/RUT.2.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/RUT.2.NIV","NIV","NIV"]],"publisherStudy":true,"personalProof":false,"defaultLanguage":"zh","chineseEdition":"CUVS","esvOnline":true},"passages":[{"start":1,"end":7,"groups":[1,2,4,5],"question":{"title":["是谁先提出到田间去？","Whose idea is it to go to the fields?"],"body":["对照路得对拿俄米的请求与仆人后来对她的描述。哪些行动是她自己作的决定？","Compare Ruth’s request to Naomi with the worker’s report. What choices has Ruth already made?"],"refs":[2,3,7]},"quiet":{"title":["留意一天的开始","The start of a working day"],"body":["停在第2节的问与答。把今天一件需要开口求助的小事带到祷告里。","Stay with the exchange in verse 2. Bring to prayer one small thing for which you need to ask help today."],"ref":[2,2]}},{"start":8,"end":16,"groups":[8,10,11,14,15],"question":{"title":["波阿斯的话怎样改变了路得这一天？","What difference do Boaz’s words make to Ruth’s day?"],"body":["从水、饼和麦捆中各找一个细节。哪些话是当着路得说的，哪些是吩咐收割者的？","Follow the water, bread and bundles. Which words are spoken to Ruth, and which are instructions to the reapers?"],"refs":[9,14,15,16]},"quiet":{"title":["给别人留下什么","What we leave for someone else"],"body":["再读第15、16节。想一个具体做法，让别人可以领受帮助，也保有尊严。","Read verses 15–16 again. Consider one practical way to offer help while respecting the person who receives it."],"ref":[15,16]},"illustrations":[{"afterVerse":16,"plates":[{"id":"ruth-gleaning","kind":"ai-original","size":[1536,1024],"ref":[15,16],"title":["为她留下的麦穗","Grain left for her"],"alt":["收割后的田里，路得弯身拾穗，后方的收割者从怀中的麦捆抽出麦秆。","Ruth gathers fallen barley as a reaper draws stalks from a sheaf behind her."],"caption":["路得拾取落穗，收割者从麦捆中抽出一些留下。画中的衣着、面容与田间光线是创作设定，经文没有记下路得的确切年龄。","Ruth gathers what has fallen while a reaper draws stalks from a bundle. The clothing, features and light are artistic choices. Ruth’s exact age is not recorded."]}]}]},{"start":17,"end":23,"groups":[17,19,21,23],"question":{"title":["拿俄米先看见什么，后来才知道什么？","What does Naomi see before she knows a name?"],"body":["顺着她的问题读下去。听见波阿斯的名字之前和之后，她分别怎样说祝福的话？","Trace her questions. How does she speak blessing before, and then after, she hears Boaz’s name?"],"refs":[18,19,20]},"quiet":{"title":["说出一份具体的感谢","Give thanks for one particular kindness"],"body":["停在路得把食物交给拿俄米的那一刻。今天有什么可以带回去，与另一个人分享？","Pause as Ruth hands her food to Naomi. What could you take home today to share with someone?"],"ref":[18,18]}}],"editionInfo":{"editions":["简体和合本 · 图谱校读","English Standard Version · 2025"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图帮助辨认经文中的地点，配图旁注明创作方式或作品来源。","Bible Visual Atlas writes the reading guides, reflection questions, and Quiet Time prompts. Maps locate places mentioned in Scripture. Image captions identify how an illustration was made or where the artwork comes from."],"readingNote":["中文以 CUVS 为底本，人物代词、部分简体用字及章内小标题参照简体神版。","The Chinese reading text follows CUVS, with pronouns, selected simplified forms, and section headings checked against the Simplified Shen edition."],"readingLinks":["https://www.biblegateway.com/passage/?search=Ruth%202&version=CUVS","https://www.esv.org/Ruth+2/"]},"headings":[[1,"路得在波阿斯田里捡麦穗"]],"layout":{"zh":[["p",[[1,"拿俄米的丈夫以利米勒的亲族中，有一个人名叫波阿斯，是个大财主。","1"]]],["p",[[2,"摩押女子路得对拿俄米说：容我往田间去，我蒙谁的恩，就在谁的身后拾取麦穗。拿俄米说：女儿啊，你只管去。","2"],[3,"路得就去了，来到田间，在收割的人身后拾取麦穗。她恰巧到了以利米勒本族的人波阿斯那块田里。","3"]]],["p",[[4,"波阿斯正从伯利恒来，对收割的人说：愿耶和华与你们同在！他们回答说：愿耶和华赐福与你！","4"]]],["p",[[5,"波阿斯问监管收割的仆人说：那是谁家的女子？","5"],[6,"监管收割的仆人回答说：是那摩押女子，跟随拿俄米从摩押地回来的。","6"],[7,"她说：请你容我跟着收割的人拾取打捆剩下的麦穗。她从早晨直到如今，除了在屋子里坐一会儿，常在这里。","7"]]],["p",[[8,"波阿斯对路得说：女儿啊，听我说，不要往别人田里拾取麦穗，也不要离开这里，要常与我使女们在一处。","8"],[9,"我的仆人在那块田收割，你就跟着他们去。我已经吩咐仆人不可欺负你；你若渴了，就可以到器皿那里喝仆人打来的水。","9"]]],["p",[[10,"路得就俯伏在地叩拜，对他说：我既是外邦人，怎么蒙你的恩，这样顾恤我呢？","10"]]],["p",[[11,"波阿斯回答说：自从你丈夫死后，凡你向婆婆所行的，并你离开父母和本地，到素不认识的民中，这些事人全都告诉我了。","11"],[12,"愿耶和华照你所行的赏赐你。你来投靠耶和华─以色列神的翅膀下，愿你满得他的赏赐。","12"],[13,"路得说：我主啊，愿在你眼前蒙恩。我虽然不及你的一个使女，你还用慈爱的话安慰我的心。","13"]]],["p",[[14,"到了吃饭的时候，波阿斯对路得说：你到这里来吃饼，将饼蘸在醋里。路得就在收割的人旁边坐下；他们把烘了的穗子递给她。她吃饱了，还有余剩的。","14"]]],["p",[[15,"她起来又拾取麦穗，波阿斯吩咐仆人说：她就是在捆中拾取麦穗，也可以容她，不可羞辱她；","15"],[16,"并要从捆里抽出些来，留在地下任她拾取，不可叱吓她。","16"]]],["p",[[17,"这样，路得在田间拾取麦穗，直到晚上，将所拾取的打了，约有一伊法大麦。","17"],[18,"她就把所拾取的带进城去给婆婆看，又把她吃饱了所剩的给了婆婆。","18"]]],["p",[[19,"婆婆问她说：你今日在哪里拾取麦穗，在哪里做工呢？愿那顾恤你的得福。路得就告诉婆婆说：我今日在一个名叫波阿斯的人那里做工。","19"],[20,"拿俄米对儿妇说：愿那人蒙耶和华赐福，因为他不断地恩待活人死人。拿俄米又说：那是我们本族的人，是一个至近的亲属。","20"]]],["p",[[21,"摩押女子路得说：他对我说：你要紧随我的仆人拾取麦穗，直等他们收完了我的庄稼。","21"],[22,"拿俄米对儿妇路得说：女儿啊，你跟着他的使女出去，不叫人遇见你在别人田间，这才为好。","22"]]],["p",[[23,"于是路得与波阿斯的使女常在一处拾取麦穗，直到收完了大麦和小麦。路得仍与婆婆同住。","23"]]]],"en":[]},"paintings":{"ruth-gleaning":"ruth-gleaning.jpg"},"scripture":{"zh":[],"en":[]}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
 const AtlasNav = (() => {
   const root = new URL('../',location.href);
   const sections = [
@@ -278,6 +290,10 @@ function referenceBlock(book,chapter,first,last,primary){
     href=edition==='CUVS'?'https://www.biblegateway.com/passage/?'+new URLSearchParams({search:volume+' '+chapter+':'+slug,version:'CUVS'}):
       'https://www.bible.com/zh-CN/bible/48/'+book+'.'+chapter+'.'+slug+'.CUNPSS-%E7%A5%9E';
   }
+  if(meta.esvOnline && !cn){
+    const src='https://www.esv.org/crossref/'+volume+'+'+chapter+':'+slug+'/?body_font_family=Georgia&body_font_size=18&body_background_color=fffcf5&body_font_color=253a44';
+    return '<div class="esv-passage"'+(primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'')+'><iframe title="ESV · '+volume+' '+chapter+':'+numbers+'" src="'+escapeHTML(src)+'"></iframe>'+externalLink(href,'Read '+volume+' '+chapter+':'+numbers+' on ESV.org')+'</div>';
+  }
   const part=passages.find(p=>p.start===first);
   const title=primary&&part?'<h3 class="comparison-heading">'+escapeHTML(headingFor(part))+'</h3>':'';
   const anchor=primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'';
@@ -290,7 +306,7 @@ function updatePublisherStudy(){
   const readNav=document.querySelector('#nav [data-section="read"]');
   if(readNav)readNav.href=AtlasNav.readerHref(lang);
   const status=el('edition').appendChild(document.createElement('span'));
-  status.hidden=!local&&!!layout[lang]?.length;
+  status.hidden=meta.esvOnline||(!local&&!!layout[lang]?.length);
   status.textContent=proof?t('本机排版校样','Personal layout proof'):
     t('正文在出版方页面阅读','Text opens on the publisher’s site');
   const controls=el('localText');
@@ -305,7 +321,17 @@ function drawBookNavigation(){
   const chapters=el('bookChapters');
   chapters.setAttribute('aria-label',t('选择章节','Choose a chapter'));
   chapters.innerHTML=[1,2,3,4].map(ch=>'<a href="'+bookHref(ch)+'" '+(ch===meta.chapter?'aria-current="page"':'')+'>'+t('第 '+ch+' 章','Ch. '+ch)+'</a>').join('');
-  el('contentsTitle').textContent=t('路得记 · 图谱分段','Ruth · Study outline');
+  el('contentsTitle').textContent=t('本章目录','Chapter contents');
+  for(const [i,link] of [...el('parts').querySelectorAll('a')].entries()){
+    const part=passages[i];
+    link.textContent=ref(part.start,part.end);
+    const label=lang==='zh' && headings.find(([v])=>v===part.start);
+    if(label){
+      const heading=document.createElement('h3');
+      heading.textContent=label[1];
+      link.before(heading);
+    }
+  }
   const turns=el('turns');
   if(!partIndex&&meta.chapter>1)turns.insertAdjacentHTML('afterbegin','<a class="previous" href="'+bookHref(meta.chapter-1,meta.chapter===2?19:meta.chapter===3?17:14)+'">'+t('← 上一章末段','← Previous chapter')+'</a>');
   if(partIndex===passages.length-1){
@@ -317,17 +343,14 @@ function drawBookNavigation(){
   }
 }
 function bookFigure(figure){
-  if(figure.kind==='blake'){
-    const caption=t('威廉·布莱克用三人的手势和身体朝向表现告别。再读第14节，留意作者怎样分别写俄珥巴和路得。','William Blake uses gesture and posture to depict the farewell. Return to verse 14 and notice how the narrator distinguishes Orpah’s response from Ruth’s.');
-    return '<aside id="blake" data-anchor class="atlas-inset"><small class="overline">'+t('历史作品 · 彩色版画','Historical artwork · Colour print')+' · 1:14–18</small><h3>'+t('拿俄米劝两个儿妇归回','Naomi urges her daughters-in-law to return')+'</h3><p>'+caption+'</p>'+externalLink('https://data.fitzmuseum.cam.ac.uk/id/image/media-996980208',t('在菲茨威廉博物馆看原作','View at the Fitzwilliam Museum'))+' · '+externalLink('https://commons.wikimedia.org/wiki/File:1795-William-Blake-Naomi-entreating-Ruth-Orpah.jpg',t('查看数字复制','Digital reproduction'))+'</aside>';
-  }
   if(figure.kind==='family'){
     const names=t(['法勒斯','希斯仑','兰','亚米拿达','拿顺','撒门','波阿斯','俄备得','耶西','大卫'],['Perez','Hezron','Ram','Amminadab','Nahshon','Salmon','Boaz','Obed','Jesse','David']);
     return '<figure id="family" data-anchor class="atlas-inset"><figcaption><small class="overline">4:18–22</small><h3>'+t('法勒斯的后代','The descendants of Perez')+'</h3></figcaption><ol class="lineage">'+names.map(n=>'<li>'+n+'</li>').join('')+'</ol><p>'+t('按经文顺序，每个名字接着上一位所生的儿子。第17节先点出其中最后三代。','Each name follows the father named immediately before it. Verse 17 has already introduced the last three generations.')+'</p><a href="'+bookHref(1,19)+'">'+t('回读 1:19–22 · 拿俄米抵达伯利恒','Revisit 1:19–22 · Naomi arrives in Bethlehem')+'</a></figure>';
   }
   const labels=t(['犹大','伯利恒','死海','摩押','位置示意图。摩押是死海以东的地区；经文没有指明一家人住在哪座城，也没有交代归途。'],['Judah','Bethlehem','Dead Sea','Moab','Schematic map. Moab lies east of the Dead Sea. The book gives neither the family’s town in Moab nor their route.']);
-  const title=t('摩押与伯利恒','Moab and Bethlehem');
-  return '<figure id="moab-map" data-anchor class="atlas-inset"><figcaption><small class="overline">1:19</small><h3>'+title+'</h3></figcaption><svg role="img" aria-label="'+title+'" viewBox="0 0 540 210"><rect width="540" height="210" rx="5" fill="#eae1c9"/><path d="M287 0 Q296 13 287 29 T289 54" stroke="#9cbfc1" fill="none" stroke-width="3"/><path d="M283 48 Q298 42 306 55 Q309 70 301 96 L291 123 Q280 148 275 177 Q270 193 263 189 Q260 181 263 160 L269 134 Q264 119 271 104 Q278 81 279 60Z" fill="#88acb3"/><g text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#66583d"><text x="141" y="127">'+labels[0]+'</text><text x="405" y="134">'+labels[3]+'</text></g><circle cx="165" cy="58" r="5" fill="#765024"/><text x="153" y="54" text-anchor="end" font-size="18" fill="#293c3d">'+labels[1]+'</text><text x="315" y="92" font-size="14" fill="#395f68">'+labels[2]+'</text><path d="M493 48 V24 M488 31 L493 23 L498 31" fill="none" stroke="#675e49"/><text x="493" y="17" text-anchor="middle" font-size="12">N</text></svg><p>'+labels[4]+'</p><div class="anchor-links">'+verseButton(19,t('回读 1:19','Reread 1:19'))+'</div></figure>';
+  const v=figure.afterVerse;
+  const title=v===2?t('从伯利恒到摩押','From Bethlehem to Moab'):t('从摩押回伯利恒','From Moab to Bethlehem');
+  return '<figure id="moab-map" data-anchor class="atlas-inset"><figcaption><small class="overline">1:'+v+'</small><h3>'+title+'</h3></figcaption><svg role="img" aria-label="'+title+'" viewBox="0 0 540 210"><rect width="540" height="210" rx="5" fill="#eae1c9"/><path d="M287 0 Q296 13 287 29 T289 54" stroke="#9cbfc1" fill="none" stroke-width="3"/><path d="M283 48 Q298 42 306 55 Q309 70 301 96 L291 123 Q280 148 275 177 Q270 193 263 189 Q260 181 263 160 L269 134 Q264 119 271 104 Q278 81 279 60Z" fill="#88acb3"/><g text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#66583d"><text x="141" y="127">'+labels[0]+'</text><text x="405" y="134">'+labels[3]+'</text></g><circle cx="165" cy="58" r="5" fill="#765024"/><text x="153" y="54" text-anchor="end" font-size="18" fill="#293c3d">'+labels[1]+'</text><text x="315" y="92" font-size="14" fill="#395f68">'+labels[2]+'</text><path d="M493 48 V24 M488 31 L493 23 L498 31" fill="none" stroke="#675e49"/><text x="493" y="17" text-anchor="middle" font-size="12">N</text></svg><p>'+labels[4]+'</p><div class="anchor-links">'+verseButton(v,t('回读 1:','Reread 1:')+v)+'</div></figure>';
 }
 
 // Render each edition's own print blocks, keeping every note in its source text run.
@@ -449,7 +472,7 @@ function chapterText(from,to,primary=false){
   if(meta.publisherStudy && !layout[lang]?.length){
     return referenceBlock(meta.book,meta.chapter,from,to,primary);
   }
-  const titles=lang==='zh' || meta.publisherStudy ? (meta.publisherStudy?passages.map(p=>[p.start,headingFor(p)]):headings) : [];
+  const titles=lang==='zh' || meta.publisherStudy ? (meta.publisherStudy?passages.map(p=>[p.start,headingFor(p)]).filter(([,title])=>title):headings) : [];
   return publisherPassage(layout[lang],from,to,titles,primary);
 }
 function verseTarget(v){
@@ -543,7 +566,7 @@ function draw(){
     const [chinese,english]=editionInfo.readingLinks;
     const cuvs=externalLink(chinese,t('简体和合本（CUVS）','Chinese Union Version (Simplified)'));
     const esv=externalLink(english,'ESV 2025');
-    const editions=t('中文经文采用'+cuvs+'，英文对照采用 '+esv+'。','The Chinese text follows the '+cuvs+' and the English text follows the '+esv+'.');
+    const editions=editionInfo.readingNote?escapeHTML(pick(editionInfo.readingNote))+' '+cuvs+' · '+esv:t('中文经文采用'+cuvs+'，英文对照采用 '+esv+'。','The Chinese text follows the '+cuvs+' and the English text follows the '+esv+'.');
     el('sourcesContent').innerHTML='<p class="edition-line">'+editions+'</p><p>'+escapeHTML(pick(editionInfo.artCredit))+'</p>'+
       '<details class="edition-more"><summary>'+t('版本参考','Edition references')+'</summary><div>'+sources+'</div></details>'+
       (lang==='en'&&editionInfo.copyright?'<small class="edition-copyright" lang="en">'+escapeHTML(editionInfo.copyright)+'</small>':'');

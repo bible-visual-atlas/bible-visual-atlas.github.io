@@ -198,6 +198,18 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 .lineage{list-style:none;display:flex;flex-wrap:wrap;align-items:center;padding:0;gap:.35rem;color:var(--ink);font:1.1rem/1.8 var(--serif)}
 .lineage li:not(:last-child)::after{content:" →";color:var(--gold)}
 @media(max-width:700px){#bookChapters a{min-height:44px}}
+
+#parts h3{margin:1rem 0 .3rem;font:600 1rem/1.6 var(--serif);color:var(--ink)}
+#parts li>a{font:500 .9rem/1.5 var(--sans)}
+.esv-passage{margin:1em 0 1.5em;scroll-margin-top:6rem}
+.esv-passage iframe{display:block;width:100%;height:204px;border:1px solid var(--line);border-radius:3px;background:var(--paper)}
+.esv-passage>a{font:.85rem/1.7 var(--sans);color:var(--soft);text-underline-offset:.2em}
+@media(max-width:650px){
+  #parts{display:flex;flex-wrap:wrap;gap:.3rem}
+  #parts li{display:contents}
+  #parts h3{flex-basis:100%;margin:.45rem 0 .15rem}
+  #parts li>a{display:grid;place-items:center;height:auto;min-height:44px;padding:.3rem .7rem}
+}
 </style></head>
 <body><a href="#reading" id="skip" class="skip">跳到本段经文</a>
 <header id="atlas-header"><nav id="nav"></nav></header>
@@ -209,7 +221,7 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 <button type="button" id="returnToStudy" hidden></button>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-inner"><header class="panel-header"><span id="panelType" class="overline"></span><button type="button" id="closePanel"></button></header><h2 id="panelTitle"></h2><div id="panelContent"></div></div></dialog>
 <noscript>请用启用 JavaScript 的浏览器打开样章。Please enable JavaScript to read this edition.</noscript>
-<script type="application/json" id="chapter-data">{"meta":{"book":"RUT","chapter":4,"length":22,"bookLength":4,"title":["路得记 4","Ruth 4"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["从城门口的见证人读到邻舍的妇人，再听家谱怎样收束全卷。","From the witnesses at the gate to the women of the neighbourhood, listen as the book draws to its close."],"sources":[["https://www.bible.com/zh-CN/bible/48/RUT.4.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/RUT.4.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/RUT.4.NIV","NIV","NIV"]],"publisherStudy":true,"personalProof":false,"defaultLanguage":"zh","chineseEdition":"CUVS"},"passages":[{"start":1,"end":6,"title":["谁有优先赎回的权利","Who has the first claim?"],"groups":[1,3,5],"question":{"title":["为什么同一块地，先有人愿意赎，后来又让了出来？","Why does the nearer relative change his answer?"],"body":["读第4至6节。那位亲属先答应，又改变主意。波阿斯补充的责任，怎样改变了他的回答？","Read verses 4–6. The relative agrees at first, then changes his mind. What responsibility does Boaz name between those two answers?"],"refs":[4,5,6]},"quiet":{"ref":[5,6],"title":["在答应以前","Before giving an answer"],"body":["在两次回答之间停一停。想起一个正等你答复的人，你还有什么需要先听清楚？","Pause between the two answers. Think of someone awaiting your reply. What do you still need to hear clearly?"]}},{"start":7,"end":12,"title":["脱下的鞋与众人的祝福","A sandal and the witnesses’ blessing"],"groups":[7,9,11],"question":{"title":["城门口的人见证了什么，又为谁祝福？","What do the people witness, and whom do they bless?"],"body":["波阿斯两次请众人作见证。再听第11、12节，他们的回应怎样把对过去的记念带到对这个家庭的盼望里？","Boaz calls on the people as witnesses twice. How does their answer in verses 11–12 connect remembering the past with hopes for this family?"],"refs":[9,10,11,12]},"quiet":{"title":["让承诺有听见的人","Let a promise be heard"],"body":["再读第9、10节。想起自己作过的一项承诺，今天你可以用什么行动去持守？","Read verses 9–10. Recall a promise you have made. What action could honour it today?"],"ref":[9,10]}},{"start":13,"end":17,"title":["拿俄米怀中的孩子","The child in Naomi’s arms"],"groups":[13,14,16],"question":{"title":["同城的妇人如今怎样对拿俄米说话？","What do the women say to Naomi now?"],"body":["回想第一章她们认出拿俄米的那一刻。在这里，她们为什么提起路得？又是谁把孩子抱在怀里？","Recall the women recognising Naomi in chapter 1. Why do they speak about Ruth here? Who holds the child?"],"refs":[14,15,16,17]},"quiet":{"title":["在祝福里记得陪伴的人","Remember the one who stayed"],"body":["慢读第15、16节。想起曾在你身边照顾你的人，用一句具体的话为他或她感恩。","Read verses 15–16 slowly. Give thanks for one particular act of care you have received."],"ref":[15,16]}},{"start":18,"end":22,"title":["从法勒斯到大卫","From Perez to David"],"groups":[18,20,22],"question":{"title":["家谱里的哪一个名字，让你重新想起田间或城门的一幕？","Which name brings a scene from the book back to mind?"],"body":["读到波阿斯、俄备得和耶西时，可以放慢一点。这些名字怎样把一个家庭的故事带到最后的名字大卫？","Slow down at Boaz, Obed and Jesse. How do these names carry one family’s story forward to David?"],"refs":[21,22]},"quiet":{"title":["带着一个名字读完全卷","Finish the book with a name"],"body":["从这卷书选一个名字，回想这个人曾经做的一件小事。安静片刻，再回到第一章看这段故事如何开始。","Choose a name from this book and recall one small thing that person did. Pause, then return to chapter 1 to see where the story began."],"ref":[21,22]},"studyFigure":{"kind":"family","afterVerse":22}}],"editionInfo":{"editions":["简体和合本 · CUVS","English Standard Version · 2025"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图帮助辨认经文中的地点，配图旁注明创作方式或作品来源。","Bible Visual Atlas writes the reading guides, reflection questions, and Quiet Time prompts. Maps locate places mentioned in Scripture. Image captions identify how an illustration was made or where the artwork comes from."],"readingLinks":["https://www.biblegateway.com/passage/?search=Ruth%204&version=CUVS","https://www.esv.org/Ruth+4/"]},"headings":[],"layout":{"zh":[["p",[[1,"波阿斯到了城门，坐在那里，恰巧波阿斯所说的那至近的亲属经过。波阿斯说：某人哪，你来坐在这里。他就来坐下。","1"],[2,"波阿斯又从本城的长老中拣选了十人，对他们说：请你们坐在这里。他们就都坐下。","2"]]],["p",[[3,"波阿斯对那至近的亲属说：从摩押地回来的拿俄米，现在要卖我们族兄以利米勒的那块地；","3"],[4,"我想当赎那块地的是你，其次是我，以外再没有别人了。你可以在这里的人面前和我本国的长老面前说明，你若肯赎就赎，若不肯赎就告诉我。那人回答说：我肯赎。","4"]]],["p",[[5,"波阿斯说：你从拿俄米手中买这地的时候，也当娶（原文是买；10节同）死人的妻摩押女子路得，使死人在产业上存留他的名。","5"],[6,"那人说：这样我就不能赎了，恐怕於我的产业有碍。你可以赎我所当赎的，我不能赎了。","6"]]],["p",[[7,"从前，在以色列中要定夺甚麽事，或赎回，或交易，这人就脱鞋给那人。以色列人都以此为证据。","7"],[8,"那人对波阿斯说：你自己买罢！於是将鞋脱下来了。","8"]]],["p",[[9,"波阿斯对长老和众民说：你们今日作见证，凡属以利米勒和基连、玛伦的，我都从拿俄米手中置买了；","9"],[10,"又娶了玛伦的妻摩押女子路得为妻，好在死人的产业上存留他的名，免得他的名在本族本乡灭没。你们今日可以作见证。","10"]]],["p",[[11,"在城门坐着的众民和长老都说：我们作见证。愿耶和华使进你家的这女子，像建立以色列家的拉结、利亚二人一样。又愿你在以法他得亨通，在伯利恒得名声。","11"],[12,"愿耶和华从这少年女子赐你後裔，使你的家像他玛从犹大所生法勒斯的家一般。","12"]]],["p",[[13,"於是，波阿斯娶了路得为妻，与他同房。耶和华使他怀孕生了一个儿子。","13"]]],["p",[[14,"妇人们对拿俄米说：耶和华是应当称颂的！因为今日没有撇下你，使你无至近的亲属。愿这孩子在以色列中得名声。","14"],[15,"他必提起你的精神，奉养你的老，因为是爱慕你的那儿妇所生的。有这儿妇比有七个儿子还好！","15"]]],["p",[[16,"拿俄米就把孩子抱在怀中，作他的养母。","16"],[17,"邻舍的妇人说：拿俄米得孩子了！就给孩子起名叫俄备得。这俄备得是耶西的父，耶西是大卫的父。","17"]]],["p",[[18,"法勒斯的後代记在下面：法勒斯生希斯仑；","18"],[19,"希斯仑生兰；兰生亚米拿达；","19"]]],["p",[[20,"亚米拿达生拿顺；拿顺生撒门；","20"],[21,"撒门生波阿斯；波阿斯生俄备得；","21"]]],["p",[[22,"俄备得生耶西；耶西生大卫。","22"]]]],"en":[]},"paintings":{},"scripture":{"zh":[],"en":[]}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
+<script type="application/json" id="chapter-data">{"meta":{"book":"RUT","chapter":4,"length":22,"bookLength":4,"title":["路得记 4","Ruth 4"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["从城门口的见证人读到邻舍的妇人，再听家谱怎样收束全卷。","From the witnesses at the gate to the women of the neighbourhood, listen as the book draws to its close."],"sources":[["https://www.bible.com/zh-CN/bible/48/RUT.4.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/RUT.4.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/RUT.4.NIV","NIV","NIV"]],"publisherStudy":true,"personalProof":false,"defaultLanguage":"zh","chineseEdition":"CUVS","esvOnline":true},"passages":[{"start":1,"end":6,"groups":[1,3,5],"question":{"title":["为什么同一块地，先有人愿意赎，后来又让了出来？","Why does the nearer relative change his answer?"],"body":["读第4至6节。那位亲属先答应，又改变主意。波阿斯补充的责任，怎样改变了他的回答？","Read verses 4–6. The relative agrees at first, then changes his mind. What responsibility does Boaz name between those two answers?"],"refs":[4,5,6]},"quiet":{"ref":[5,6],"title":["在答应以前","Before giving an answer"],"body":["在两次回答之间停一停。想起一个正等你答复的人，你还有什么需要先听清楚？","Pause between the two answers. Think of someone awaiting your reply. What do you still need to hear clearly?"]}},{"start":7,"end":12,"groups":[7,9,11],"question":{"title":["城门口的人见证了什么，又为谁祝福？","What do the people witness, and whom do they bless?"],"body":["波阿斯两次请众人作见证。再听第11、12节，他们的回应怎样把对过去的记念带到对这个家庭的盼望里？","Boaz calls on the people as witnesses twice. How does their answer in verses 11–12 connect remembering the past with hopes for this family?"],"refs":[9,10,11,12]},"quiet":{"title":["让承诺有听见的人","Let a promise be heard"],"body":["再读第9、10节。想起自己作过的一项承诺，今天你可以用什么行动去持守？","Read verses 9–10. Recall a promise you have made. What action could honour it today?"],"ref":[9,10]}},{"start":13,"end":17,"groups":[13,14,16],"question":{"title":["同城的妇人如今怎样对拿俄米说话？","What do the women say to Naomi now?"],"body":["回想第一章她们认出拿俄米的那一刻。在这里，她们为什么提起路得？又是谁把孩子抱在怀里？","Recall the women recognising Naomi in chapter 1. Why do they speak about Ruth here? Who holds the child?"],"refs":[14,15,16,17]},"quiet":{"title":["在祝福里记得陪伴的人","Remember the one who stayed"],"body":["慢读第15、16节。想起曾在你身边照顾你的人，用一句具体的话为他或她感恩。","Read verses 15–16 slowly. Give thanks for one particular act of care you have received."],"ref":[15,16]}},{"start":18,"end":22,"groups":[18,20,22],"question":{"title":["家谱里的哪一个名字，让你重新想起田间或城门的一幕？","Which name brings a scene from the book back to mind?"],"body":["读到波阿斯、俄备得和耶西时，可以放慢一点。这些名字怎样把一个家庭的故事带到最后的名字大卫？","Slow down at Boaz, Obed and Jesse. How do these names carry one family’s story forward to David?"],"refs":[21,22]},"quiet":{"title":["带着一个名字读完全卷","Finish the book with a name"],"body":["从这卷书选一个名字，回想这个人曾经做的一件小事。安静片刻，再回到第一章看这段故事如何开始。","Choose a name from this book and recall one small thing that person did. Pause, then return to chapter 1 to see where the story began."],"ref":[21,22]},"studyFigure":{"kind":"family","afterVerse":22}}],"editionInfo":{"editions":["简体和合本 · 图谱校读","English Standard Version · 2025"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图帮助辨认经文中的地点，配图旁注明创作方式或作品来源。","Bible Visual Atlas writes the reading guides, reflection questions, and Quiet Time prompts. Maps locate places mentioned in Scripture. Image captions identify how an illustration was made or where the artwork comes from."],"readingNote":["中文以 CUVS 为底本，人物代词、部分简体用字及章内小标题参照简体神版。","The Chinese reading text follows CUVS, with pronouns, selected simplified forms, and section headings checked against the Simplified Shen edition."],"readingLinks":["https://www.biblegateway.com/passage/?search=Ruth%204&version=CUVS","https://www.esv.org/Ruth+4/"]},"headings":[[1,"波阿斯娶路得"],[13,"波阿斯和他的后代"]],"layout":{"zh":[["p",[[1,"波阿斯到了城门，坐在那里，恰巧波阿斯所说的那至近的亲属经过。波阿斯说：某人哪，你来坐在这里。他就来坐下。","1"],[2,"波阿斯又从本城的长老中拣选了十人，对他们说：请你们坐在这里。他们就都坐下。","2"]]],["p",[[3,"波阿斯对那至近的亲属说：从摩押地回来的拿俄米，现在要卖我们族兄以利米勒的那块地；","3"],[4,"我想当赎那块地的是你，其次是我，以外再没有别人了。你可以在这里的人面前和我本国的长老面前说明，你若肯赎就赎，若不肯赎就告诉我。那人回答说：我肯赎。","4"]]],["p",[[5,"波阿斯说：你从拿俄米手中买这地的时候，也当娶（原文是买；10节同）死人的妻摩押女子路得，使死人在产业上存留他的名。","5"],[6,"那人说：这样我就不能赎了，恐怕于我的产业有碍。你可以赎我所当赎的，我不能赎了。","6"]]],["p",[[7,"从前，在以色列中要定夺什么事，或赎回，或交易，这人就脱鞋给那人。以色列人都以此为证据。","7"],[8,"那人对波阿斯说：你自己买罢！于是将鞋脱下来了。","8"]]],["p",[[9,"波阿斯对长老和众民说：你们今日作见证，凡属以利米勒和基连、玛伦的，我都从拿俄米手中置买了；","9"],[10,"又娶了玛伦的妻摩押女子路得为妻，好在死人的产业上存留他的名，免得他的名在本族本乡灭没。你们今日可以作见证。","10"]]],["p",[[11,"在城门坐着的众民和长老都说：我们作见证。愿耶和华使进你家的这女子，像建立以色列家的拉结、利亚二人一样。又愿你在以法他得亨通，在伯利恒得名声。","11"],[12,"愿耶和华从这少年女子赐你后裔，使你的家像她玛从犹大所生法勒斯的家一般。","12"]]],["p",[[13,"于是，波阿斯娶了路得为妻，与她同房。耶和华使她怀孕生了一个儿子。","13"]]],["p",[[14,"妇人们对拿俄米说：耶和华是应当称颂的！因为今日没有撇下你，使你无至近的亲属。愿这孩子在以色列中得名声。","14"],[15,"他必提起你的精神，奉养你的老，因为是爱慕你的那儿妇所生的。有这儿妇比有七个儿子还好！","15"]]],["p",[[16,"拿俄米就把孩子抱在怀中，作他的养母。","16"],[17,"邻舍的妇人说：拿俄米得孩子了！就给孩子起名叫俄备得。这俄备得是耶西的父，耶西是大卫的父。","17"]]],["p",[[18,"法勒斯的后代记在下面：法勒斯生希斯仑；","18"],[19,"希斯仑生兰；兰生亚米拿达；","19"]]],["p",[[20,"亚米拿达生拿顺；拿顺生撒门；","20"],[21,"撒门生波阿斯；波阿斯生俄备得；","21"]]],["p",[[22,"俄备得生耶西；耶西生大卫。","22"]]]],"en":[]},"paintings":{},"scripture":{"zh":[],"en":[]}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
 const AtlasNav = (() => {
   const root = new URL('../',location.href);
   const sections = [
@@ -278,6 +290,10 @@ function referenceBlock(book,chapter,first,last,primary){
     href=edition==='CUVS'?'https://www.biblegateway.com/passage/?'+new URLSearchParams({search:volume+' '+chapter+':'+slug,version:'CUVS'}):
       'https://www.bible.com/zh-CN/bible/48/'+book+'.'+chapter+'.'+slug+'.CUNPSS-%E7%A5%9E';
   }
+  if(meta.esvOnline && !cn){
+    const src='https://www.esv.org/crossref/'+volume+'+'+chapter+':'+slug+'/?body_font_family=Georgia&body_font_size=18&body_background_color=fffcf5&body_font_color=253a44';
+    return '<div class="esv-passage"'+(primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'')+'><iframe title="ESV · '+volume+' '+chapter+':'+numbers+'" src="'+escapeHTML(src)+'"></iframe>'+externalLink(href,'Read '+volume+' '+chapter+':'+numbers+' on ESV.org')+'</div>';
+  }
   const part=passages.find(p=>p.start===first);
   const title=primary&&part?'<h3 class="comparison-heading">'+escapeHTML(headingFor(part))+'</h3>':'';
   const anchor=primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'';
@@ -290,7 +306,7 @@ function updatePublisherStudy(){
   const readNav=document.querySelector('#nav [data-section="read"]');
   if(readNav)readNav.href=AtlasNav.readerHref(lang);
   const status=el('edition').appendChild(document.createElement('span'));
-  status.hidden=!local&&!!layout[lang]?.length;
+  status.hidden=meta.esvOnline||(!local&&!!layout[lang]?.length);
   status.textContent=proof?t('本机排版校样','Personal layout proof'):
     t('正文在出版方页面阅读','Text opens on the publisher’s site');
   const controls=el('localText');
@@ -305,7 +321,17 @@ function drawBookNavigation(){
   const chapters=el('bookChapters');
   chapters.setAttribute('aria-label',t('选择章节','Choose a chapter'));
   chapters.innerHTML=[1,2,3,4].map(ch=>'<a href="'+bookHref(ch)+'" '+(ch===meta.chapter?'aria-current="page"':'')+'>'+t('第 '+ch+' 章','Ch. '+ch)+'</a>').join('');
-  el('contentsTitle').textContent=t('路得记 · 图谱分段','Ruth · Study outline');
+  el('contentsTitle').textContent=t('本章目录','Chapter contents');
+  for(const [i,link] of [...el('parts').querySelectorAll('a')].entries()){
+    const part=passages[i];
+    link.textContent=ref(part.start,part.end);
+    const label=lang==='zh' && headings.find(([v])=>v===part.start);
+    if(label){
+      const heading=document.createElement('h3');
+      heading.textContent=label[1];
+      link.before(heading);
+    }
+  }
   const turns=el('turns');
   if(!partIndex&&meta.chapter>1)turns.insertAdjacentHTML('afterbegin','<a class="previous" href="'+bookHref(meta.chapter-1,meta.chapter===2?19:meta.chapter===3?17:14)+'">'+t('← 上一章末段','← Previous chapter')+'</a>');
   if(partIndex===passages.length-1){
@@ -317,17 +343,14 @@ function drawBookNavigation(){
   }
 }
 function bookFigure(figure){
-  if(figure.kind==='blake'){
-    const caption=t('威廉·布莱克用三人的手势和身体朝向表现告别。再读第14节，留意作者怎样分别写俄珥巴和路得。','William Blake uses gesture and posture to depict the farewell. Return to verse 14 and notice how the narrator distinguishes Orpah’s response from Ruth’s.');
-    return '<aside id="blake" data-anchor class="atlas-inset"><small class="overline">'+t('历史作品 · 彩色版画','Historical artwork · Colour print')+' · 1:14–18</small><h3>'+t('拿俄米劝两个儿妇归回','Naomi urges her daughters-in-law to return')+'</h3><p>'+caption+'</p>'+externalLink('https://data.fitzmuseum.cam.ac.uk/id/image/media-996980208',t('在菲茨威廉博物馆看原作','View at the Fitzwilliam Museum'))+' · '+externalLink('https://commons.wikimedia.org/wiki/File:1795-William-Blake-Naomi-entreating-Ruth-Orpah.jpg',t('查看数字复制','Digital reproduction'))+'</aside>';
-  }
   if(figure.kind==='family'){
     const names=t(['法勒斯','希斯仑','兰','亚米拿达','拿顺','撒门','波阿斯','俄备得','耶西','大卫'],['Perez','Hezron','Ram','Amminadab','Nahshon','Salmon','Boaz','Obed','Jesse','David']);
     return '<figure id="family" data-anchor class="atlas-inset"><figcaption><small class="overline">4:18–22</small><h3>'+t('法勒斯的后代','The descendants of Perez')+'</h3></figcaption><ol class="lineage">'+names.map(n=>'<li>'+n+'</li>').join('')+'</ol><p>'+t('按经文顺序，每个名字接着上一位所生的儿子。第17节先点出其中最后三代。','Each name follows the father named immediately before it. Verse 17 has already introduced the last three generations.')+'</p><a href="'+bookHref(1,19)+'">'+t('回读 1:19–22 · 拿俄米抵达伯利恒','Revisit 1:19–22 · Naomi arrives in Bethlehem')+'</a></figure>';
   }
   const labels=t(['犹大','伯利恒','死海','摩押','位置示意图。摩押是死海以东的地区；经文没有指明一家人住在哪座城，也没有交代归途。'],['Judah','Bethlehem','Dead Sea','Moab','Schematic map. Moab lies east of the Dead Sea. The book gives neither the family’s town in Moab nor their route.']);
-  const title=t('摩押与伯利恒','Moab and Bethlehem');
-  return '<figure id="moab-map" data-anchor class="atlas-inset"><figcaption><small class="overline">1:19</small><h3>'+title+'</h3></figcaption><svg role="img" aria-label="'+title+'" viewBox="0 0 540 210"><rect width="540" height="210" rx="5" fill="#eae1c9"/><path d="M287 0 Q296 13 287 29 T289 54" stroke="#9cbfc1" fill="none" stroke-width="3"/><path d="M283 48 Q298 42 306 55 Q309 70 301 96 L291 123 Q280 148 275 177 Q270 193 263 189 Q260 181 263 160 L269 134 Q264 119 271 104 Q278 81 279 60Z" fill="#88acb3"/><g text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#66583d"><text x="141" y="127">'+labels[0]+'</text><text x="405" y="134">'+labels[3]+'</text></g><circle cx="165" cy="58" r="5" fill="#765024"/><text x="153" y="54" text-anchor="end" font-size="18" fill="#293c3d">'+labels[1]+'</text><text x="315" y="92" font-size="14" fill="#395f68">'+labels[2]+'</text><path d="M493 48 V24 M488 31 L493 23 L498 31" fill="none" stroke="#675e49"/><text x="493" y="17" text-anchor="middle" font-size="12">N</text></svg><p>'+labels[4]+'</p><div class="anchor-links">'+verseButton(19,t('回读 1:19','Reread 1:19'))+'</div></figure>';
+  const v=figure.afterVerse;
+  const title=v===2?t('从伯利恒到摩押','From Bethlehem to Moab'):t('从摩押回伯利恒','From Moab to Bethlehem');
+  return '<figure id="moab-map" data-anchor class="atlas-inset"><figcaption><small class="overline">1:'+v+'</small><h3>'+title+'</h3></figcaption><svg role="img" aria-label="'+title+'" viewBox="0 0 540 210"><rect width="540" height="210" rx="5" fill="#eae1c9"/><path d="M287 0 Q296 13 287 29 T289 54" stroke="#9cbfc1" fill="none" stroke-width="3"/><path d="M283 48 Q298 42 306 55 Q309 70 301 96 L291 123 Q280 148 275 177 Q270 193 263 189 Q260 181 263 160 L269 134 Q264 119 271 104 Q278 81 279 60Z" fill="#88acb3"/><g text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#66583d"><text x="141" y="127">'+labels[0]+'</text><text x="405" y="134">'+labels[3]+'</text></g><circle cx="165" cy="58" r="5" fill="#765024"/><text x="153" y="54" text-anchor="end" font-size="18" fill="#293c3d">'+labels[1]+'</text><text x="315" y="92" font-size="14" fill="#395f68">'+labels[2]+'</text><path d="M493 48 V24 M488 31 L493 23 L498 31" fill="none" stroke="#675e49"/><text x="493" y="17" text-anchor="middle" font-size="12">N</text></svg><p>'+labels[4]+'</p><div class="anchor-links">'+verseButton(v,t('回读 1:','Reread 1:')+v)+'</div></figure>';
 }
 
 // Render each edition's own print blocks, keeping every note in its source text run.
@@ -449,7 +472,7 @@ function chapterText(from,to,primary=false){
   if(meta.publisherStudy && !layout[lang]?.length){
     return referenceBlock(meta.book,meta.chapter,from,to,primary);
   }
-  const titles=lang==='zh' || meta.publisherStudy ? (meta.publisherStudy?passages.map(p=>[p.start,headingFor(p)]):headings) : [];
+  const titles=lang==='zh' || meta.publisherStudy ? (meta.publisherStudy?passages.map(p=>[p.start,headingFor(p)]).filter(([,title])=>title):headings) : [];
   return publisherPassage(layout[lang],from,to,titles,primary);
 }
 function verseTarget(v){
@@ -543,7 +566,7 @@ function draw(){
     const [chinese,english]=editionInfo.readingLinks;
     const cuvs=externalLink(chinese,t('简体和合本（CUVS）','Chinese Union Version (Simplified)'));
     const esv=externalLink(english,'ESV 2025');
-    const editions=t('中文经文采用'+cuvs+'，英文对照采用 '+esv+'。','The Chinese text follows the '+cuvs+' and the English text follows the '+esv+'.');
+    const editions=editionInfo.readingNote?escapeHTML(pick(editionInfo.readingNote))+' '+cuvs+' · '+esv:t('中文经文采用'+cuvs+'，英文对照采用 '+esv+'。','The Chinese text follows the '+cuvs+' and the English text follows the '+esv+'.');
     el('sourcesContent').innerHTML='<p class="edition-line">'+editions+'</p><p>'+escapeHTML(pick(editionInfo.artCredit))+'</p>'+
       '<details class="edition-more"><summary>'+t('版本参考','Edition references')+'</summary><div>'+sources+'</div></details>'+
       (lang==='en'&&editionInfo.copyright?'<small class="edition-copyright" lang="en">'+escapeHTML(editionInfo.copyright)+'</small>':'');
