@@ -19,6 +19,12 @@ function render() {
   const lang = (language || initialLanguage) === 'en' ? 'en' : 'zh';
   const zh = lang === 'zh';
   const text = (chinese, english) => zh ? chinese : english;
+  if(book.id==='RUT'){
+    const study=new URL('ruth'+chapter+'.html',location.href);
+    study.hash=fragment('RUT',chapter,Math.min(verse,[22,23,18,22][chapter-1]),lang);
+    location.replace(study.href);
+    return;
+  }
   if(book.id==='JHN' && chapter===20){
     const study=new URL('john20.html',location.href);
     study.hash=fragment('JHN',20,Math.min(verse,31),lang);
@@ -37,7 +43,10 @@ function render() {
   document.title = ref + ' · Bible Visual Atlas';
   get('reference').textContent = ref;
   get('title').textContent = text('整本经文','Bible reader');
-  get('intro').textContent = text('选择书卷与章节，前往译本网站阅读全文。阅读后可回到展厅看画、思考与默想。','Choose a book and chapter to read on the Bible provider’s site. Return here for artwork and reflection in the guided chapters.');
+  get('intro').textContent = text('选择书卷与章节，或直接进入下方的图谱导读。','Choose a book and chapter or open an illustrated study below.');
+  const ruth=get('ruth');
+  ruth.href=fragment('RUT',1,1,lang);
+  ruth.textContent=text('路得记 · 全卷四章','Ruth · All four chapters');
   const sample=get('sample');
   sample.href=fragment('JHN',20,1,lang);
   sample.textContent=text('约翰福音 20 · 视觉图谱样章','John 20 · Illustrated chapter study');

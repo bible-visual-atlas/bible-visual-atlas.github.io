@@ -19,3 +19,5 @@ article h3{font-size:1.4rem;margin:0 0 12px}article img{display:block;width:100%
 @media(max-width:450px){main{padding-inline:16px}.selectors{gap:10px}#book{max-width:60vw}#versions a{width:100%}}
 
 #sample{color:#775624;font-weight:600;text-underline-offset:.23em}
+
+.study-links{display:flex;flex-wrap:wrap;gap:.5em 1.5em}.study-links a{color:#775624;font-weight:600;text-underline-offset:.23em}
