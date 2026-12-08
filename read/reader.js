@@ -19,6 +19,12 @@ function render() {
   const lang = (language || initialLanguage) === 'en' ? 'en' : 'zh';
   const zh = lang === 'zh';
   const text = (chinese, english) => zh ? chinese : english;
+  if(book.id==='1SA'){
+    const study=new URL('1samuel'+chapter+'.html',location.href);
+    study.hash=fragment(book.id,chapter,verse,lang);
+    location.replace(study.href);
+    return;
+  }
   if(book.id==='RUT'){
     const study=new URL('ruth'+chapter+'.html',location.href);
     study.hash=fragment('RUT',chapter,Math.min(verse,[22,23,18,22][chapter-1]),lang);
@@ -47,6 +53,11 @@ function render() {
   const ruth=get('ruth');
   ruth.href=fragment('RUT',1,1,lang);
   ruth.textContent=text('路得记 · 全卷四章','Ruth · All four chapters');
+  const samuel=get('samuel');
+  if(samuel){
+    samuel.href=fragment('1SA',1,1,lang);
+    samuel.textContent=text('撒母耳记上 · 全卷31章','1 Samuel · All 31 chapters');
+  }
   const sample=get('sample');
   sample.href=fragment('JHN',20,1,lang);
   sample.textContent=text('约翰福音 20 · 视觉图谱样章','John 20 · Illustrated chapter study');
