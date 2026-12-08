@@ -214,18 +214,38 @@ figure.samuel-map{margin:1.5em 0;padding:clamp(14px,3vw,24px);background:#f1ebdd
 .samuel-map text{font:15px var(--sans);text-anchor:middle;fill:#283b42}.samuel-map circle{fill:#785828}
 .samuel-map .contour,.samuel-map .travel,.samuel-map .arrow{fill:none;stroke:#aaa183;stroke-width:2}
 .samuel-map .travel,.samuel-map .arrow{stroke:#89653d}.samuel-map .travel{stroke-dasharray:5 4}.samuel-map p{font:.95rem/1.7 var(--sans)}
+#visualIndex{margin:0 0 1.1rem;border-block:1px solid var(--line);font:.94rem/1.45 var(--sans)}
+#visualIndex summary{padding:.75rem 0;color:var(--ink);cursor:pointer;font-weight:650}
+#visualIndex ul{list-style:none;margin:0;padding:0 0 .5rem;max-height:44vh;overflow:auto}
+#visualIndex li a{display:block;padding:.45rem .25rem;color:var(--ink);text-decoration:none}
+#visualIndex li a:hover,#visualIndex li a:focus-visible{text-decoration:underline}
+#visualIndex small{display:block;font-size:.75rem;color:#675737}
+.companion-art button{display:flex;align-items:center;gap:.75rem;margin:.7rem 0;padding:.3rem .7rem .3rem .3rem;text-align:left}
+.companion-art img{width:52px;height:58px;object-fit:contain;background:#e7e1d4}
+.companion-art strong{display:block}.companion-art button,.detail-choices button,.map-legend button{font:inherit;border:1px solid #998e77;background:#fffaf1;color:#223b42;cursor:pointer;border-radius:3px}
+.detail-choices,.map-legend{display:flex;flex-wrap:wrap;gap:.45rem}.map-legend{margin:.75rem 0}
+.detail-choices button,.map-legend button{padding:.48rem .72rem;min-height:44px;font:.9rem/1.25 var(--sans)}
+.detail-choices [aria-pressed="true"],.map-legend [aria-pressed="true"],.map-canvas [aria-pressed="true"]{background:#183641;color:#fff9ed}
+.detail-tools h3{margin:.6rem 0}.detail-tools{margin-bottom:.7rem}.detail-crop{position:relative;overflow:hidden;width:100%;height:clamp(210px,37vh,420px);background:#eae3d8}
+.detail-crop img{position:absolute;width:240%;height:240%;max-width:none;max-height:none;object-fit:cover}.detail-note p{margin-bottom:0}
+#panel [hidden]{display:none!important}.companion-art button:focus-visible,.map-canvas button:focus-visible,.detail-choices button:focus-visible,.map-legend button:focus-visible{outline:3px solid #a96e26;outline-offset:2px}
+.map-canvas{position:relative;height:clamp(150px,24vw,235px);background:#eae4d3;overflow:hidden;border:1px solid #bcb193}
+.samuel-map .map-canvas svg{height:100%;max-height:none}
+.map-canvas button{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:2px solid #314d52;background:#fffaf0;color:#233d42;cursor:pointer;font:bold 1rem var(--sans)}
+.map-readout{border-left:3px solid #92713e;padding:.45rem .85rem;background:#faf6ec}.map-readout p{margin:.3rem 0}
+.samuel-map .map-note{font-size:.8rem;color:#615c50;margin-bottom:0}
 </style></head>
 <body><a href="#reading" id="skip" class="skip">跳到本段经文</a>
 <header id="atlas-header"><nav id="nav"></nav></header>
 <div class="chapter-banner"><div class="banner-inner"><div><p class="overline" id="bookContext"></p><h1 id="chapterTitle"></h1><p id="chapterLead"></p></div><p class="edition" id="edition"></p></div></div>
-<main class="layout"><aside class="contents"><nav id="contents" aria-labelledby="contentsTitle"><h2 class="overline" id="contentsTitle"></h2><nav id="bookChapters" aria-label="选择章节"></nav><ol id="parts"></ol><button type="button" id="wholePoem" data-open="poem" hidden></button></nav></aside>
+<main class="layout"><aside class="contents"><nav id="contents" aria-labelledby="contentsTitle"><h2 class="overline" id="contentsTitle"></h2><nav id="bookChapters" aria-label="选择章节"></nav><details id="visualIndex"><summary></summary><ul></ul></details><ol id="parts"></ol><button type="button" id="wholePoem" data-open="poem" hidden></button></nav></aside>
 <article id="reading" tabindex="-1"><header class="pass-head"><div class="pass-meta"><span id="ref"></span><span id="count"></span></div></header>
 <div id="verses"></div><section id="after"></section><nav class="turns" id="turns"></nav>
 <details id="sources" class="sources"><summary id="sourcesTitle"></summary><div id="sourcesContent"></div></details></article></main>
 <button type="button" id="returnToStudy" hidden></button>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-inner"><header class="panel-header"><span id="panelType" class="overline"></span><button type="button" id="closePanel"></button></header><h2 id="panelTitle"></h2><div id="panelContent"></div></div></dialog>
 <noscript>请用启用 JavaScript 的浏览器打开样章。Please enable JavaScript to read this edition.</noscript>
-<script type="application/json" id="chapter-data">{"meta":{"book":"1SA","bookLength":31,"chapter":9,"length":27,"title":["撒母耳记上 9","1 Samuel 9"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["一趟寻驴的路，带扫罗来到一场为他留了席位的筵席。","A search for lost donkeys leads Saul to a meal where a place has been kept for him."],"publisherStudy":true,"esvOnline":true,"chineseEdition":"CUVS","defaultLanguage":"zh","esvBook":{"name":"1 Samuel","number":"09"},"englishHeadings":[],"sources":[["https://www.bible.com/zh-CN/bible/48/1SA.9.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/1SA.9.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/1SA.9.NIV","NIV","NIV"]],"previousStart":1},"passages":[{"start":1,"end":24,"question":{"title":["扫罗原为找什么出门？仆人的哪一个建议把他带到撒母耳面前？","What sets Saul out on the road, and which suggestion brings him to Samuel?"],"body":["",""],"refs":[3,6,19,20]},"quiet":{"title":["重读 9:6","Reread 9:6"],"ref":[6,6],"body":["想起一次你从同行者那里听到的好建议。你今天愿意听谁说完？","Recall good advice from a travelling companion. Whom will you hear out today?"],"chosenPrompt":["在你选的这一节停一停。哪个词或动作值得再读一次？","Stay with this verse. Which word or action would you like to read again?"]}},{"start":25,"end":27,"question":{"title":["离城前，撒母耳让仆人怎样做，又请扫罗为什么停步？","What does Samuel ask the servant to do, and why does he ask Saul to stop?"],"body":["",""],"refs":[26,27]},"quiet":{"title":["重读 9:27","Reread 9:27"],"ref":[27,27],"body":["读完最后一句，先别急着翻章。在出门赶路之前留一点倾听的时间。","Stay with the last sentence before turning the page. Make space to listen before setting off."],"chosenPrompt":["在你选的这一节停一停。哪个词或动作值得再读一次？","Stay with this verse. Which word or action would you like to read again?"]}}],"editionInfo":{"editions":["简体和合本 · CUVS 校读","English Standard Version · Logos online reader"],"readingLinks":["https://www.biblegateway.com/passage/?search=1%20Samuel%209&version=CUVS","https://www.esv.org/1+Samuel+9/"],"readingNote":["中文以 CUVS 为底本，常用异体字和已核对的女性代词采用简体写法。章内小标题参照简体神版，译注随原句显示。","The Chinese text follows CUVS, with selected character forms and verified feminine pronouns modernized. Chinese headings follow the Simplified Shen edition. Translation notes stay with their phrases."],"artCredit":["思考题与 Quiet Time 由《圣经视觉图谱》编写。地图是经文地点示意，馆藏图像在画旁注明作者和来源。","Bible Visual Atlas provides the questions and Quiet Time prompts. Maps are schematic. Museum images are credited beside the work."]},"headings":[[1,"扫罗见撒母耳"],[25,"撒母耳膏扫罗作王"]],"layout":{"zh":[["p",[[1,"有一个便雅悯人，名叫基士，是便雅悯人亚斐亚的玄孙，比歌拉的曾孙，洗罗的孙子，亚别的儿子，是个大能的勇士\u003csmall class=\"cuvs-note\" role=\"note\">（或译：大财主）\u003c/small>。","1"],[2,"他有一个儿子，名叫扫罗，又健壮、又俊美，在以色列人中没有一个能比他的；身体比众民高过一头。","2"]]],["p",[[3,"扫罗的父亲基士丢了几头驴，他就吩咐儿子扫罗说：你带一个仆人去寻找驴。","3"],[4,"扫罗就走过以法莲山地，又过沙利沙地，都没有找着；又过沙琳地，驴也不在那里；又过便雅悯地，还没有找着。","4"]]],["p",[[5,"到了苏弗地，扫罗对跟随他的仆人说：我们不如回去，恐怕我父亲不为驴挂心，反为我们担忧。","5"],[6,"仆人说：这城里有一位神人，是众人所尊重的，凡他所说的全都应验。我们不如往他那里去，或者他能将我们当走的路指示我们。","6"],[7,"扫罗对仆人说：我们若去，有甚么可以送那人呢？我们囊中的食物都吃尽了，也没有礼物可以送那神人，我们还有甚么没有？","7"],[8,"仆人回答扫罗说：我手里有银子一舍客勒的四分之一，可以送那神人，请他指示我们当走的路。","8"],[9,"（从前以色列中，若有人去问神，就说：我们问先见去罢！现在称为先知的，从前称为先见。）","9"],[10,"扫罗对仆人说：你说的是，我们可以去。于是他们往神人所住的城里去了。","10"]]],["p",[[11,"他们上坡要进城，就遇见几个少年女子出来打水，问她们说：先见在这里没有？","11"],[12,"女子回答说：在这里，他在你们前面。快去罢！他今日正到城里，因为今日百姓要在邱坛献祭。","12"],[13,"在他还没有上邱坛吃祭物之先，你们一进城必遇见他；因他未到，百姓不能吃，必等他先祝祭，然后请的客才吃。现在你们上去，这时候必遇见他。","13"],[14,"二人就上去；将进城的时候，撒母耳正迎着他们来，要上邱坛去。","14"]]],["p",[[15,"扫罗未到的前一日，耶和华已经指示撒母耳说：","15"],[16,"明日这时候，我必使一个人从便雅悯地到你这里来，你要膏他作我民以色列的君。他必救我民脱离非利士人的手；因我民的哀声上达于我，我就眷顾他们。","16"],[17,"撒母耳看见扫罗的时候，耶和华对他说：看哪，这人就是我对你所说的，他必治理我的民。","17"],[18,"扫罗在城门里走到撒母耳跟前，说：请告诉我，先见的寓所在哪里？","18"],[19,"撒母耳回答说：我就是先见。你在我前面上邱坛去，因为你们今日必与我同席；明日早晨我送你去，将你心里的事都告诉你。","19"],[20,"至于你前三日所丢的那几头驴，你心里不必挂念，已经找着了。以色列众人所仰慕的是谁呢？不是仰慕你和你父的全家么？","20"],[21,"扫罗说：我不是以色列支派中至小的便雅悯人么？我家不是便雅悯支派中至小的家么？你为何对我说这样的话呢？","21"]]],["p",[[22,"撒母耳领扫罗和他仆人进了客堂，使他们在请来的客中坐首位；客约有三十个人。","22"],[23,"撒母耳对厨役说：我交给你收存的那一分祭肉现在可以拿来。","23"],[24,"厨役就把收存的腿拿来，摆在扫罗面前，撒母耳说：这是所留下的，放在你面前。吃罢！因我请百姓的时候，特意为你存留这肉到此时。当日，扫罗就与撒母耳同席。","24"]]],["p",[[25,"众人从邱坛下来进城，撒母耳和扫罗在房顶上说话。","25"],[26,"次日清早起来，黎明的时候，扫罗在房顶上。撒母耳呼叫他说：起来罢，我好送你回去。扫罗就起来，和撒母耳一同出去。","26"],[27,"二人下到城角，撒母耳对扫罗说：要吩咐仆人先走（仆人就先走了）；你且站在这里，等我将神的话传与你听。","27"]]]],"en":[]},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20],[21],[22],[23],[24],[25],[26],[27]],"en":[]},"paintings":{}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
+<script type="application/json" id="chapter-data">{"meta":{"visualIndex":[{"id":"hannah-shiloh","kind":"art","ch":1,"v":28,"title":["哈拿","Hanna"]},{"id":"philistine-cities","kind":"map","ch":5,"v":10,"title":["约柜经过的三座城","Three cities and the ark"]},{"id":"beth-shemesh","kind":"map","ch":6,"v":12,"title":["从以革伦到伯示麦","From Ekron to Beth-shemesh"]},{"id":"david-before-saul","kind":"art","ch":16,"v":23,"title":["大卫在扫罗面前弹琴","David Playing the Harp before Saul"]},{"id":"valley","kind":"map","ch":17,"v":3,"title":["两山之间的以拉谷","The Valley of Elah between two hills"]},{"id":"goliath-shield","kind":"art","ch":17,"v":51,"title":["大卫与歌利亚的头颅","David with the Head of Goliath"]},{"id":"goliath-silver","kind":"art","ch":17,"v":51,"title":["大卫与歌利亚交战图银盘","Plate with the Battle of David and Goliath"]},{"id":"jonathan-farewell","kind":"art","ch":20,"v":42,"title":["大卫与约拿单告别","David Takes Leave of Jonathan"]},{"id":"wilderness","kind":"map","ch":23,"v":29,"title":["西弗、玛云与隐·基底","Ziph, Maon and En-gedi"]},{"id":"meeting-david-abigail","kind":"art","ch":25,"v":35,"title":["大卫与亚比该相会","The Meeting of David and Abigail"]},{"id":"david-spares-saul","kind":"art","ch":26,"v":12,"title":["大卫留下扫罗的性命","David Spares Saul’s Life"]},{"id":"gilboa-jabesh","kind":"map","ch":31,"v":13,"title":["从基利波山到基列·雅比","From Gilboa to Jabesh-gilead"]}],"book":"1SA","bookLength":31,"chapter":9,"length":27,"title":["撒母耳记上 9","1 Samuel 9"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["一趟寻驴的路，带扫罗来到一场为他留了席位的筵席。","A search for lost donkeys leads Saul to a meal where a place has been kept for him."],"publisherStudy":true,"esvOnline":true,"chineseEdition":"CUVS","defaultLanguage":"zh","esvBook":{"name":"1 Samuel","number":"09"},"englishHeadings":[],"sources":[["https://www.bible.com/zh-CN/bible/48/1SA.9.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/1SA.9.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/1SA.9.NIV","NIV","NIV"]],"previousStart":1},"passages":[{"start":1,"end":24,"question":{"title":["扫罗原为找什么出门？仆人的哪一个建议把他带到撒母耳面前？","What sets Saul out on the road, and which suggestion brings him to Samuel?"],"body":["",""],"refs":[3,6,19,20]},"quiet":{"title":["重读 9:6","Reread 9:6"],"ref":[6,6],"body":["想起一次你从同行者那里听到的好建议。你今天愿意听谁说完？","Recall good advice from a travelling companion. Whom will you hear out today?"],"chosenPrompt":["在你选的这一节停一停。哪个词或动作值得再读一次？","Stay with this verse. Which word or action would you like to read again?"]}},{"start":25,"end":27,"question":{"title":["离城前，撒母耳让仆人怎样做，又请扫罗为什么停步？","What does Samuel ask the servant to do, and why does he ask Saul to stop?"],"body":["",""],"refs":[26,27]},"quiet":{"title":["重读 9:27","Reread 9:27"],"ref":[27,27],"body":["读完最后一句，先别急着翻章。在出门赶路之前留一点倾听的时间。","Stay with the last sentence before turning the page. Make space to listen before setting off."],"chosenPrompt":["在你选的这一节停一停。哪个词或动作值得再读一次？","Stay with this verse. Which word or action would you like to read again?"]}}],"editionInfo":{"editions":["简体和合本 · CUVS 校读","English Standard Version · Logos online reader"],"readingLinks":["https://www.biblegateway.com/passage/?search=1%20Samuel%209&version=CUVS","https://www.esv.org/1+Samuel+9/"],"readingNote":["中文以 CUVS 为底本，常用异体字和已核对的女性代词采用简体写法。章内小标题参照简体神版，译注随原句显示。","The Chinese text follows CUVS, with selected character forms and verified feminine pronouns modernized. Chinese headings follow the Simplified Shen edition. Translation notes stay with their phrases."],"artCredit":["思考题与 Quiet Time 由《圣经视觉图谱》编写。地图是经文地点示意，馆藏图像在画旁注明作者和来源。","Bible Visual Atlas provides the questions and Quiet Time prompts. Maps are schematic. Museum images are credited beside the work."]},"headings":[[1,"扫罗见撒母耳"],[25,"撒母耳膏扫罗作王"]],"layout":{"zh":[["p",[[1,"有一个便雅悯人，名叫基士，是便雅悯人亚斐亚的玄孙，比歌拉的曾孙，洗罗的孙子，亚别的儿子，是个大能的勇士\u003csmall class=\"cuvs-note\" role=\"note\">（或译：大财主）\u003c/small>。","1"],[2,"他有一个儿子，名叫扫罗，又健壮、又俊美，在以色列人中没有一个能比他的；身体比众民高过一头。","2"]]],["p",[[3,"扫罗的父亲基士丢了几头驴，他就吩咐儿子扫罗说：你带一个仆人去寻找驴。","3"],[4,"扫罗就走过以法莲山地，又过沙利沙地，都没有找着；又过沙琳地，驴也不在那里；又过便雅悯地，还没有找着。","4"]]],["p",[[5,"到了苏弗地，扫罗对跟随他的仆人说：我们不如回去，恐怕我父亲不为驴挂心，反为我们担忧。","5"],[6,"仆人说：这城里有一位神人，是众人所尊重的，凡他所说的全都应验。我们不如往他那里去，或者他能将我们当走的路指示我们。","6"],[7,"扫罗对仆人说：我们若去，有甚么可以送那人呢？我们囊中的食物都吃尽了，也没有礼物可以送那神人，我们还有甚么没有？","7"],[8,"仆人回答扫罗说：我手里有银子一舍客勒的四分之一，可以送那神人，请他指示我们当走的路。","8"],[9,"（从前以色列中，若有人去问神，就说：我们问先见去罢！现在称为先知的，从前称为先见。）","9"],[10,"扫罗对仆人说：你说的是，我们可以去。于是他们往神人所住的城里去了。","10"]]],["p",[[11,"他们上坡要进城，就遇见几个少年女子出来打水，问她们说：先见在这里没有？","11"],[12,"女子回答说：在这里，他在你们前面。快去罢！他今日正到城里，因为今日百姓要在邱坛献祭。","12"],[13,"在他还没有上邱坛吃祭物之先，你们一进城必遇见他；因他未到，百姓不能吃，必等他先祝祭，然后请的客才吃。现在你们上去，这时候必遇见他。","13"],[14,"二人就上去；将进城的时候，撒母耳正迎着他们来，要上邱坛去。","14"]]],["p",[[15,"扫罗未到的前一日，耶和华已经指示撒母耳说：","15"],[16,"明日这时候，我必使一个人从便雅悯地到你这里来，你要膏他作我民以色列的君。他必救我民脱离非利士人的手；因我民的哀声上达于我，我就眷顾他们。","16"],[17,"撒母耳看见扫罗的时候，耶和华对他说：看哪，这人就是我对你所说的，他必治理我的民。","17"],[18,"扫罗在城门里走到撒母耳跟前，说：请告诉我，先见的寓所在哪里？","18"],[19,"撒母耳回答说：我就是先见。你在我前面上邱坛去，因为你们今日必与我同席；明日早晨我送你去，将你心里的事都告诉你。","19"],[20,"至于你前三日所丢的那几头驴，你心里不必挂念，已经找着了。以色列众人所仰慕的是谁呢？不是仰慕你和你父的全家么？","20"],[21,"扫罗说：我不是以色列支派中至小的便雅悯人么？我家不是便雅悯支派中至小的家么？你为何对我说这样的话呢？","21"]]],["p",[[22,"撒母耳领扫罗和他仆人进了客堂，使他们在请来的客中坐首位；客约有三十个人。","22"],[23,"撒母耳对厨役说：我交给你收存的那一分祭肉现在可以拿来。","23"],[24,"厨役就把收存的腿拿来，摆在扫罗面前，撒母耳说：这是所留下的，放在你面前。吃罢！因我请百姓的时候，特意为你存留这肉到此时。当日，扫罗就与撒母耳同席。","24"]]],["p",[[25,"众人从邱坛下来进城，撒母耳和扫罗在房顶上说话。","25"],[26,"次日清早起来，黎明的时候，扫罗在房顶上。撒母耳呼叫他说：起来罢，我好送你回去。扫罗就起来，和撒母耳一同出去。","26"],[27,"二人下到城角，撒母耳对扫罗说：要吩咐仆人先走（仆人就先走了）；你且站在这里，等我将神的话传与你听。","27"]]]],"en":[]},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20],[21],[22],[23],[24],[25],[26],[27]],"en":[]},"paintings":{}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
 const AtlasNav = (() => {
   const root = new URL('../',location.href);
   const sections = [
@@ -511,6 +531,7 @@ function drawBookNavigation(){
   for(let n=1;n<=meta.bookLength;n++)select.add(new Option(t('第 '+n+' 章','Chapter '+n),n,false,n===meta.chapter));
   select.onchange=()=>location.assign(samuelHref(Number(select.value)));
   chapterPicker.replaceChildren(label,select);
+  drawVisualIndex();
   el('ref').textContent=sectionRange(passage());
   for(const [i,link] of [...el('parts').querySelectorAll('a')].entries())link.querySelector('small').textContent=sectionRange(passages[i]);
   const turns=el('turns');
@@ -551,14 +572,104 @@ function bookFigure(figure){
     const [ch,v]=figure.to;
     return '<p class="related-passage"><a href="'+samuelHref(ch,v)+'">'+escapeHTML(pick(figure.label))+' · '+ch+':'+v+' ↗</a></p>';
   }
-  const river=figure.kind==='beth-shemesh',v=figure.afterVerse;
-  const title=river?t('约柜从以革伦往伯示麦','From Ekron to Beth-shemesh'):t('两山之间的以拉谷','The Valley of Elah between two hills');
-  const note=river?t('以革伦在西侧平原，伯示麦靠近东侧丘陵。虚线表示第12节所写的行进方向，路形和距离为示意。','Ekron lies on the plain to the west, Beth-shemesh nearer the eastern foothills. The dashed line shows the direction in verse 12. The road and distance are schematic.'):t('第3节写两军分据山边，中间有谷。这是按经文绘制的地形剖面，两营的方位和距离未定。','Verse 3 places the camps on opposite hillsides with a valley between them. This cross-section shows their relationship. The positions and distances are schematic.');
-  const map=river?
-    '<path d="M371 20Q335 43 354 67T320 134M403 18Q370 50 386 76T352 137M436 15Q405 48 418 77T383 140" class="contour"/><path d="M102 57Q162 66 193 78T301 99" class="travel"/><path d="m287 89 16 11-20 2" class="arrow"/><circle cx="95" cy="57" r="5"/><circle cx="310" cy="100" r="5"/><text x="95" y="39">'+t('以革伦','Ekron')+'</text><text x="310" y="128">'+t('伯示麦','Beth-shemesh')+'</text><text x="38" y="117">'+t('西','W')+'</text><text x="445" y="37">'+t('东','E')+'</text>':
-    '<path d="M0 65Q44 39 91 58T177 98Q230 135 277 108T391 60Q439 35 480 54V150H0Z" fill="#c7bf9f"/><path d="M0 65Q44 39 91 58T177 98Q230 135 277 108T391 60Q439 35 480 54" class="contour"/><text x="92" y="39">'+t('非利士军','Philistine camp')+'</text><text x="390" y="35">'+t('以色列军','Israelite camp')+'</text><text x="239" y="96">'+t('以拉谷','Valley of Elah')+'</text>';
-  return '<figure class="samuel-map" id="route-'+figure.kind+'" data-anchor><figcaption><small class="overline">'+ref(v)+'</small><h3>'+title+'</h3></figcaption><svg role="img" aria-label="'+title+'" viewBox="0 0 480 150">'+map+'</svg><p>'+note+'</p>'+verseButton(v,t('回读 ','Reread ')+ref(v))+'</figure>';
+  return mapFigure(figure);
 }
+const mapSelection=new Map();
+const detailSelection=new Map();
+function drawVisualIndex(){
+  const index=el('visualIndex');
+  index.querySelector('summary').textContent=t('本卷画作与地图','Art and maps in 1 Samuel');
+  index.querySelector('ul').innerHTML=meta.visualIndex.map(item=>{
+    const kind=item.kind==='map'?t('地图','Map'):t('作品','Art');
+    const url=samuelHref(item.ch,item.v)+'/'+item.id;
+    return '<li><a href="'+url+'" data-visual="'+item.id+'"><small>'+kind+' · '+item.ch+':'+item.v+'</small>'+escapeHTML(pick(item.title))+'</a></li>';
+  }).join('');
+}
+const mapGround={
+  coast:'<path fill="#b9d5d6" d="M0 0h115Q102 54 70 106T36 160H0Z"/><path class="contour" d="M116 0Q103 54 71 106T37 160M390 0Q353 59 376 97T351 160"/><path class="travel" d="M149 75L350 122L307 40"/>',
+  road:'<path class="contour" d="M358 0Q316 43 342 75T306 160M393 0Q352 49 378 83T339 160M430 0Q393 51 412 89T373 160"/><path class="travel" d="M106 61Q171 53 238 81T355 106"/><path class="arrow" d="m319 96 13 8-15 0"/>',
+  valley:'<path fill="#b9b697" d="M0 66Q54 36 88 59T176 96Q231 146 286 99T390 55Q436 32 480 54V160H0Z"/><path class="contour" d="M0 66Q54 36 88 59T176 96Q231 146 286 99T390 55Q436 32 480 54"/>',
+  desert:'<path fill="#adcdd0" d="M439 0Q414 44 425 83T425 160H480V0Z"/><path class="contour" d="M92 0Q125 42 95 97T113 160M151 0Q183 45 160 96T178 160M212 0Q247 52 219 96T240 160M278 0Q310 49 293 89T307 160"/>',
+  jordan:'<path d="M271 -8Q250 25 266 44T262 79Q281 100 257 124T262 168" fill="none" stroke="#8db6bd" stroke-width="9"/><path class="contour" d="M0 97Q53 64 102 94T184 117M0 118Q53 86 100 115T164 134M342 0Q375 32 422 10"/>'
+};
+function mapReadout(map,i){
+  const p=map.points[i];
+  return '<strong>'+escapeHTML(pick(p.label))+'</strong><p>'+escapeHTML(pick(p.text))+'</p>'+verseButton(p.verse,t('回读 ','Reread ')+ref(p.verse));
+}
+function mapFigure(map){
+  const i=mapSelection.get(map.id)??0;
+  const controls=map.points.map((p,n)=>{
+    const name=escapeHTML(pick(p.label));
+    return '<button type="button" data-map-point="'+n+'" aria-label="'+name+'" aria-pressed="'+(i===n)+'" style="left:'+p.at[0]+'%;top:'+p.at[1]+'%">'+(n+1)+'</button>';
+  }).join('');
+  const legend=map.points.map((p,n)=>'<button type="button" data-map-point="'+n+'" aria-pressed="'+(i===n)+'">'+(n+1)+' · '+escapeHTML(pick(p.label))+'</button>').join('');
+  return '<figure class="samuel-map" id="route-'+map.id+'" data-anchor data-map-verse="'+map.afterVerse+'" tabindex="-1"><figcaption><small class="overline">'+t('经文地图','Scripture map')+' · '+ref(map.afterVerse)+'</small><h3>'+escapeHTML(pick(map.title))+'</h3></figcaption><div class="map-canvas"><svg viewBox="0 0 480 160" preserveAspectRatio="none" aria-hidden="true">'+mapGround[map.shape]+'</svg>'+controls+'</div><div class="map-legend">'+legend+'</div><div class="map-readout" aria-live="polite">'+mapReadout(map,i)+'</div><p class="map-note">'+escapeHTML(pick(map.caption))+'</p></figure>';
+}
+function mountArtDetails(a,group){
+  const viewport=el('panelContent').querySelector('.painting-viewport');
+  const tools=document.createElement('section');
+  tools.className='detail-tools';
+  const title=document.createElement('h3');
+  title.textContent=t('看画细节','Explore the details');
+  const choices=document.createElement('div');
+  choices.className='detail-choices';
+  const note=document.createElement('div');
+  note.className='detail-note';
+  note.setAttribute('aria-live','polite');
+  const crop=document.createElement('div');crop.className='detail-crop';
+  const photo=document.createElement('img');
+  photo.src=paintings[a.id];crop.append(photo);
+  const zoom=el('panelContent').querySelector('[data-zoom]');
+  function choose(i){
+    detailSelection.set(a.id,i);
+    const detail=a.details[i];
+    for(const [n,button] of Array.from(choices.children).entries())button.setAttribute('aria-pressed',String(n===i+1));
+    viewport.hidden=Boolean(detail);crop.hidden=!detail;note.hidden=!detail;
+    if(zoom)zoom.hidden=Boolean(detail);
+    if(!detail)return;
+    const [x,y]=detail.at;
+    photo.style.objectPosition=x+'% '+y+'%';photo.style.left=(-1.4*x)+'%';photo.style.top=(-1.4*y)+'%';
+    photo.alt=pick(a.alt)+' · '+pick(detail.label);
+    note.innerHTML='<p>'+escapeHTML(pick(detail.text))+'</p><button type="button" class="panel-action" data-art-jump="'+detail.verse+'" data-group="'+group+'" data-current-plate="'+a.id+'">'+t('回读 ','Reread ')+ref(detail.verse)+'</button>';
+  }
+  [t('全图','Whole work'),...a.details.map(d=>pick(d.label))].forEach((label,n)=>{
+    const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=()=>choose(n-1);choices.append(button);
+  });
+  tools.append(title,choices);viewport.before(tools);viewport.after(crop,note);
+  choose(detailSelection.get(a.id)??-1);
+}
+function focusBookVisual(id){
+  const item=meta.visualIndex.find(x=>x.id===id&&x.ch===meta.chapter);
+  if(!item)return;
+  if(item.v<passage().start||item.v>passage().end)go(item.v,'part');
+  if(item.kind==='map'){
+    const figure=el('route-'+item.id);
+    figure.focus({preventScroll:true});figure.scrollIntoView({block:'start'});
+  }else{
+    const index=passage().illustrations.findIndex(g=>g.plates.some(a=>a.id===item.id));
+    el('painting-'+index).scrollIntoView({block:'start'});openPanel('art',index,item.id);
+  }
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-map-point]');
+  if(button){
+    const figure=button.closest('.samuel-map');
+    const map=passage().studyFigures.find(m=>'route-'+m.id===figure.id),n=Number(button.dataset.mapPoint);
+    mapSelection.set(map.id,n);
+    for(const control of figure.querySelectorAll('[data-map-point]'))control.setAttribute('aria-pressed',String(Number(control.dataset.mapPoint)===n));
+    figure.querySelector('.map-readout').innerHTML=mapReadout(map,n);
+  }
+  const link=event.target.closest('[data-visual]');
+  if(link&&link.pathname===location.pathname&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+    event.preventDefault();focusBookVisual(link.dataset.visual);
+  }
+});
+const initialBookVisual=location.hash.split('/')[4];
+window.addEventListener('DOMContentLoaded',()=>{if(initialBookVisual)focusBookVisual(initialBookVisual);});
+window.addEventListener('hashchange',event=>{
+  const id=new URL(event.newURL).hash.split('/')[4];
+  if(id)focusBookVisual(id);
+});
 
 // Render each edition's own print blocks, keeping every note in its source text run.
 function publisherPassage(blocks, from, to, headings=[], primary=false) {
@@ -646,6 +757,9 @@ function headingFor(part){
   return lang==='zh'?headings.find(([v])=>v===part.start)?.[1]||'':'';
 }
 function artType(a){
+  if(a.medium==='drawing')return t('馆藏素描 · 高清复制','Museum drawing · Digital reproduction');
+  if(a.medium==='silver-relief')return t('馆藏银器 · 高清复制','Museum silverwork · Digital reproduction');
+  if(a.medium==='painted-shield')return t('馆藏彩绘盾牌 · 高清复制','Painted shield · Digital reproduction');
   if(a.kind==='historical-reproduction' && a.medium==='monotype')return t('馆藏彩色版画 · 数字复制','Museum colour print · Digital reproduction');
   if(a.kind==='historical-reproduction' && a.medium==='etching')return t('馆藏蚀刻版画 · 高清复制','Museum etching · Digital reproduction');
   if(a.kind==='historical-reproduction' && a.medium==='engraving')return t('馆藏版画 · 高清复制','Museum engraving · Digital reproduction');
@@ -674,7 +788,8 @@ function imageBlock(group,index){
   }
   const person=passage().person;
   const personLink=person && person.verse===group.afterVerse ? personButton(person) : '';
-  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+range(a.ref)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+range(a.ref))+personLink+'</div></figcaption></figure>';
+  const companion=group.plates.length>1&&a.details?'<div class="companion-art">'+group.plates.slice(1).map(plate=>'<button '+open+' data-art-plate="'+plate.id+'"><img alt="" width="52" height="58" src="'+paintings[plate.id]+'"><span>'+t('同段作品','Companion work')+'<strong>'+escapeHTML(pick(plate.title))+'</strong></span></button>').join('')+'</div>':'';
+  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+range(a.ref)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+companion+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+range(a.ref))+personLink+'</div></figcaption></figure>';
 }
 function chapterText(from,to,primary=false){
   if(meta.publisherStudy && !layout[lang]?.length){
@@ -697,6 +812,7 @@ function illustratedPassage(p){
   if(p.person && !plates.some(group=>!group.compact && group.afterVerse===p.person.verse)){
     placements.push([p.person.verse,'<div class="anchor-links">'+personButton(p.person)+'</div>']);
   }
+  for(const figure of p.studyFigures||[])placements.push([figure.afterVerse,bookFigure(figure)]);
   if(p.studyFigure)placements.push([p.studyFigure.afterVerse,bookFigure(p.studyFigure)]);
   for(const stop of p.mapStops||[]){
     placements.push([stop.verse,routeBlock(stop)]);
@@ -829,6 +945,7 @@ function openPanel(kind,groupIndex=0,plateId){
     const compare=a.lookAgain?'<section class="related-reading art-reading"><h3>'+t('画与经文','Painting and passage')+' · '+range(a.ref)+'</h3>'+chapterText(...a.ref)+'<p class="reading-guide">'+escapeHTML(pick(a.lookAgain))+'</p></section>':'';
     const resume=group.afterVerse!=null&&group.afterVerse!==a.ref[0]?'<button type="button" class="panel-action" data-art-resume="'+group.afterVerse+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回到画前的第 '+group.afterVerse+' 节','Resume at verse '+group.afterVerse)+'</button>':'';
     el('panelContent').innerHTML=switcher+'<div class="painting-viewport"><img src="'+paintings[a.id]+'" alt="'+escapeHTML(pick(a.alt))+'"></div>'+artNotes(a)+zoom+compare+reread+resume;
+    if(a.details?.length)mountArtDetails(a,groupIndex);
   } else if(kind==='person'){
     personPanel(p.person);
   } else {
@@ -943,7 +1060,7 @@ document.addEventListener('click',event=>{
   }
   else if(b.dataset.route){route=b.dataset.route;drawRoute();saveHere();}
   else if(b.dataset.jump){go(Number(b.dataset.jump),'verse',b.closest('[data-anchor]').id);}
-  else if(b.dataset.open){openPanel(b.dataset.open,Number(b.dataset.group||0));}
+  else if(b.dataset.open){openPanel(b.dataset.open,Number(b.dataset.group||0),b.dataset.artPlate);}
   else if(b.hasAttribute('data-zoom')){
     const zoomed=b.getAttribute('aria-pressed')!=='true';
     b.setAttribute('aria-pressed',String(zoomed));
