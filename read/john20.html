@@ -214,7 +214,7 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 <div class="chapter-banner"><div class="banner-inner"><div><p class="overline" id="bookContext"></p><h1 id="chapterTitle"></h1><p id="chapterLead"></p></div><p class="edition" id="edition"></p></div></div>
 <main class="layout"><aside class="contents"><nav id="contents" aria-labelledby="contentsTitle"><h2 class="overline" id="contentsTitle"></h2><ol id="parts"></ol><button type="button" id="wholePoem" data-open="poem" hidden></button></nav></aside>
 <article id="reading" tabindex="-1"><header class="pass-head"><div class="pass-meta"><span id="ref"></span><span id="count"></span></div></header>
-<details id="personalChapter" hidden class="personal-chapter"><summary id="personalTitle">Read from my ESV chapter</summary><p>Open a chapter file you may use for personal reading. Its text stays in this tab. Choose a saved ESV.org chapter page or a text file headed “John 20” with one numbered verse per line.</p><label>Chapter file <input id="esvFile" type="file" accept=".html,.htm,.txt"></label> <button type="button" id="removePersonal" hidden>Clear personal text</button><p id="esvStatus" role="status"></p></details><div id="verses"></div><section id="after"></section><nav class="turns" id="turns"></nav>
+<details id="personalChapter" hidden class="personal-chapter"><summary id="personalTitle">Read from my ESV chapter</summary><p>Choose your bilingual Bible Visual Atlas reading copy to read with the same paragraphs, verse numbers, and inline notes here. Your file stays in this tab. A saved ESV.org chapter page or a text file headed “John 20” with one numbered verse per line also works.</p><label>Chapter file <input id="esvFile" type="file" accept=".html,.htm,.txt"></label> <button type="button" id="removePersonal" hidden>Clear personal text</button><p id="esvStatus" role="status"></p></details><div id="verses"></div><section id="after"></section><nav class="turns" id="turns"></nav>
 <details id="sources" class="sources"><summary id="sourcesTitle"></summary><div id="sourcesContent"></div></details></article></main>
 <button type="button" id="returnToStudy" hidden></button>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-inner"><header class="panel-header"><span id="panelType" class="overline"></span><button type="button" id="closePanel"></button></header><h2 id="panelTitle"></h2><div id="panelContent"></div></div></dialog>
@@ -288,14 +288,14 @@ function referenceBlock(book,chapter,first,last,primary){
     href=edition==='CUVS'?'https://www.biblegateway.com/passage/?'+new URLSearchParams({search:volume+' '+chapter+':'+slug,version:'CUVS'}):
       'https://www.bible.com/zh-CN/bible/48/'+book+'.'+chapter+'.'+slug+'.CUNPSS-%E7%A5%9E';
   }
+  const part=primary&&passages.find(p=>p.start===first);
+  const title=part?'<h3 class="comparison-heading">'+escapeHTML(headingFor(part))+'</h3>':'';
   if(meta.esvOnline && !cn){
     const src=englishPassageURL(volume,chapter,first,last);
     const options=Array.from({length:last-first+1},(_,i)=>'<option value="'+(first+i)+'">'+(first+i)+'</option>').join('');
     const nav=primary?'<div class="esv-tools"><label>Go to verse <select data-esv-verse><option value="">'+numbers+'</option>'+options+'</select></label> <button type="button" data-esv-range hidden>Read passage</button> <button type="button" data-esv-quiet hidden>Quiet Time</button></div>':'';
-    return '<div class="esv-passage"'+(primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'')+'>'+nav+'<iframe title="ESV · '+volume+' '+chapter+':'+numbers+'" src="'+escapeHTML(src)+'" data-passage="'+escapeHTML(src)+'"></iframe>'+externalLink(href,'Read on ESV.org')+'</div>';
+    return (meta.book==='JHN'?title:'')+'<div class="esv-passage"'+(primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'')+'>'+nav+'<iframe title="ESV · '+volume+' '+chapter+':'+numbers+'" src="'+escapeHTML(src)+'" data-passage="'+escapeHTML(src)+'"></iframe>'+externalLink(href,'Read on ESV.org')+'</div>';
   }
-  const part=passages.find(p=>p.start===first);
-  const title=primary&&part?'<h3 class="comparison-heading">'+escapeHTML(headingFor(part))+'</h3>':'';
   const anchor=primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'';
   return title+'<p class="edition-reference"'+anchor+'>'+externalLink(href,
     (cn?'阅读':'Read ')+name+' '+chapter+':'+numbers+' · '+edition)+'</p>';
@@ -315,10 +315,46 @@ function updatePublisherStudy(){
 }
 
 // The optional personal chapter is held in this page's memory only.
+function readAtlasProof(script){
+  const proof=JSON.parse(script.textContent);
+  if(proof.meta?.book!==meta.book || proof.meta.chapter!==meta.chapter ||
+     !proof.meta.personalProof || proof.editionInfo?.editions?.[1]!=='English Standard Version · 2025'){
+    throw Error('Choose the bilingual Atlas reading copy for '+meta.esvBook.name+' '+meta.chapter+'.');
+  }
+  // The proof file is user-supplied. Rebuild verse text and notes without copying attributes.
+  const inline=node=>{
+    if(node.nodeType===3)return escapeHTML(node.data);
+    if(node.nodeType!==1)throw Error('Unrecognized content in the reading copy.');
+    let tag,attributes='';
+    if(node.matches('small.ed-note,small.ed-ref')){
+      tag='small';attributes=' class="'+(node.classList.contains('ed-note')?'ed-note':'ed-ref')+'" role="note"';
+    }else if(node.matches('em,i'))tag='em';
+    else if(node.matches('span.esv-caps')){tag='span';attributes=' class="esv-caps"';}
+    else throw Error('Unrecognized markup in the reading copy.');
+    return '<'+tag+attributes+'>'+[...node.childNodes].map(inline).join('')+'</'+tag+'>';
+  };
+  const invalid=()=>new Error('The reading copy must contain the complete chapter in verse order.');
+  if(!Array.isArray(proof.layout?.en))throw invalid();
+  let verse=0;
+  const result=proof.layout.en.map(([kind,rows])=>{
+    if(kind!=='p'||!Array.isArray(rows)||!rows.length)throw invalid();
+    return ['p',rows.map(([n,html,label])=>{
+      if(n!==++verse||label!==String(n)||typeof html!=='string')throw invalid();
+      const fragment=document.createElement('template');
+      fragment.innerHTML=html;
+      if(!fragment.content.textContent.trim())throw invalid();
+      return [n,[...fragment.content.childNodes].map(inline).join(''),label];
+    })];
+  });
+  if(verse!==meta.length)throw invalid();
+  return result;
+}
 function readPersonalChapter(source){
   const book=meta.esvBook.name;
   const template=document.createElement('template');
   template.innerHTML=source;
+  const proof=template.content.querySelector('script#chapter-data[type="application/json"]');
+  if(proof)return readAtlasProof(proof);
   const chapter=template.content.querySelector('section[data-reference="'+book+' '+meta.chapter+'"]');
   if(!chapter)throw Error('Choose a saved ESV.org page containing '+book+' '+meta.chapter+'.');
   const readNotes=node=>{
@@ -372,8 +408,9 @@ function updateEnglishReading(){
   const controls=el('personalChapter');
   controls.hidden=lang!=='en'||!!meta.privateRuthSample;
   if(lang!=='en')return;
+  if(meta.book==='JHN'&&!layout.en.length)el('edition').firstElementChild.textContent='English Standard Version · Logos online reader';
   el('removePersonal').hidden=!layout.en.length;
-  el('personalTitle').textContent=layout.en.length?'Personal chapter loaded':'Read from my ESV chapter';
+  el('personalTitle').textContent=layout.en.length?'Reading my typeset chapter':meta.book==='JHN'?'Use my typeset reading copy':'Read from my ESV chapter';
   if(!layout.en.length)return;
   for(const marker of el('verses').querySelectorAll('.verse > sup')){
     const v=marker.parentElement.dataset.v;
@@ -392,12 +429,14 @@ function setupPersonalChapter(){
       if(file.size>12000000)throw Error('Choose a single chapter file under 12 MB.');
       const source=await file.text();
       const blocks=/^\s*</.test(source)?readPersonalChapter(source):parseNumberedChapter(source);
-      layout.en=blocks;status.textContent='Loaded for this tab.';control.open=false;
+      layout.en=blocks;
+      editionInfo.copyright='The Holy Bible, English Standard Version® (ESV®), © 2001 by Crossway. Personal reading copy.';
+      status.textContent='Loaded for this tab.';control.open=false;
       draw();const target=verseTarget(verse);target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
     }catch(error){status.textContent=error.message;}
     finally{input.value='';}
   };
-  el('removePersonal').onclick=()=>{layout.en=[];status.textContent='Personal text cleared.';draw();};
+  el('removePersonal').onclick=()=>{layout.en=[];delete editionInfo.copyright;status.textContent='Personal text cleared.';draw();};
 }
 // Biblia's ESV Bible Verse widget sends its content height to the embedding page.
 function englishPassageURL(book,ch,from,to){
