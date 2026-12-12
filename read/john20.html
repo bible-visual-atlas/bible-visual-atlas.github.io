@@ -697,7 +697,7 @@ function draw(){
     const [chinese,english]=editionInfo.readingLinks;
     const cuvs=externalLink(chinese,t('简体和合本（CUVS）','Chinese Union Version (Simplified)'));
     const esv=externalLink(english,'ESV 2025');
-    const editions=editionInfo.readingNote?escapeHTML(pick(editionInfo.readingNote))+' '+cuvs+' · '+esv:t('中文经文采用'+cuvs+'，英文对照采用 '+esv+'。','The Chinese text follows the '+cuvs+' and the English text follows the '+esv+'.');
+    const editions=editionInfo.readingNote?escapeHTML(pick(editionInfo.readingNote))+' '+cuvs+' · '+esv:t('中文以简体和合本CUVS为底本，经文内容、章内小标题、译注参照《新标点和合本》（简体神版），译注随原句显示。 '+cuvs+' · '+esv,'The Chinese text follows the '+cuvs+' and the English text follows the '+esv+'.');
     el('sourcesContent').innerHTML='<p class="edition-line">'+editions+'</p><p>'+escapeHTML(pick(editionInfo.artCredit))+'</p>'+
       '<details class="edition-more"><summary>'+t('版本参考','Edition references')+'</summary><div>'+sources+'</div></details>'+
       (lang==='en'&&editionInfo.copyright?'<small class="edition-copyright" lang="en">'+escapeHTML(editionInfo.copyright)+'</small>':'');
