@@ -78,8 +78,10 @@ function render() {
   const passage = book.id+'.'+chapter;
   const esvBook = book.id === 'PSA' ? 'Psalm' : book.en;
   const esvPath = esvBook.replaceAll(' ','+')+'+'+chapter;
+  const gateway=(edition,verseNumber)=>'https://www.biblegateway.com/passage/?'+new URLSearchParams({search:esvBook+' '+chapter+(verseNumber?':'+verseNumber:''),version:edition});
   const translations = [
-    [text('新标点和合本 · 简体神版','Chinese Union Version · Simplified Shen'), 'https://www.bible.com/zh-CN/bible/48/'+passage+'.CUNPSS-%E7%A5%9E'],
+    [text('简体和合本 · CUVS','Chinese Union Version · CUVS'), gateway('CUVS')],
+    [text('现代标点和合本（简体）· CUVMPS','Chinese Union Version, Modern Punctuation · CUVMPS'), gateway('CUVMPS')],
     ['English Standard Version · 2025', 'https://www.esv.org/'+esvPath+'/']
   ];
   function link(label, url) {
@@ -87,8 +89,9 @@ function render() {
   }
   get('versions').replaceChildren(...translations.map(([label,url])=>link(label,url)));
   if(verse>1){
-    const specific = zh ? 'https://www.bible.com/zh-CN/bible/48/'+passage+'.'+verse+'.CUNPSS-%E7%A5%9E' : 'https://www.esv.org/'+esvPath+':'+verse+'/';
+    const specific = zh ? gateway('CUVS',verse) : 'https://www.esv.org/'+esvPath+':'+verse+'/';
     get('versions').append(link(text('转到第 '+verse+' 节','Open verse '+verse), specific));
+    if(zh)get('versions').append(link('CUVMPS 对照 · 第 '+verse+' 节', gateway('CUVMPS',verse)));
   }
   const guide = catalog.guides[passage] || [];
   get('guides').hidden = guide.length === 0;
