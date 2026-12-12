@@ -208,12 +208,13 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 .esv-passage iframe:not([data-sized]){height:clamp(210px,40vh,400px)}
 .esv-tools{flex-wrap:wrap}
 .esv-passage a{display:inline-block;margin-top:.2rem}
-</style></head>
+</style><link rel="stylesheet" href="niv.css?v=1"><script src="niv.js?v=1"></script></head>
 <body><a href="#reading" id="skip" class="skip">跳到本段经文</a>
 <header id="atlas-header"><nav id="nav"></nav></header>
 <div class="chapter-banner"><div class="banner-inner"><div><p class="overline" id="bookContext"></p><h1 id="chapterTitle"></h1><p id="chapterLead"></p></div><p class="edition" id="edition"></p></div></div>
 <main class="layout"><aside class="contents"><nav id="contents" aria-labelledby="contentsTitle"><h2 class="overline" id="contentsTitle"></h2><ol id="parts"></ol><button type="button" id="wholePoem" data-open="poem" hidden></button></nav></aside>
-<article id="reading" tabindex="-1"><header class="pass-head"><div class="pass-meta"><span id="ref"></span><span id="count"></span></div></header>
+<article id="reading" tabindex="-1">
+<div id="niv-edition" class="niv-bar" hidden></div><header class="pass-head"><div class="pass-meta"><span id="ref"></span><span id="count"></span></div></header>
 <details id="personalChapter" hidden class="personal-chapter"><summary id="personalTitle">Read from my ESV chapter</summary><p>Choose your bilingual Bible Visual Atlas reading copy to read with the same paragraphs, verse numbers, and inline notes here. Your file stays in this tab. A saved ESV.org chapter page or a text file headed “John 20” with one numbered verse per line also works.</p><label>Chapter file <input id="esvFile" type="file" accept=".html,.htm,.txt"></label> <button type="button" id="removePersonal" hidden>Clear personal text</button><p id="esvStatus" role="status"></p></details><div id="verses"></div><section id="after"></section><nav class="turns" id="turns"></nav>
 <details id="sources" class="sources"><summary id="sourcesTitle"></summary><div id="sourcesContent"></div></details></article></main>
 <button type="button" id="returnToStudy" hidden></button>
@@ -562,6 +563,7 @@ function externalLink(url,label,style=''){
   return '<a class="'+style+'" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+' <span aria-hidden="true">↗</span></a>';
 }
 function headingFor(part){
+  if(useNiv())return nivDoc?.titles.get(part.start)||'';
   if(lang==='en'&&meta.englishHeadings)return meta.englishHeadings.find(([v])=>v===part.start)?.[1]||'';
   if(part.editionHeading)return pick(part.editionHeading);
   if(!headings.length && part.title)return pick(part.title);
@@ -599,6 +601,7 @@ function imageBlock(group,index){
   return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+range(a.ref)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+range(a.ref))+personLink+'</div></figcaption></figure>';
 }
 function chapterText(from,to,primary=false){
+  if(useNiv())return nivChapter(from,to,primary);
   if(meta.publisherStudy && !layout[lang]?.length){
     return referenceBlock(meta.book,meta.chapter,from,to,primary);
   }
@@ -641,6 +644,7 @@ function studies(){
   if(p.route)drawRoute();
 }
 function draw(){
+  const revision=++nivRevision;
   const p=passage(), chapter=pick(meta.title);
   document.title=chapter+' · Bible Visual Atlas';document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   AtlasNav.update('read',lang,switchLanguage,hashFor(verse));
@@ -661,9 +665,9 @@ function draw(){
   el('parts').innerHTML=passages.map((part,i)=>'<li><a href="'+hashFor(part.start)+'" data-part="'+i+'" '+(i===partIndex?'aria-current="location"':'')+'><small>'+ref(part.start,part.end)+'</small><strong>'+escapeHTML(headingFor(part))+'</strong></a></li>').join('');
   el('ref').textContent=ref(p.start,p.end);
   el('count').textContent=t('第 '+(partIndex+1)+' 段，共 '+passages.length+' 段','Passage '+(partIndex+1)+' of '+passages.length);
-  el('verses').innerHTML=illustratedPassage(p);
+  el('verses').innerHTML=useNiv()&&!nivDoc?nivPending(p):illustratedPassage(p);
   addReadingNotes(el('verses'));
-  if(lang==='en' && meta.englishOutlineSource && p.editionHeading){
+  if(!useNiv() && lang==='en' && meta.englishOutlineSource && p.editionHeading){
     const title=document.createElement('h2');
     title.className='reading-outline-heading';
     title.textContent=pick(p.editionHeading);
@@ -672,7 +676,7 @@ function draw(){
     title.append(source);
     el('verses').prepend(title);
   }
-  if(p.quiet?.chosenPrompt){
+  if(p.quiet?.chosenPrompt&&!useNiv()){
     for(const mark of el('verses').querySelectorAll('.verse > sup')){
       const v=mark.parentElement.dataset.v;
       const button=document.createElement('button');
@@ -684,9 +688,10 @@ function draw(){
     hint.textContent=t('轻点节号可进入默想','Select a verse number for Quiet Time');
     el('edition').append(hint);
   }
-  if(meta.esvOnline)updateEnglishReading();
+  if(meta.esvOnline&&!useNiv())updateEnglishReading();
   if(meta.publisherStudy)updatePublisherStudy();
-  studies();
+  if(useNiv()&&!nivDoc){el('after').hidden=true;el('after').replaceChildren();}
+  else studies();
   el('turns').setAttribute('aria-label',t('段落翻页','Passage navigation'));
   const turn=(i,label,cls)=>'<a class="'+cls+'" data-part="'+i+'" href="'+hashFor(passages[i].start)+'">'+label+'</a>';
   el('turns').innerHTML=(partIndex?turn(partIndex-1,t('← 上一段','← Previous passage'),'previous'):'')+(partIndex<passages.length-1?turn(partIndex+1,t('下一段 →','Next passage →'),'forward'):turn(0,t(lines?'回到本篇开头 ↑':'回到本章开头 ↑','Return to the beginning ↑'),'forward'));
@@ -704,16 +709,19 @@ function draw(){
   }else{
     el('sourcesContent').innerHTML='<p>'+escapeHTML(pick(editionInfo.credits))+'</p>'+sources+'<p>'+escapeHTML(pick(editionInfo.artCredit))+'</p>';
   }
+  editionBar();
+  if(useNiv()&&!nivDoc&&!nivError)requestNiv(revision);
   updateReturn();
 }
 function personPanel(person){
-  el('panelType').textContent=t('人物对读','Character study')+' · '+pick(editionInfo.editions);
+  el('panelType').textContent=t('人物对读','Character study')+' · '+(useNiv()?'NIV':pick(editionInfo.editions));
   el('panelTitle').textContent=pick(person.name);
-  el('panelContent').innerHTML=person.readings.map(r=>
+  el('panelContent').innerHTML=person.readings.map((r,i)=>
     '<section class="related-reading"><h3>'+escapeHTML(pick(r.label))+'</h3>'+
-    (r.layout?publisherPassage(r.layout[lang],r.from,r.to):referenceBlock(r.book,r.chapter,r.from,r.to,false))+'<p class="reading-guide">'+escapeHTML(pick(r.guide))+'</p></section>'
+    (useNiv()?'<div data-related="'+i+'">Opening NIV…</div>':r.layout?publisherPassage(r.layout[lang],r.from,r.to):referenceBlock(r.book,r.chapter,r.from,r.to,false))+'<p class="reading-guide">'+escapeHTML(pick(r.guide))+'</p></section>'
   ).join('')+'<button type="button" class="panel-action" data-person-return="'+person.verse+'">'+
     t('回到正文','Resume reading')+' · '+ref(person.verse)+'</button>';
+  if(useNiv())nivRelated(person);
 }
 function quietPanel(p,whole){
   const q=p.quiet;
@@ -733,6 +741,7 @@ function quietPanel(p,whole){
   }
   el('panelContent').innerHTML=picker+chapterText(from,to)+(whole?'':'<p class="quiet-invitation">'+
     escapeHTML(pick(selected?(q.chosenPrompt||['','Reread this verse slowly. What word or action would you like to carry into prayer?']):q.body))+'</p><button class="panel-action" type="button" data-quiet-jump="'+from+'">'+t('回到正文','Return to the text')+' · '+verseLabel(from)+'</button>');
+  if(useNiv()&&nivDoc){el('panelContent').insertAdjacentHTML('beforeend',NIV.credit(nivDoc));NIV.view(nivDoc);}
 }
 function openPanel(kind,groupIndex=0,plateId){
   const p=passage(), dialog=el('panel'), isArt=kind==='art', whole=kind==='poem';
@@ -827,7 +836,7 @@ function switchLanguage(){
   if(previousStart!==passage().start && (old.pos==='reading'||old.pos==='top'||!el(old.pos))){
     old.pos='v'+v;old.offset=0;
   }
-  if(meta.esvOnline&&lang==='en'&&!layout.en.length&&v!==passage().start){
+  if(meta.esvOnline&&!useNiv()&&lang==='en'&&!layout.en.length&&v!==passage().start){
     const block=verseTarget(v);selectHostedVerse(block.closest('.esv-passage'),v);
     if(!el(old.pos))block.scrollIntoView({block:'start'});else restore(old);
   }else restore(old);
@@ -842,7 +851,7 @@ function fromHistory(){
   setPassage(v,l);route=saved?.route||meta.initialStop;quietVerse=saved?.quietVerse??null;returnPoint=saved?.returnPoint||null;
   if(el('panel').open)el('panel').close();
   draw();
-  if(meta.esvOnline&&lang==='en'&&!layout.en.length&&v!==passage().start){
+  if(meta.esvOnline&&!useNiv()&&lang==='en'&&!layout.en.length&&v!==passage().start){
     selectHostedVerse(verseTarget(v).closest('.esv-passage'),v);
   }
   if(saved?.pos){restore(saved);return;}
@@ -919,6 +928,79 @@ window.addEventListener('scroll',()=>{
   cancelAnimationFrame(saveFrame);
   saveFrame=requestAnimationFrame(()=>{if(!el('panel').open){const s=saveHere();updateMainLink(s.v);}});
 },{passive:true});
+// Chapter data, maps and art are the same as in the bilingual Atlas.
+let nivDoc=null, nivError=null, nivRevision=0, enVersion='NIV';
+try{if(sessionStorage.getItem('atlas-edition')==='ESV')enVersion='ESV';}catch{}
+function useNiv(){return lang==='en'&&enVersion==='NIV'&&typeof NIV!=='undefined';}
+function nivChapter(from,to,primary){
+  return nivDoc?NIV.render(nivDoc,from,to,primary?'study':'excerpt'):'';
+}
+function nivPending(p){
+  return '<div class="niv-state" role="status" tabindex="-1" data-range-start="'+p.start+'" data-range-end="'+p.end+'">'+
+    (nivError?NIV.error(nivError,meta.book+'.'+meta.chapter):'Opening '+escapeHTML(meta.title[1])+' · NIV…')+'</div>';
+}
+function editionBar(){
+  const bar=el('niv-edition');
+  bar.hidden=lang!=='en'||typeof NIV==='undefined';
+  if(bar.hidden)return;
+  const niv=useNiv();
+  bar.innerHTML='<div role="group" aria-label="English translation">'+['NIV','ESV'].map(v=>
+    '<button type="button" data-edition="'+v+'" aria-pressed="'+(v===enVersion)+'">'+v+'</button>').join('')+
+    '</div><span>'+(niv?'New International Version · '+NIV.attribution:'English Standard Version · '+(layout.en.length?'Personal copy':'Logos'))+'</span>';
+  if(niv){
+    el('edition').innerHTML='<span>New International Version</span><span>Select a verse number for Quiet Time</span>';
+    const controls=el('personalChapter');if(controls)controls.hidden=true;
+    el('sourcesContent').querySelector('.edition-copyright')?.remove();
+    const line=el('sourcesContent').querySelector('.edition-line');
+    if(line)line.innerHTML='English Scripture is supplied by '+NIV.attribution+'. Passage divisions, illustrations and reflections belong to the Atlas. '+externalLink(editionInfo.readingLinks[0],'CUVS')+' · '+externalLink(editionInfo.readingLinks[1],'ESV 2025');
+    if(nivDoc){
+      el('verses').insertAdjacentHTML('beforeend',NIV.credit(nivDoc));
+      NIV.view(nivDoc);
+    }
+  }
+}
+async function requestNiv(revision){
+  const current=meta.book+'.'+meta.chapter;
+  try{
+    const doc=await NIV.load(current);
+    if(revision!==nivRevision||!useNiv())return;
+    // A study links to precise verse numbers. Never map an incomplete response by array position.
+    if(doc.numbers.length!==meta.length||doc.numbers.some((n,i)=>n!==i+1))throw Error('incomplete');
+    nivDoc=doc;
+  }catch(e){
+    if(revision!==nivRevision||!useNiv())return;
+    nivError=e;
+  }
+  const target=verse;
+  const old=history.state;
+  const keep=window.scrollY===0&&target===1;
+  draw();
+  if(nivError)return;
+  if(old?.pos && old.v===target && (old.pos.startsWith('v') || old.pos.startsWith('painting-') || old.pos.startsWith('route-'))&&el(old.pos))restore(old);
+  else if(!keep && target!==passage().start)verseTarget(target).scrollIntoView({block:'start'});
+  if(target!==passage().start)el('v'+target)?.classList.add('marked');
+}
+function nivRelated(person){
+  for(const [i,r] of person.readings.entries()){
+    const node=el('panelContent').querySelector('[data-related="'+i+'"]');
+    if(!node)continue;
+    NIV.load(r.book+'.'+r.chapter).then(doc=>{
+      if(!node.isConnected||!el('panel').open)return;
+      node.innerHTML=NIV.render(doc,r.from,r.to,'excerpt')+NIV.credit(doc);NIV.view(doc);
+    }).catch(()=>{if(node.isConnected)node.textContent='Related reading unavailable.';});
+  }
+}
+document.addEventListener('click',e=>{
+  const option=e.target.closest('[data-edition]');
+  if(option && option.dataset.edition!==enVersion){
+    const state=saveHere();
+    enVersion=option.dataset.edition;
+    try{sessionStorage.setItem('atlas-edition',enVersion);}catch{}
+    nivError=null;setPassage(state.v,lang);draw();restore(state);
+  }
+  if(e.target.closest('[data-niv-retry]')){NIV.forget(meta.book+'.'+meta.chapter);nivError=null;draw();}
+});
+
 fromHistory();
 </script>
 </body></html>

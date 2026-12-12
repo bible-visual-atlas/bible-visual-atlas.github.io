@@ -91,9 +91,10 @@ function render() {
   get('versions').replaceChildren(...translations.map(([label,url])=>link(label,url)));
   if(verse>1){
     const specific = zh ? gateway('CUVS',verse) : 'https://www.esv.org/'+esvPath+':'+verse+'/';
-    get('versions').append(link(text('转到第 '+verse+' 节','Open verse '+verse), specific));
+    get('versions').append(link(text('转到第 '+verse+' 节','ESV · Verse '+verse), specific));
     if(zh)get('versions').append(link('简体神版对照 · 第 '+verse+' 节', shen(verse)));
   }
+  if(typeof NIV!=='undefined')openNivChapter(book,chapter,verse,zh);
   const guide = catalog.guides[passage] || [];
   get('guides').hidden = guide.length === 0;
   get('guideTitle').textContent = text('读过这章之后','After reading');
@@ -112,5 +113,47 @@ function render() {
     return row;
   }));
 }
+let readingRevision=0;
+async function openNivChapter(book,chapter,verse,zh){
+  const box=get('niv-chapter');
+  const rev=++readingRevision;
+  box.hidden=zh;
+  box.replaceChildren();
+  if(zh)return;
+  const ref=book.id+'.'+chapter;
+  box.innerHTML='<p class="niv-state" role="status">Opening NIV…</p>';
+  try{
+    const doc=await NIV.load(ref);
+    if(rev!==readingRevision)return;
+    const at=books.indexOf(book);
+    const neighbor=step=>{
+      const c=chapter+step;
+      const target=c<1||c>book.chapters?books[at+step]:book;
+      if(!target)return '';
+      const n=target===book?c:step<0?target.chapters:1;
+      return '<a href="'+fragment(target.id,n,1,'en')+'">'+(step<0?'← ':'')+target.en+' '+n+(step>0?' →':'')+'</a>';
+    };
+    box.innerHTML='<div class="niv-bar"><strong>NIV</strong><span>New International Version · '+NIV.attribution+'</span></div>'+
+      NIV.render(doc,1,Infinity,'chapter')+NIV.credit(doc)+'<nav class="niv-next" aria-label="Chapter navigation">'+neighbor(-1)+neighbor(1)+'</nav>';
+    NIV.view(doc);
+    const select=n=>{
+      box.querySelector('.marked')?.classList.remove('marked');
+      const v=get('v'+n);if(!v)return;
+      v.classList.add('marked');
+      history.replaceState(null,'',fragment(book.id,chapter,n,'en'));
+    };
+    box.onclick=e=>{
+      const b=e.target.closest('[data-niv-verse]');
+      if(b)select(+b.dataset.nivVerse);
+      if(e.target.closest('.niv-next a'))get('reference').scrollIntoView({block:'start'});
+    };
+    if(verse>1&&get('v'+verse)){select(verse);get('v'+verse).scrollIntoView({block:'start'});}
+  }catch(e){
+    if(rev!==readingRevision)return;
+    box.innerHTML=NIV.error(e,ref);
+    box.querySelector('[data-niv-retry]').onclick=()=>openNivChapter(book,chapter,verse,zh);
+  }
+}
+
 window.addEventListener('hashchange', render);
 render();
