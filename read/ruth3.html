@@ -201,16 +201,15 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 
 #parts h3{margin:1rem 0 .3rem;font:600 1rem/1.6 var(--serif);color:var(--ink)}
 #parts li>a{font:500 .9rem/1.5 var(--sans)}
+.esv-passage{margin:1em 0 1.5em;scroll-margin-top:6rem}
+.esv-passage iframe{display:block;width:100%;height:204px;border:1px solid var(--line);border-radius:3px;background:var(--paper)}
+.esv-passage>a{font:.85rem/1.7 var(--sans);color:var(--soft);text-underline-offset:.2em}
 @media(max-width:650px){
   #parts{display:flex;flex-wrap:wrap;gap:.3rem}
   #parts li{display:contents}
   #parts h3{flex-basis:100%;margin:.45rem 0 .15rem}
   #parts li>a{display:grid;place-items:center;height:auto;min-height:44px;padding:.3rem .7rem}
 }
-
-.esv-passage{margin:1em 0 1.5em;scroll-margin-top:6rem}
-.esv-passage iframe{display:block;width:100%;height:204px;border:1px solid var(--line);border-radius:3px;background:var(--paper)}
-.esv-passage>a{font:.85rem/1.7 var(--sans);color:var(--soft);text-underline-offset:.2em}
 
 .esv-tools{display:flex;align-items:center;gap:.75rem;margin:.4rem 0;color:var(--soft);font:.85rem/1.6 var(--sans)}
 .esv-tools select,.esv-tools button,.personal-chapter button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:.2rem;padding:.35rem}
@@ -231,12 +230,12 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 <div class="chapter-banner"><div class="banner-inner"><div><p class="overline" id="bookContext"></p><h1 id="chapterTitle"></h1><p id="chapterLead"></p></div><p class="edition" id="edition"></p></div></div>
 <main class="layout"><aside class="contents"><nav id="contents" aria-labelledby="contentsTitle"><h2 class="overline" id="contentsTitle"></h2><nav id="bookChapters"></nav><ol id="parts"></ol><button type="button" id="wholePoem" data-open="poem" hidden></button></nav></aside>
 <article id="reading" tabindex="-1"><header class="pass-head"><div class="pass-meta"><span id="ref"></span><span id="count"></span></div></header>
-<details id="personalChapter" hidden class="personal-chapter"><summary id="personalTitle">Read from my ESV chapter</summary><p>Choose your personal chapter file. Its text stays in this tab. A saved ESV.org chapter page or a text file headed “Ruth 3” with one numbered verse per line also works.</p><label>Chapter file <input id="esvFile" type="file" accept=".html,.htm,.txt"></label> <button type="button" id="removePersonal" hidden>Clear personal text</button><p id="esvStatus" role="status"></p></details><div id="verses"></div><section id="after"></section><nav class="turns" id="turns"></nav>
+<details id="personalChapter" hidden class="personal-chapter"><summary id="personalTitle">Read from my ESV chapter</summary><p>Open a chapter file you may use for personal reading. Its text stays in this tab. Choose a saved ESV.org chapter page or a text file headed “Ruth 3” with one numbered verse per line.</p><label>Chapter file <input id="esvFile" type="file" accept=".html,.htm,.txt"></label> <button type="button" id="removePersonal" hidden>Clear personal text</button><p id="esvStatus" role="status"></p></details><div id="verses"></div><section id="after"></section><nav class="turns" id="turns"></nav>
 <details id="sources" class="sources"><summary id="sourcesTitle"></summary><div id="sourcesContent"></div></details></article></main>
 <button type="button" id="returnToStudy" hidden></button>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-inner"><header class="panel-header"><span id="panelType" class="overline"></span><button type="button" id="closePanel"></button></header><h2 id="panelTitle"></h2><div id="panelContent"></div></div></dialog>
 <noscript>请用启用 JavaScript 的浏览器打开样章。Please enable JavaScript to read this edition.</noscript>
-<script type="application/json" id="chapter-data">{"meta":{"book":"RUT","chapter":3,"length":18,"bookLength":4,"title":["路得记 3","Ruth 3"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["先听拿俄米在家里说的话，再听路得在禾场上怎样开口。","Listen first to Naomi at home, then to the words Ruth chooses at the threshing floor."],"sources":[["https://www.biblegateway.com/passage/?search=Ruth+3&version=CUVMPS","现代标点和合本（简体）· CUVMPS","Chinese Union Version, Modern Punctuation · CUVMPS"],["https://www.bible.com/bible/2692/RUT.3.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/RUT.3.NIV","NIV","NIV"]],"publisherStudy":true,"personalProof":false,"defaultLanguage":"zh","chineseEdition":"CUVS","englishHeadings":[[1,"Ruth and Boaz at the Threshing Floor"]],"esvOnline":true,"esvBook":{"name":"Ruth","number":"08"},"previousChineseStart":8},"passages":[{"start":1,"end":18,"question":{"title":["从拿俄米起初的安排，到她最后请路得安坐，哪些事是路得能亲自做的，又有哪些需要等候？"],"body":[""],"refs":[18]},"quiet":{"title":["重读 3:18"],"ref":[18,18],"body":["慢读本章的最后一句。把一件你已经尽力、如今需要等候的事放下片刻。"],"chosenPrompt":["在所选的经节停一停。哪个词、动作或声音值得再读一次？"]}}],"editionInfo":{"editions":["简体和合本 · 图谱校读","English Standard Version · 2025"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图帮助辨认经文中的地点，配图旁注明创作方式或作品来源。","Bible Visual Atlas writes the reading guides, reflection questions, and Quiet Time prompts. Maps locate places mentioned in Scripture. Image captions identify how an illustration was made or where the artwork comes from."],"readingNote":["中文逐节正文采用简体和合本 CUVS 校读稿。中文小标题与分段参照现代标点和合本（简体，CUVMPS）；思考和默想由图谱编写。","Chinese verses follow the gallery’s CUVS reading text. Chinese headings and passage divisions follow CUVMPS. Reflections and Quiet Time prompts are written by the Atlas."],"readingLinks":["https://www.biblegateway.com/passage/?search=Ruth%203&version=CUVS","https://www.esv.org/Ruth+3/"]},"headings":[[1,"路得有求于波阿斯"]],"layout":{"zh":[["p",[[1,"路得的婆婆拿俄米对她说：女儿啊，我不当为你找个安身之处，使你享福吗？","1"],[2,"你与波阿斯的使女常在一处，波阿斯不是我们的亲族吗？他今夜在场上簸大麦；","2"]]],["p",[[3,"你要沐浴抹膏，换上衣服，下到场上，却不要使那人认出你来。你等他吃喝完了，","3"],[4,"到他睡的时候，你看准他睡的地方，就进去掀开他脚上的被，躺卧在那里，他必告诉你所当做的事。","4"]]],["p",[[5,"路得说：凡你所吩咐的，我必遵行。","5"]]],["p",[[6,"路得就下到场上，照她婆婆所吩咐她的而行。","6"],[7,"波阿斯吃喝完了，心里欢畅，就去睡在麦堆旁边。路得便悄悄地来掀开他脚上的被，躺卧在那里。","7"]]],["p",[[8,"到了夜半，那人忽然惊醒，翻过身来，不料有女子躺在他的脚下。","8"],[9,"他就说：你是谁？回答说：我是你的婢女路得。求你用你的衣襟遮盖我，因为你是我一个至近的亲属。","9"]]],["p",[[10,"波阿斯说：女儿啊，愿你蒙耶和华赐福。你末后的恩比先前更大；因为少年人无论贫富，你都没有跟从。","10"],[11,"女儿啊，现在不要惧怕，凡你所说的，我必照着行；我本城的人都知道你是个贤德的女子。","11"]]],["p",[[12,"我实在是你一个至近的亲属，只是还有一个人比我更近。","12"],[13,"你今夜在这里住宿，明早他若肯为你尽亲属的本分，就由他罢！倘若不肯，我指着永生的耶和华起誓，我必为你尽了本分，你只管躺到天亮。","13"]]],["p",[[14,"路得便在他脚下躺到天快亮，人彼此不能辨认的时候就起来了。波阿斯说：不可使人知道有女子到场上来；","14"],[15,"又对路得说：打开你所披的外衣。她打开了，波阿斯就撮了六簸箕大麦，帮她扛在肩上，她便进城去了。","15"]]],["p",[[16,"路得回到婆婆那里，婆婆说：女儿啊，怎么样了？路得就将那人向她所行的述说了一遍，","16"],[17,"又说：那人给了我六簸箕大麦，对我说：你不可空手回去见你的婆婆。","17"]]],["p",[[18,"婆婆说：女儿啊，你只管安坐等候，看这事怎样成就，因为那人今日不办成这事必不休息。","18"]]]],"en":[]},"paintings":{},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18]],"en":[]},"englishPassages":[{"start":1,"end":5,"groups":[1,3,5],"question":{"title":["拿俄米盼望路得得到什么？","What does Naomi hope Ruth will find?"],"body":["把第1节的心愿和随后的吩咐连起来读。哪些事她可以预备，哪些还要等别人的回应？","Read the instructions in light of Naomi’s opening wish. What can she prepare, and what depends on someone else’s reply?"],"refs":[1,4,5]},"quiet":{"title":["为一个人的安身之处祷告","Pray for someone to find rest"],"body":["重读第1节。想起一位生活还不安定的人，安静地为他的日常所需祷告。","Read verse 1 again. Pray quietly for the daily needs of someone whose future is unsettled."],"ref":[1,1]}},{"start":6,"end":13,"groups":[6,8,10,12],"question":{"title":["路得怎样回答「你是谁」？","How does Ruth answer the question about who she is?"],"body":["听她怎样说出自己的名字和请求。再读波阿斯的答复：他愿意承担什么，又必须先顾及谁？","Listen for her name and her request. What is Boaz willing to do, and whose prior claim does he acknowledge?"],"refs":[9,11,12,13]},"quiet":{"title":["把请求说清楚","Put a request into words"],"body":["慢读第9节，在路得的请求之后停一停。你今天愿意把什么需要向神说清楚？","Read verse 9 slowly and pause after Ruth’s request. What need would you like to put into words before God?"],"ref":[9,9]}},{"start":14,"end":18,"groups":[14,16,18],"question":{"title":["路得带回了什么，还有什么尚未解决？","What does Ruth bring home, and what remains unresolved?"],"body":["留意第15节的外衣和大麦，以及第17节转述的话。它们怎样回应第一章里拿俄米所说的「空空地回来」？","Notice the cloak, the barley and the message in verse 17. How do they recall Naomi’s account of coming home empty in chapter 1?"],"refs":[15,17,18]},"quiet":{"title":["等待事情的结果","Wait for the outcome"],"body":["读第18节。想起一件你已经尽力、还须等候的事，在继续行动之前安静片刻。","Read verse 18. Recall something for which you have done what you can. Sit quietly with what remains unresolved."],"ref":[18,18]}}]}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
+<script type="application/json" id="chapter-data">{"meta":{"book":"RUT","chapter":3,"length":18,"bookLength":4,"title":["路得记 3","Ruth 3"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["先听拿俄米在家里说的话，再听路得在禾场上怎样开口。","Listen first to Naomi at home, then to the words Ruth chooses at the threshing floor."],"sources":[["https://www.bible.com/zh-CN/bible/48/RUT.3.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/RUT.3.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/RUT.3.NIV","NIV","NIV"]],"publisherStudy":true,"personalProof":false,"defaultLanguage":"zh","chineseEdition":"CUVS","esvOnline":true,"englishHeadings":[[1,"Ruth and Boaz at the Threshing Floor"]]},"passages":[{"start":1,"end":5,"groups":[1,3,5],"question":{"title":["拿俄米盼望路得得到什么？","What does Naomi hope Ruth will find?"],"body":["把第1节的心愿和随后的吩咐连起来读。哪些事她可以预备，哪些还要等别人的回应？","Read the instructions in light of Naomi’s opening wish. What can she prepare, and what depends on someone else’s reply?"],"refs":[1,4,5]},"quiet":{"title":["为一个人的安身之处祷告","Pray for someone to find rest"],"body":["重读第1节。想起一位生活还不安定的人，安静地为他的日常所需祷告。","Read verse 1 again. Pray quietly for the daily needs of someone whose future is unsettled."],"ref":[1,1]}},{"start":6,"end":13,"groups":[6,8,10,12],"question":{"title":["路得怎样回答「你是谁」？","How does Ruth answer the question about who she is?"],"body":["听她怎样说出自己的名字和请求。再读波阿斯的答复：他愿意承担什么，又必须先顾及谁？","Listen for her name and her request. What is Boaz willing to do, and whose prior claim does he acknowledge?"],"refs":[9,11,12,13]},"quiet":{"title":["把请求说清楚","Put a request into words"],"body":["慢读第9节，在路得的请求之后停一停。你今天愿意把什么需要向神说清楚？","Read verse 9 slowly and pause after Ruth’s request. What need would you like to put into words before God?"],"ref":[9,9]}},{"start":14,"end":18,"groups":[14,16,18],"question":{"title":["路得带回了什么，还有什么尚未解决？","What does Ruth bring home, and what remains unresolved?"],"body":["留意第15节的外衣和大麦，以及第17节转述的话。它们怎样回应第一章里拿俄米所说的「空空地回来」？","Notice the cloak, the barley and the message in verse 17. How do they recall Naomi’s account of coming home empty in chapter 1?"],"refs":[15,17,18]},"quiet":{"title":["等待事情的结果","Wait for the outcome"],"body":["读第18节。想起一件你已经尽力、还须等候的事，在继续行动之前安静片刻。","Read verse 18. Recall something for which you have done what you can. Sit quietly with what remains unresolved."],"ref":[18,18]}}],"editionInfo":{"editions":["简体和合本 · 图谱校读","English Standard Version · 2025"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图帮助辨认经文中的地点，配图旁注明创作方式或作品来源。","Bible Visual Atlas writes the reading guides, reflection questions, and Quiet Time prompts. Maps locate places mentioned in Scripture. Image captions identify how an illustration was made or where the artwork comes from."],"readingNote":["中文以 CUVS 为底本，人物代词、部分简体用字及章内小标题参照简体神版。","The Chinese reading text follows CUVS, with pronouns, selected simplified forms, and section headings checked against the Simplified Shen edition."],"readingLinks":["https://www.biblegateway.com/passage/?search=Ruth%203&version=CUVS","https://www.esv.org/Ruth+3/"]},"headings":[[1,"拿俄米替路得找归宿"]],"layout":{"zh":[["p",[[1,"路得的婆婆拿俄米对她说：女儿啊，我不当为你找个安身之处，使你享福吗？","1"],[2,"你与波阿斯的使女常在一处，波阿斯不是我们的亲族吗？他今夜在场上簸大麦；","2"]]],["p",[[3,"你要沐浴抹膏，换上衣服，下到场上，却不要使那人认出你来。你等他吃喝完了，","3"],[4,"到他睡的时候，你看准他睡的地方，就进去掀开他脚上的被，躺卧在那里，他必告诉你所当做的事。","4"]]],["p",[[5,"路得说：凡你所吩咐的，我必遵行。","5"]]],["p",[[6,"路得就下到场上，照她婆婆所吩咐她的而行。","6"],[7,"波阿斯吃喝完了，心里欢畅，就去睡在麦堆旁边。路得便悄悄地来掀开他脚上的被，躺卧在那里。","7"]]],["p",[[8,"到了夜半，那人忽然惊醒，翻过身来，不料有女子躺在他的脚下。","8"],[9,"他就说：你是谁？回答说：我是你的婢女路得。求你用你的衣襟遮盖我，因为你是我一个至近的亲属。","9"]]],["p",[[10,"波阿斯说：女儿啊，愿你蒙耶和华赐福。你末后的恩比先前更大；因为少年人无论贫富，你都没有跟从。","10"],[11,"女儿啊，现在不要惧怕，凡你所说的，我必照着行；我本城的人都知道你是个贤德的女子。","11"]]],["p",[[12,"我实在是你一个至近的亲属，只是还有一个人比我更近。","12"],[13,"你今夜在这里住宿，明早他若肯为你尽亲属的本分，就由他罢！倘若不肯，我指着永生的耶和华起誓，我必为你尽了本分，你只管躺到天亮。","13"]]],["p",[[14,"路得便在他脚下躺到天快亮，人彼此不能辨认的时候就起来了。波阿斯说：不可使人知道有女子到场上来；","14"],[15,"又对路得说：打开你所披的外衣。她打开了，波阿斯就撮了六簸箕大麦，帮她扛在肩上，她便进城去了。","15"]]],["p",[[16,"路得回到婆婆那里，婆婆说：女儿啊，怎么样了？路得就将那人向她所行的述说了一遍，","16"],[17,"又说：那人给了我六簸箕大麦，对我说：你不可空手回去见你的婆婆。","17"]]],["p",[[18,"婆婆说：女儿啊，你只管安坐等候，看这事怎样成就，因为那人今日不办成这事必不休息。","18"]]]],"en":[]},"paintings":{},"scripture":{"zh":[],"en":[]}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
 const AtlasNav = (() => {
   const root = new URL('../',location.href);
   const sections = [
@@ -294,24 +293,25 @@ const AtlasNav = (() => {
 </script><script>// The public study contains the guide and the art. Licensed text is a separate edition input.
 function referenceBlock(book,chapter,first,last,primary){
   const cn=lang==='zh';
-  const [chinese,volume]={RUT:['路得记','Ruth'],LUK:['路加福音','Luke'],JHN:['约翰福音','John'],'1SA':['撒母耳记上','1 Samuel']}[book];
+  const [chinese,volume]={RUT:['路得记','Ruth'],LUK:['路加福音','Luke'],JHN:['约翰福音','John']}[book];
   const name=cn?chinese:volume;
   const numbers=first===last?String(first):first+'–'+last;
   const slug=String(first)+(first===last?'':'-'+last);
   let edition='ESV';
   let href='https://www.esv.org/'+volume+'+'+chapter+':'+slug+'/';
   if(cn){
-    edition=meta.chineseEdition||'CUVMPS';
-    href='https://www.biblegateway.com/passage/?'+new URLSearchParams({search:volume+' '+chapter+':'+slug,version:edition});
+    edition=meta.chineseEdition||'简体神版';
+    href=edition==='CUVS'?'https://www.biblegateway.com/passage/?'+new URLSearchParams({search:volume+' '+chapter+':'+slug,version:'CUVS'}):
+      'https://www.bible.com/zh-CN/bible/48/'+book+'.'+chapter+'.'+slug+'.CUNPSS-%E7%A5%9E';
   }
-  const part=primary&&passages.find(p=>p.start===first);
-  const title=part?'<h3 class="comparison-heading">'+escapeHTML(headingFor(part))+'</h3>':'';
   if(meta.esvOnline && !cn){
-    const src=englishPassageURL(volume,chapter,first,last);
+    const src=englishPassageURL(chapter,first,last);
     const options=Array.from({length:last-first+1},(_,i)=>'<option value="'+(first+i)+'">'+(first+i)+'</option>').join('');
     const nav=primary?'<div class="esv-tools"><label>Go to verse <select data-esv-verse><option value="">'+numbers+'</option>'+options+'</select></label> <button type="button" data-esv-range hidden>Read passage</button> <button type="button" data-esv-quiet hidden>Quiet Time</button></div>':'';
-    return (meta.book==='JHN'?title:'')+'<div class="esv-passage"'+(primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'')+'>'+nav+'<iframe title="ESV · '+volume+' '+chapter+':'+numbers+'" src="'+escapeHTML(src)+'" data-passage="'+escapeHTML(src)+'"></iframe>'+externalLink(href,'Read on ESV.org')+'</div>';
+    return '<div class="esv-passage"'+(primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'')+'>'+nav+'<iframe title="ESV · '+volume+' '+chapter+':'+numbers+'" src="'+escapeHTML(src)+'" data-passage="'+escapeHTML(src)+'"></iframe>'+externalLink(href,'Read on ESV.org')+'</div>';
   }
+  const part=passages.find(p=>p.start===first);
+  const title=primary&&part?'<h3 class="comparison-heading">'+escapeHTML(headingFor(part))+'</h3>':'';
   const anchor=primary?' tabindex="-1" data-range-start="'+first+'" data-range-end="'+last+'"':'';
   return title+'<p class="edition-reference"'+anchor+'>'+externalLink(href,
     (cn?'阅读':'Read ')+name+' '+chapter+':'+numbers+' · '+edition)+'</p>';
@@ -334,10 +334,6 @@ function bookHref(ch,v=1){
   return 'ruth'+ch+'.html#RUT/'+ch+'/'+v+'/'+lang;
 }
 function drawBookNavigation(){
-  document.body.classList.remove('continuous');
-  document.querySelector('.contents').hidden=false;
-  document.querySelector('.pass-head').hidden=false;
-  el('turns').hidden=false;
   const chapters=el('bookChapters');
   chapters.setAttribute('aria-label',t('选择章节','Choose a chapter'));
   chapters.innerHTML=[1,2,3,4].map(ch=>'<a href="'+bookHref(ch)+'" '+(ch===meta.chapter?'aria-current="page"':'')+'>'+t('第 '+ch+' 章','Ch. '+ch)+'</a>').join('');
@@ -353,7 +349,7 @@ function drawBookNavigation(){
     }
   }
   const turns=el('turns');
-  if(!partIndex&&meta.chapter>1)turns.insertAdjacentHTML('afterbegin','<a class="previous" href="'+bookHref(meta.chapter-1,lang==='zh'?meta.previousChineseStart:(meta.chapter===2?19:meta.chapter===3?17:14))+'">'+t('← 上一章末段','← Previous chapter')+'</a>');
+  if(!partIndex&&meta.chapter>1)turns.insertAdjacentHTML('afterbegin','<a class="previous" href="'+bookHref(meta.chapter-1,meta.chapter===2?19:meta.chapter===3?17:14)+'">'+t('← 上一章末段','← Previous chapter')+'</a>');
   if(partIndex===passages.length-1){
     const next=turns.querySelector('.forward');
     next.removeAttribute('data-part');
@@ -374,48 +370,11 @@ function bookFigure(figure){
 }
 
 // The optional personal chapter is held in this page's memory only.
-function readAtlasProof(script){
-  const proof=JSON.parse(script.textContent);
-  if(proof.meta?.book!==meta.book || proof.meta.chapter!==meta.chapter ||
-     !proof.meta.personalProof || proof.editionInfo?.editions?.[1]!=='English Standard Version · 2025'){
-    throw Error('Choose the bilingual Atlas reading copy for '+meta.esvBook.name+' '+meta.chapter+'.');
-  }
-  // The proof file is user-supplied. Rebuild verse text and notes without copying attributes.
-  const inline=node=>{
-    if(node.nodeType===3)return escapeHTML(node.data);
-    if(node.nodeType!==1)throw Error('Unrecognized content in the reading copy.');
-    let tag,attributes='';
-    if(node.matches('small.ed-note,small.ed-ref')){
-      tag='small';attributes=' class="'+(node.classList.contains('ed-note')?'ed-note':'ed-ref')+'" role="note"';
-    }else if(node.matches('em,i'))tag='em';
-    else if(node.matches('span.esv-caps')){tag='span';attributes=' class="esv-caps"';}
-    else throw Error('Unrecognized markup in the reading copy.');
-    return '<'+tag+attributes+'>'+[...node.childNodes].map(inline).join('')+'</'+tag+'>';
-  };
-  const invalid=()=>new Error('The reading copy must contain the complete chapter in verse order.');
-  if(!Array.isArray(proof.layout?.en))throw invalid();
-  let verse=0;
-  const result=proof.layout.en.map(([kind,rows])=>{
-    if(kind!=='p'||!Array.isArray(rows)||!rows.length)throw invalid();
-    return ['p',rows.map(([n,html,label])=>{
-      if(n!==++verse||label!==String(n)||typeof html!=='string')throw invalid();
-      const fragment=document.createElement('template');
-      fragment.innerHTML=html;
-      if(!fragment.content.textContent.trim())throw invalid();
-      return [n,[...fragment.content.childNodes].map(inline).join(''),label];
-    })];
-  });
-  if(verse!==meta.length)throw invalid();
-  return result;
-}
 function readPersonalChapter(source){
-  const book=meta.esvBook.name;
   const template=document.createElement('template');
   template.innerHTML=source;
-  const proof=template.content.querySelector('script#chapter-data[type="application/json"]');
-  if(proof)return readAtlasProof(proof);
-  const chapter=template.content.querySelector('section[data-reference="'+book+' '+meta.chapter+'"]');
-  if(!chapter)throw Error('Choose a saved ESV.org page containing '+book+' '+meta.chapter+'.');
+  const chapter=template.content.querySelector('section[data-reference="Ruth '+meta.chapter+'"]');
+  if(!chapter)throw Error('Choose a saved ESV.org page containing Ruth '+meta.chapter+'.');
   const readNotes=node=>{
     if(node.nodeType===3)return escapeHTML(node.data);
     if(node.nodeType!==1 || ['SCRIPT','STYLE','IMG','IFRAME','OBJECT','TEMPLATE'].includes(node.tagName))return '';
@@ -437,7 +396,7 @@ function readPersonalChapter(source){
     const rows=[];
     for(const span of para.querySelectorAll('span.verse[data-ref]')){
       const id=span.dataset.ref,v=Number(id.slice(-3));
-      if(id!==meta.esvBook.number+String(meta.chapter).padStart(3,'0')+String(v).padStart(3,'0'))throw Error('The chapter reference does not match.');
+      if(id!=='08'+String(meta.chapter).padStart(3,'0')+String(v).padStart(3,'0'))throw Error('The chapter reference does not match.');
       const text=readNotes(span).trim();
       if(!text)throw Error('A verse is empty.');
       if(!seen.has(v)&&v!==seen.size+1 || seen.has(v)&&v!==seen.size)throw Error('The verses are out of order.');
@@ -445,13 +404,13 @@ function readPersonalChapter(source){
     }
     if(rows.length)blocks.push(['p',rows]);
   }
-  if(seen.size!==meta.length)throw Error('Expected all '+meta.length+' verses of '+book+' '+meta.chapter+'.');
+  if(seen.size!==meta.length)throw Error('Expected all '+meta.length+' verses of Ruth '+meta.chapter+'.');
   return blocks;
 }
 function parseNumberedChapter(source){
   const lines=source.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
   const title=lines.shift().trim();
-  if(!new RegExp('^'+meta.esvBook.name+'\\s+'+meta.chapter+'(?:\\s+\\(?ESV(?: 2025)?\\)?)?$','i').test(title))throw Error('Start the file with “'+meta.esvBook.name+' '+meta.chapter+'”, followed by one numbered verse per line.');
+  if(!new RegExp('^Ruth\\s+'+meta.chapter+'(?:\\s+\\(?ESV(?: 2025)?\\)?)?$','i').test(title))throw Error('Start the file with “Ruth '+meta.chapter+'”, followed by one numbered verse per line.');
   let expected=1,rows=[];const blocks=[];
   for(const line of lines){
     if(!line.trim()){if(rows.length){blocks.push(['p',rows]);rows=[];}continue;}
@@ -465,18 +424,16 @@ function parseNumberedChapter(source){
 }
 function updateEnglishReading(){
   const controls=el('personalChapter');
-  if(!controls)return;
   controls.hidden=lang!=='en'||!!meta.privateRuthSample;
   if(lang!=='en')return;
-  if(meta.book==='JHN'&&!layout.en.length)el('edition').firstElementChild.textContent='English Standard Version · Logos online reader';
   el('removePersonal').hidden=!layout.en.length;
-  el('personalTitle').textContent=layout.en.length?'Reading my typeset chapter':meta.book==='JHN'?'Use my typeset reading copy':'Read from my ESV chapter';
+  el('personalTitle').textContent=layout.en.length?'Personal chapter loaded':'Read from my ESV chapter';
   if(!layout.en.length)return;
   for(const marker of el('verses').querySelectorAll('.verse > sup')){
     const v=marker.parentElement.dataset.v;
     const button=document.createElement('button');
     button.type='button';button.dataset.quietVerse=v;button.textContent=v;
-    button.setAttribute('aria-label','Quiet Time · '+meta.esvBook.name+' '+ref(v));
+    button.setAttribute('aria-label','Quiet Time · Ruth '+ref(v));
     marker.replaceChildren(button);
   }
 }
@@ -489,19 +446,17 @@ function setupPersonalChapter(){
       if(file.size>12000000)throw Error('Choose a single chapter file under 12 MB.');
       const source=await file.text();
       const blocks=/^\s*</.test(source)?readPersonalChapter(source):parseNumberedChapter(source);
-      layout.en=blocks;
-      editionInfo.copyright='The Holy Bible, English Standard Version® (ESV®), © 2001 by Crossway. Personal reading copy.';
-      status.textContent='Loaded for this tab.';control.open=false;
+      layout.en=blocks;status.textContent='Loaded for this tab.';control.open=false;
       draw();const target=verseTarget(verse);target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
     }catch(error){status.textContent=error.message;}
     finally{input.value='';}
   };
-  el('removePersonal').onclick=()=>{layout.en=[];delete editionInfo.copyright;status.textContent='Personal text cleared.';draw();};
+  el('removePersonal').onclick=()=>{layout.en=[];status.textContent='Personal text cleared.';draw();};
 }
 // Biblia's ESV Bible Verse widget sends its content height to the embedding page.
-function englishPassageURL(book,ch,from,to){
+function englishPassageURL(ch,from,to){
   const url=new URL('https://biblia.com/api/plugins/bibleverse');
-  url.search=new URLSearchParams({resourceName:'esv',reference:book+ch+'.'+from+(from===to?'':'-'+to),theme:'no-header',resourcePicker:'false',showVotd:'false',width:'100%'}).toString();
+  url.search=new URLSearchParams({resourceName:'esv',reference:'Ruth'+ch+'.'+from+(from===to?'':'-'+to),theme:'no-header',resourcePicker:'false',showVotd:'false',width:'100%'}).toString();
   return url.href;
 }
 window.addEventListener('message',event=>{
@@ -523,9 +478,9 @@ window.addEventListener('resize',()=>{
 function selectHostedVerse(block,v){
   if(!block)return;
   const frame=block.querySelector('iframe'),range=block.querySelector('[data-esv-range]');
-  const target=v?englishPassageURL(meta.esvBook.name,meta.chapter,v,v):frame.dataset.passage;
+  const target=v?englishPassageURL(meta.chapter,v,v):frame.dataset.passage;
   if(frame.src!==target)frame.src=target;
-  frame.title='ESV · '+meta.esvBook.name+' '+(v?ref(v):ref(+block.dataset.rangeStart,+block.dataset.rangeEnd));
+  frame.title='ESV · Ruth '+(v?ref(v):ref(+block.dataset.rangeStart,+block.dataset.rangeEnd));
   const selector=block.querySelector('[data-esv-verse]');
   if(selector)selector.value=v?String(v):'';
   if(range){range.hidden=!v;block.querySelector('[data-esv-quiet]').hidden=!v;}
@@ -579,8 +534,8 @@ function publisherPassage(blocks, from, to, headings=[], primary=false) {
   }
   return result;
 }
-function comparisonURL(bookName, chapter) {
-  return 'https://www.biblegateway.com/passage/?'+new URLSearchParams({search:bookName+' '+chapter, version:'CUVMPS'});
+function comparisonURL(book, chapter) {
+  return 'https://www.bible.com/zh-CN/bible/48/'+book+'.'+chapter+'.CUNPSS-%E7%A5%9E';
 }
 
 'use strict';
@@ -628,9 +583,6 @@ function headingFor(part){
   return lang==='zh'?headings.find(([v])=>v===part.start)?.[1]||'':'';
 }
 function artType(a){
-  if(a.medium==='drawing')return t('馆藏素描 · 高清复制','Museum drawing · Digital reproduction');
-  if(a.medium==='silver-relief')return t('馆藏银器 · 高清复制','Museum silverwork · Digital reproduction');
-  if(a.medium==='painted-shield')return t('馆藏彩绘盾牌 · 高清复制','Painted shield · Digital reproduction');
   if(a.kind==='historical-reproduction' && a.medium==='monotype')return t('馆藏彩色版画 · 数字复制','Museum colour print · Digital reproduction');
   if(a.kind==='historical-reproduction' && a.medium==='etching')return t('馆藏蚀刻版画 · 高清复制','Museum etching · Digital reproduction');
   if(a.kind==='historical-reproduction' && a.medium==='engraving')return t('馆藏版画 · 高清复制','Museum engraving · Digital reproduction');
@@ -659,8 +611,7 @@ function imageBlock(group,index){
   }
   const person=passage().person;
   const personLink=person && person.verse===group.afterVerse ? personButton(person) : '';
-  const companion=group.plates.length>1&&a.details?'<div class="companion-art">'+group.plates.slice(1).map(plate=>'<button '+open+' data-art-plate="'+plate.id+'"><img alt="" width="52" height="58" src="'+paintings[plate.id]+'"><span>'+t('同段作品','Companion work')+'<strong>'+escapeHTML(pick(plate.title))+'</strong></span></button>').join('')+'</div>':'';
-  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+range(a.ref)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+companion+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+range(a.ref))+personLink+'</div></figcaption></figure>';
+  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+range(a.ref)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+range(a.ref))+personLink+'</div></figcaption></figure>';
 }
 function chapterText(from,to,primary=false){
   if(meta.publisherStudy && !layout[lang]?.length){
@@ -683,7 +634,6 @@ function illustratedPassage(p){
   if(p.person && !plates.some(group=>!group.compact && group.afterVerse===p.person.verse)){
     placements.push([p.person.verse,'<div class="anchor-links">'+personButton(p.person)+'</div>']);
   }
-  for(const figure of p.studyFigures||[])placements.push([figure.afterVerse,bookFigure(figure)]);
   if(p.studyFigure)placements.push([p.studyFigure.afterVerse,bookFigure(p.studyFigure)]);
   for(const stop of p.mapStops||[]){
     placements.push([stop.verse,routeBlock(stop)]);
@@ -712,7 +662,7 @@ function draw(){
   el('bookContext').textContent=pick(meta.context);
   el('chapterTitle').textContent=chapter;
   el('chapterLead').textContent=t('图谱导读 · ','Atlas reading guide · ')+pick(meta.lead);
-  const compare=el('editionCompare');if(compare){compare.hidden=lang!=='zh';compare.href=comparisonURL(meta.title[1].replace(/\s+\d+$/,''),meta.chapter);}
+  const compare=el('editionCompare');if(compare){compare.hidden=lang!=='zh';compare.href=comparisonURL(meta.book,meta.chapter);}
   el('edition').innerHTML='<span>'+escapeHTML(pick(editionInfo.editions))+'</span><span>'+t((lines?'全篇 ':'全章 ')+meta.length+' 节',meta.length+' verses')+'</span>';
   el('skip').textContent=t('跳到本段经文','Skip to the passage');el('contentsTitle').textContent=t('本章段落','Passages');
   const single=passages.length===1;
@@ -812,11 +762,10 @@ function openPanel(kind,groupIndex=0,plateId){
       '<button type="button" data-plate="'+plate.id+'" data-group="'+groupIndex+'" aria-pressed="'+(plate.id===a.id)+'">'+escapeHTML(pick(plate.title))+'</button>'
     ).join('')+'</div>':'';
     const reread='<button class="panel-action" type="button" data-art-jump="'+a.ref[0]+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回读经文','Reread the passage')+' · '+range(a.ref)+'</button>';
-    const zoom=(a.kind==='historical-reproduction'||a.details?.length)?'<button type="button" class="panel-action" data-zoom aria-pressed="false">'+t('查看原尺寸细节','View full-resolution detail')+'</button>':'';
+    const zoom=a.kind==='historical-reproduction'?'<button type="button" class="panel-action" data-zoom aria-pressed="false">'+t('查看原尺寸细节','View full-resolution detail')+'</button>':'';
     const compare=a.lookAgain?'<section class="related-reading art-reading"><h3>'+t('画与经文','Painting and passage')+' · '+range(a.ref)+'</h3>'+chapterText(...a.ref)+'<p class="reading-guide">'+escapeHTML(pick(a.lookAgain))+'</p></section>':'';
     const resume=group.afterVerse!=null&&group.afterVerse!==a.ref[0]?'<button type="button" class="panel-action" data-art-resume="'+group.afterVerse+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回到画前的第 '+group.afterVerse+' 节','Resume at verse '+group.afterVerse)+'</button>':'';
     el('panelContent').innerHTML=switcher+'<div class="painting-viewport"><img src="'+paintings[a.id]+'" alt="'+escapeHTML(pick(a.alt))+'"></div>'+artNotes(a)+zoom+compare+reread+resume;
-    if(a.details?.length)mountArtDetails(a,groupIndex);
   } else if(kind==='person'){
     personPanel(p.person);
   } else {
@@ -883,8 +832,6 @@ function updateMainLink(v){
 }
 function switchLanguage(){
   const old=saveHere();
-  returnPoint=null;
-  old.returnPoint=null;
   const v=old.v;
   const previousStart=passage().start;
   const marked=el('verses').querySelector('.verse.marked')?.dataset.v;
@@ -892,7 +839,7 @@ function switchLanguage(){
   setPassage(v,lang==='zh'?'en':'zh');
   if(location.protocol!=='file:'){try{localStorage.setItem('bva-language',lang);}catch{}}
   draw();
-  if(previousStart!==passage().start){
+  if(previousStart!==passage().start && (old.pos==='reading'||old.pos==='top'||!el(old.pos))){
     old.pos='v'+v;old.offset=0;
   }
   if(meta.esvOnline&&lang==='en'&&!layout.en.length&&v!==passage().start){
@@ -933,7 +880,7 @@ document.addEventListener('click',event=>{
   }
   else if(b.dataset.route){route=b.dataset.route;drawRoute();saveHere();}
   else if(b.dataset.jump){go(Number(b.dataset.jump),'verse',b.closest('[data-anchor]').id);}
-  else if(b.dataset.open){openPanel(b.dataset.open,Number(b.dataset.group||0),b.dataset.artPlate);}
+  else if(b.dataset.open){openPanel(b.dataset.open,Number(b.dataset.group||0));}
   else if(b.hasAttribute('data-zoom')){
     const zoomed=b.getAttribute('aria-pressed')!=='true';
     b.setAttribute('aria-pressed',String(zoomed));
