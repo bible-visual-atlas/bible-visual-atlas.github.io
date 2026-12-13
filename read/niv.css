@@ -29,4 +29,10 @@
 #reference{scroll-margin-top:calc(var(--atlas-nav-height,70px) + 1rem)}
 .niv-next{display:flex;justify-content:space-between;padding-top:1rem;margin-top:1.5rem;gap:1rem;border-top:1px solid #d7cdb9}
 @media(max-width:650px){.niv-bar{font-size:12px;gap:.6rem}.niv-bar button{padding:.4rem .8rem}.niv-text .verse sup button{min-height:1.65rem}}
+#versions .edition-more{width:100%;font-size:.94rem;margin-top:.55rem;color:#644b26}
+#versions .edition-more summary{cursor:pointer;width:fit-content;padding:6px 0;font-weight:600}
+#versions .edition-more div{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem;margin:.5rem 0}
+#versions .edition-more a{display:inline;color:#79561f;padding:0;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:.22em;width:auto}
+.niv-bar [role=group]{flex:none}.niv-bar button{white-space:nowrap}
+.niv-bar>span{flex:1 1 16rem;min-width:0;overflow-wrap:anywhere}
 @media print{.niv-text,.niv-credit,.niv-bar{display:none!important}}

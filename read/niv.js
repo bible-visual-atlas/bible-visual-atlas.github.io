@@ -1,6 +1,30 @@
 'use strict';
 // This file runs in the reading page. It never receives API credentials.
-const NIV = (() => {
+const AtlasText = (() => {
+  const editions={
+    NIV:{short:'NIV',name:'New International Version',publisher:'Biblica',url:'https://www.biblica.com/',external:'111',suffix:'NIV'},
+    NASB2020:{short:'NASB 2020',name:'New American Standard Bible 2020',publisher:'The Lockman Foundation',url:'https://www.lockman.org/',external:'2692',suffix:'NASB2020'}
+  };
+  const valid=k=>Object.hasOwn(editions,k);
+  let selected=new URLSearchParams(location.search).get('edition');
+  try{
+    if(!valid(selected))selected=sessionStorage.getItem('atlas-edition');
+    if(valid(selected))sessionStorage.setItem('atlas-edition',selected);
+  }catch{}
+  if(!valid(selected))selected='NIV';
+  function choose(k){
+    if(!valid(k))return;
+    selected=k;
+    try{sessionStorage.setItem('atlas-edition',k);}catch{}
+    const url=new URL(location.href);
+    url.searchParams.set('edition',k);
+    history.replaceState(history.state,'',url);
+  }
+  function bar(){
+    return '<div role="group" aria-label="English translation">'+Object.entries(editions).map(([k,ed])=>
+      '<button type="button" data-edition="'+k+'" aria-pressed="'+(k===selected)+'">'+ed.short+'</button>').join('')+
+      '</div><span>'+editions[selected].name+' · '+attribution(selected)+'</span>';
+  }
   const endpoint = 'https://script.google.com/macros/s/AKfycbyctIU0ukB83zQ8u1pgM0IyX7OKyuI5_PL3FWbtpYAve3YwNsN8qzqvxU1LGUZX1fVJ/exec';
   const esc = text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const entries = new Map();
@@ -75,23 +99,25 @@ const NIV = (() => {
     if(!numbers.length)throw Error('missing');
     const copyright=document.createElement('template');
     copyright.innerHTML=data.copyright;
-    return {blocks,numbers,titles,copyright:copyright.content.textContent.trim(),token:data.token};
+    return {edition:data.edition,blocks,numbers,titles,copyright:copyright.content.textContent.trim(),token:data.token};
   }
-  async function load(ref){
-    const existing=entries.get(ref);
+  async function load(ref,edition=selected){
+    if(!valid(edition))throw Error('edition');
+    const key=edition+':'+ref;
+    const existing=entries.get(key);
     if(existing&&existing.expires>Date.now())return existing.work;
     if(entries.size>=4)entries.delete(entries.keys().next().value);
     const work=(async()=>{
-      const res=await fetch(endpoint+'?ref='+encodeURIComponent(ref),{cache:'no-store',credentials:'omit',
+      const res=await fetch(endpoint+'?'+new URLSearchParams({ref,edition}),{cache:'no-store',credentials:'omit',
         headers:{Accept:'application/json'},signal:AbortSignal.timeout(18000)});
       if(!res.ok)throw Error(String(res.status));
       const data=await res.json();
       if(data.status)throw Error(String(data.status));
-      if(data.ref!==ref||!data.token||!data.copyright)throw Error('metadata');
+      if(data.edition!==edition||data.ref!==ref||!data.token||!data.copyright)throw Error('metadata');
       return parse(data);
     })();
-    entries.set(ref,{work,expires:Date.now()+1800000});
-    try{return await work;}catch(e){entries.delete(ref);throw e;}
+    entries.set(key,{work,expires:Date.now()+1800000});
+    try{return await work;}catch(e){entries.delete(key);throw e;}
   }
   function loadReporting(retry=true){
     const script=document.createElement('script');
@@ -131,16 +157,21 @@ const NIV = (() => {
     }
     return '<div class="niv-text" lang="en" translate="no">'+out+'</div>';
   }
-  const attribution='<a href="https://www.biblica.com/" rel="noopener noreferrer" target="_blank">Biblica</a> · <a href="https://api.bible/" rel="noopener noreferrer" target="_blank">API.Bible</a>';
-  const credit=doc=>'<p class="niv-credit">'+esc(doc.copyright)+' '+attribution+'</p>';
+  function attribution(k){
+    const ed=editions[k];
+    return '<a href="'+ed.url+'" rel="noopener noreferrer" target="_blank">'+ed.publisher+'</a> · <a href="https://api.bible/" rel="noopener noreferrer" target="_blank">API.Bible</a>';
+  }
+  const credit=doc=>'<p class="niv-credit">'+esc(doc.copyright)+' '+attribution(doc.edition)+'</p>';
   function error(e,ref){
     const reason=e.message==='429'?'The reading limit has been reached. Please try again later.':
-      e.message==='incomplete'?'This chapter could not be verified in full.':'NIV is temporarily unavailable.';
-    const fallback='<a href="https://www.bible.com/bible/111/'+encodeURIComponent(ref)+'.NIV" target="_blank" rel="noopener noreferrer">Read this chapter on Bible.com ↗</a>';
+      e.message==='incomplete'?'This chapter could not be verified in full.':editions[selected].short+' is temporarily unavailable.';
+    const ed=editions[selected];
+    const fallback='<a href="https://www.bible.com/bible/'+ed.external+'/'+encodeURIComponent(ref)+'.'+ed.suffix+'" target="_blank" rel="noopener noreferrer">Read this chapter on Bible.com ↗</a>';
     return '<div role="status" class="niv-state">'+reason+' <button type="button" data-niv-retry>Try again</button> '+fallback+'</div>';
   }
   for(const type of ['copy','cut','dragstart'])document.addEventListener(type,e=>{
     if(e.target.closest?.('.niv-text') || document.getSelection()?.anchorNode?.parentElement?.closest('.niv-text'))e.preventDefault();
   });
-  return {load,view,render,credit,error,attribution,forget:ref=>entries.delete(ref)};
+  return {load,view,render,credit,error,bar,choose,get selected(){return selected;},get current(){return editions[selected];},
+    forget:ref=>entries.delete(selected+':'+ref)};
 })();

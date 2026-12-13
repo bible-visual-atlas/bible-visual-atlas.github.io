@@ -22,18 +22,21 @@ function render() {
   if(book.id==='1SA'){
     const study=new URL('1samuel'+chapter+'.html',location.href);
     study.hash=fragment(book.id,chapter,verse,lang);
+    if(lang==='en' && typeof AtlasText!=='undefined')study.searchParams.set('edition',AtlasText.selected);
     location.replace(study.href);
     return;
   }
   if(book.id==='RUT'){
     const study=new URL('ruth'+chapter+'.html',location.href);
     study.hash=fragment('RUT',chapter,Math.min(verse,[22,23,18,22][chapter-1]),lang);
+    if(lang==='en' && typeof AtlasText!=='undefined')study.searchParams.set('edition',AtlasText.selected);
     location.replace(study.href);
     return;
   }
   if(book.id==='JHN' && chapter===20){
     const study=new URL('john20.html',location.href);
     study.hash=fragment('JHN',20,Math.min(verse,31),lang);
+    if(lang==='en' && typeof AtlasText!=='undefined')study.searchParams.set('edition',AtlasText.selected);
     location.replace(study.href);
     return;
   }
@@ -41,7 +44,7 @@ function render() {
   const toggle = () => {
     const other = zh ? 'en' : 'zh';
     try { localStorage.setItem('bva-language', other); } catch {}
-    next(book.id, chapter, verse, other);
+    next(book.id, chapter, Number(location.hash.split('/')[2])||verse, other);
   };
   AtlasNav.update('read', lang, toggle, fragment(book.id, chapter, verse, lang));
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
@@ -80,21 +83,23 @@ function render() {
   const esvPath = esvBook.replaceAll(' ','+')+'+'+chapter;
   const gateway=(edition,verseNumber)=>'https://www.biblegateway.com/passage/?'+new URLSearchParams({search:esvBook+' '+chapter+(verseNumber?':'+verseNumber:''),version:edition});
   const shen=(verseNumber)=>'https://www.bible.com/zh-CN/bible/48/'+passage+(verseNumber?'.'+verseNumber:'')+'.CUNPSS-%E7%A5%9E';
-  const translations = [
-    [text('简体和合本 · CUVS','Chinese Union Version · CUVS'), gateway('CUVS')],
-    [text('新标点和合本 · 简体神版','Chinese Union Version with New Punctuation · Simplified Shen'), shen()],
-    ['English Standard Version · 2025', 'https://www.esv.org/'+esvPath+'/']
-  ];
   function link(label, url) {
-    const a = element('a',label+' ↗'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; return a;
+    const a=element('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
   }
-  get('versions').replaceChildren(...translations.map(([label,url])=>link(label,url)));
-  if(verse>1){
-    const specific = zh ? gateway('CUVS',verse) : 'https://www.esv.org/'+esvPath+':'+verse+'/';
-    get('versions').append(link(text('转到第 '+verse+' 节','ESV · Verse '+verse), specific));
-    if(zh)get('versions').append(link('简体神版对照 · 第 '+verse+' 节', shen(verse)));
+  const refs=element('details','');
+  refs.className='edition-more';
+  refs.append(element('summary',text('版本参考','Edition references')));
+  const links=element('div','');
+  links.append(link(text('简体神版','Simplified Shen edition'),shen()),link('ESV 2025','https://www.esv.org/'+esvPath+'/'));
+  refs.append(links);
+  const versions=get('versions');
+  versions.replaceChildren();
+  if(zh){
+    versions.append(link('简体和合本 · CUVS',gateway('CUVS')));
+    if(verse>1)versions.append(link('转到第 '+verse+' 节',gateway('CUVS',verse)),link('简体神版对照 · 第 '+verse+' 节',shen(verse)));
   }
-  if(typeof NIV!=='undefined')openNivChapter(book,chapter,verse,zh);
+  versions.append(refs);
+  if(typeof AtlasText!=='undefined')openEnglishChapter(book,chapter,verse,zh);
   const guide = catalog.guides[passage] || [];
   get('guides').hidden = guide.length === 0;
   get('guideTitle').textContent = text('读过这章之后','After reading');
@@ -114,16 +119,33 @@ function render() {
   }));
 }
 let readingRevision=0;
-async function openNivChapter(book,chapter,verse,zh){
+async function openEnglishChapter(book,chapter,verse,zh){
   const box=get('niv-chapter');
   const rev=++readingRevision;
   box.hidden=zh;
   box.replaceChildren();
   if(zh)return;
   const ref=book.id+'.'+chapter;
-  box.innerHTML='<p class="niv-state" role="status">Opening NIV…</p>';
+  const header='<div class="niv-bar">'+AtlasText.bar()+'</div>';
+  box.innerHTML=header+'<p class="niv-state" role="status">Opening '+AtlasText.current.short+'…</p>';
+  box.onclick=e=>{
+    const option=e.target.closest('[data-edition]');
+    if(option && option.dataset.edition!==AtlasText.selected){
+      AtlasText.choose(option.dataset.edition);
+      openEnglishChapter(book,chapter,Number(location.hash.split('/')[2])||verse,false);
+      box.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    }
+    const b=e.target.closest('[data-niv-verse]');
+    if(b){
+      const n=Number(b.dataset.nivVerse);
+      box.querySelector('.marked')?.classList.remove('marked');
+      get('v'+n)?.classList.add('marked');
+      history.replaceState(null,'',fragment(book.id,chapter,n,'en'));
+    }
+    if(e.target.closest('.niv-next a'))get('reference').scrollIntoView({block:'start'});
+  };
   try{
-    const doc=await NIV.load(ref);
+    const doc=await AtlasText.load(ref);
     if(rev!==readingRevision)return;
     const at=books.indexOf(book);
     const neighbor=step=>{
@@ -133,25 +155,14 @@ async function openNivChapter(book,chapter,verse,zh){
       const n=target===book?c:step<0?target.chapters:1;
       return '<a href="'+fragment(target.id,n,1,'en')+'">'+(step<0?'← ':'')+target.en+' '+n+(step>0?' →':'')+'</a>';
     };
-    box.innerHTML='<div class="niv-bar"><strong>NIV</strong><span>New International Version · '+NIV.attribution+'</span></div>'+
-      NIV.render(doc,1,Infinity,'chapter')+NIV.credit(doc)+'<nav class="niv-next" aria-label="Chapter navigation">'+neighbor(-1)+neighbor(1)+'</nav>';
-    NIV.view(doc);
-    const select=n=>{
-      box.querySelector('.marked')?.classList.remove('marked');
-      const v=get('v'+n);if(!v)return;
-      v.classList.add('marked');
-      history.replaceState(null,'',fragment(book.id,chapter,n,'en'));
-    };
-    box.onclick=e=>{
-      const b=e.target.closest('[data-niv-verse]');
-      if(b)select(+b.dataset.nivVerse);
-      if(e.target.closest('.niv-next a'))get('reference').scrollIntoView({block:'start'});
-    };
-    if(verse>1&&get('v'+verse)){select(verse);get('v'+verse).scrollIntoView({block:'start'});}
+    box.innerHTML=header+
+      AtlasText.render(doc,1,Infinity,'chapter')+AtlasText.credit(doc)+'<nav class="niv-next" aria-label="Chapter navigation">'+neighbor(-1)+neighbor(1)+'</nav>';
+    AtlasText.view(doc);
+    if(verse>1&&get('v'+verse)){get('v'+verse).classList.add('marked');get('v'+verse).scrollIntoView({block:'start'});}
   }catch(e){
     if(rev!==readingRevision)return;
-    box.innerHTML=NIV.error(e,ref);
-    box.querySelector('[data-niv-retry]').onclick=()=>openNivChapter(book,chapter,verse,zh);
+    box.innerHTML=header+AtlasText.error(e,ref);
+    box.querySelector('[data-niv-retry]').onclick=()=>openEnglishChapter(book,chapter,verse,zh);
   }
 }
 
