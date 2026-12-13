@@ -210,7 +210,7 @@ dialog.art-panel{width:min(1100px,calc(100% - 26px))}dialog img{width:100%;displ
 
 :lang(en) .verse+.verse::before{content:' '}
 
-</style><link rel="stylesheet" href="niv.css?v=20261213b"><script src="niv.js?v=20261213b"></script></head>
+</style><link rel="stylesheet" href="niv.css?v=20261213b"><script src="niv.js?v=20261213b"></script><link rel="stylesheet" href="../atlas-geo.css?v=geo1"><script src="../atlas-geo.js?v=geo1"></script></head>
 <body><a href="#reading" id="skip" class="skip">跳到本段经文</a>
 <header id="atlas-header"><nav id="nav"></nav></header>
 <div class="chapter-banner"><div class="banner-inner"><div><p class="overline" id="bookContext"></p><h1 id="chapterTitle"></h1><p id="chapterLead"></p></div><p class="edition" id="edition"></p></div></div>
@@ -324,14 +324,15 @@ function bookFigure(figure){
     const names=t(['法勒斯','希斯仑','兰','亚米拿达','拿顺','撒门','波阿斯','俄备得','耶西','大卫'],['Perez','Hezron','Ram','Amminadab','Nahshon','Salmon','Boaz','Obed','Jesse','David']);
     return '<figure id="family" data-anchor class="atlas-inset"><figcaption><small class="overline">4:18–22</small><h3>'+t('法勒斯的后代','The descendants of Perez')+'</h3></figcaption><ol class="lineage">'+names.map(n=>'<li>'+n+'</li>').join('')+'</ol><p>'+t('按经文顺序，每个名字接着上一位所生的儿子。第17节先点出其中最后三代。','Each name follows the father named immediately before it. Verse 17 has already introduced the last three generations.')+'</p><a href="'+bookHref(1,19)+'">'+t('回读 1:19–22 · 拿俄米抵达伯利恒','Revisit 1:19–22 · Naomi arrives in Bethlehem')+'</a></figure>';
   }
-  const labels=t(['犹大','伯利恒','死海','摩押','位置示意图。摩押是死海以东的地区；经文没有指明一家人住在哪座城，也没有交代归途。'],['Judah','Bethlehem','Dead Sea','Moab','Schematic map. Moab lies east of the Dead Sea. The book gives neither the family’s town in Moab nor their route.']);
-  const v=figure.afterVerse;
-  const title=v===2?t('从伯利恒到摩押','From Bethlehem to Moab'):t('从摩押回伯利恒','From Moab to Bethlehem');
-  return '<figure id="moab-map" data-anchor class="atlas-inset"><figcaption><small class="overline">1:'+v+'</small><h3>'+title+'</h3></figcaption><svg role="img" aria-label="'+title+'" viewBox="0 0 540 210"><rect width="540" height="210" rx="5" fill="#eae1c9"/><path d="M287 0 Q296 13 287 29 T289 54" stroke="#9cbfc1" fill="none" stroke-width="3"/><path d="M283 48 Q298 42 306 55 Q309 70 301 96 L291 123 Q280 148 275 177 Q270 193 263 189 Q260 181 263 160 L269 134 Q264 119 271 104 Q278 81 279 60Z" fill="#88acb3"/><g text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#66583d"><text x="141" y="127">'+labels[0]+'</text><text x="405" y="134">'+labels[3]+'</text></g><circle cx="165" cy="58" r="5" fill="#765024"/><text x="153" y="54" text-anchor="end" font-size="18" fill="#293c3d">'+labels[1]+'</text><text x="315" y="92" font-size="14" fill="#395f68">'+labels[2]+'</text><path d="M493 48 V24 M488 31 L493 23 L498 31" fill="none" stroke="#675e49"/><text x="493" y="17" text-anchor="middle" font-size="12">N</text></svg><p>'+labels[4]+'</p><div class="anchor-links">'+verseButton(v,t('回读 1:','Reread 1:')+v)+'</div></figure>';
+  const map=AtlasGeo.ruth(figure.afterVerse);
+  return AtlasGeo.figure(map,lang,0);
 }
-
-
-
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#moab-map [data-map-point]');
+  if(!b)return;
+  const fig=b.closest('#moab-map');
+  AtlasGeo.select(fig,AtlasGeo.ruth(+fig.dataset.mapVerse),Number(lang==='en'),+b.dataset.mapPoint);
+});
 // Render each edition's own print blocks, keeping every note in its source text run.
 function publisherPassage(blocks, from, to, headings=[], primary=false) {
   const pending = new Map(headings.filter(([v]) => v >= from && v <= to));
