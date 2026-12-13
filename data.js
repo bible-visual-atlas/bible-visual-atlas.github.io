@@ -5,7 +5,7 @@ const SOURCES = {
   "rev1": "https://www.esv.org/Revelation+1/",
   "sinai": "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-egypt/what-is-the-sinai/",
   "sinaiGeo": "https://www.openbible.info/geo/modern/mb374b4",
-  "patmos": "https://www.keybiodiversityareas.org/en/site/factsheet/1109",
+  "patmos": "https://www.openbible.info/geo/ancient/a8f60f3",
   "film": "https://www.biblefilmproject.com/",
   "illustrated": "https://illustrated-bible.com/",
   "copyright": "https://www.crossway.org/permissions/",
@@ -74,8 +74,8 @@ const PLACES = {
       "en": "Patmos · Greece",
       "zh": "拔摩岛 · 希腊"
     },
-    "lat": 37.3333,
-    "lon": 26.5667,
+    "lat": 37.3250,
+    "lon": 26.541667,
     "status": {
       "en": "Identifiable geographic place",
       "zh": "可识别的地理地点"
@@ -87,7 +87,7 @@ const PLACES = {
       "zh": "启示录1:9记载约翰在拔摩岛；第4章天上宝座属于异象，不具有可在地球地图上标注的坐标。"
     },
     "source": "https://www.esv.org/Revelation+1/",
-    "coords": "https://www.keybiodiversityareas.org/en/site/factsheet/1109"
+    "coords": "https://www.openbible.info/geo/ancient/a8f60f3"
   }
 };
 const EVIDENCE = {
