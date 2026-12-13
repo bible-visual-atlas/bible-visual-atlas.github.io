@@ -19,8 +19,8 @@ function render() {
   const lang = (language || initialLanguage) === 'en' ? 'en' : 'zh';
   const zh = lang === 'zh';
   const text = (chinese, english) => zh ? chinese : english;
-  if(book.id==='1SA'){
-    const study=new URL('1samuel'+chapter+'.html',location.href);
+  if(book.id==='1SA'||book.id==='2SA'){
+    const study=new URL((book.id==='2SA'?'2samuel':'1samuel')+chapter+'.html',location.href);
     study.hash=fragment(book.id,chapter,verse,lang);
     if(lang==='en' && typeof AtlasText!=='undefined')study.searchParams.set('edition',AtlasText.selected);
     location.replace(study.href);
@@ -60,6 +60,11 @@ function render() {
   if(samuel){
     samuel.href=fragment('1SA',1,1,lang);
     samuel.textContent=text('撒母耳记上 · 全卷31章','1 Samuel · All 31 chapters');
+  }
+  const second=get('samuel2');
+  if(second){
+    second.href=fragment('2SA',1,1,lang);
+    second.textContent=text('撒母耳记下 · 全卷24章','2 Samuel · All 24 chapters');
   }
   const sample=get('sample');
   sample.href=fragment('JHN',20,1,lang);
