@@ -674,14 +674,14 @@ function draw(){
   const turn=(i,label,cls)=>'<a class="'+cls+'" data-part="'+i+'" href="'+hashFor(passages[i].start)+'">'+label+'</a>';
   el('turns').innerHTML=(partIndex?turn(partIndex-1,t('← 上一段','← Previous passage'),'previous'):'')+(partIndex<passages.length-1?turn(partIndex+1,t('下一段 →','Next passage →'),'forward'):turn(0,t(lines?'回到本篇开头 ↑':'回到本章开头 ↑','Return to the beginning ↑'),'forward'));
   if(meta.bookLength)drawBookNavigation();
-  el('sourcesTitle').textContent=(!editionInfo.readingLinks && passages.some(part=>part.route||part.mapStops?.length)?t('译本、地图与创作说明','Editions, map, and artwork'):t('译本与创作说明','Editions and editorial notes'));
+  el('sourcesTitle').textContent=(!editionInfo.readingLinks && passages.some(part=>part.route||part.mapStops?.length)?t('译本、地图与创作说明','Editions, map, and artwork'):t('版本与创作说明','Editions and editorial notes'));
   const sources=meta.sources.map(([url,zh,en])=>externalLink(url,t(zh,en))).join('');
   if(editionInfo.readingLinks){
-    const cuvs=externalLink(editionInfo.readingLinks[0],'简体和合本（CUVS）');
-    const editions=lang==='zh'?'中文以简体和合本CUVS为底本，经文内容、章内小标题、译注参照《新标点和合本》（简体神版），译注随原句显示。 '+cuvs:
+    const cuvs=externalLink(editionInfo.readingLinks[0],t('简体和合本（CUVS）','Chinese Union Version (Simplified) · CUVS'));
+    const editions=lang==='zh'?'中文以简体和合本CUVS为底本，经文内容、章内小标题、译注参照《新标点和合本》（简体神版），译注随原句显示。':
       'English text and notes are provided by API.Bible. The Atlas pairs each passage with illustrations and reflections.';
     el('sourcesContent').innerHTML='<p class="edition-line">'+editions+'</p><p>'+escapeHTML(pick(editionInfo.artCredit))+'</p>'+
-      '<details class="edition-more"><summary>'+t('版本参考','Edition references')+'</summary><div>'+sources+'</div></details>'+
+      '<details class="edition-more"><summary>'+t('版本参考','Edition references')+'</summary><div>'+cuvs+sources+'</div></details>'+
       (lang==='en'&&editionInfo.copyright?'<small class="edition-copyright" lang="en">'+escapeHTML(editionInfo.copyright)+'</small>':'');
   }else{
     el('sourcesContent').innerHTML='<p>'+escapeHTML(pick(editionInfo.credits))+'</p>'+sources+'<p>'+escapeHTML(pick(editionInfo.artCredit))+'</p>';
