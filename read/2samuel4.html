@@ -200,6 +200,17 @@ figure.samuel-map{margin:1.5em 0;padding:clamp(14px,3vw,24px);background:#f1ebdd
 .samuel-map text{font:15px var(--sans);text-anchor:middle;fill:#283b42}.samuel-map circle{fill:#785828}
 .samuel-map .contour,.samuel-map .travel,.samuel-map .arrow{fill:none;stroke:#aaa183;stroke-width:2}
 .samuel-map .travel,.samuel-map .arrow{stroke:#89653d}.samuel-map .travel{stroke-dasharray:5 4}.samuel-map p{font:.95rem/1.7 var(--sans)}
+.pair-question{font:1.08rem/1.75 var(--serif);border-left:2px solid #b2955b;padding-left:1em;margin:1rem 0 1.5rem}
+.pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.pair-grid figure{margin:0;min-width:0}
+.pair-grid img{height:auto;aspect-ratio:3/2;border-radius:2px}
+.pair-grid figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 0;gap:6px 12px;border-bottom:1px solid var(--line)}
+.pair-grid h3{font:600 1.19rem/1.4 var(--serif);margin:0}
+.pair-grid .pair-link{font:600 .9rem/1.5 var(--sans);color:#684911;border:1px solid #bba476;padding:8px 12px;min-height:40px;text-decoration:none;background:transparent;cursor:pointer;border-radius:2px}
+.pair-grid .pair-link:hover,.pair-grid .pair-link:focus-visible{background:#173342;border-color:#173342;color:#fff9eb}
+[data-art-pair]:focus-visible,.pair-grid .pair-link:focus-visible{outline:2px solid #715826;outline-offset:3px}
+@media(max-width:650px){.pair-grid{grid-template-columns:minmax(0,1fr)}.pair-question{font-size:1rem;margin:.8rem 0 1.15rem}.pair-grid .pair-link{min-height:44px}.art-panel .panel-header button{flex-shrink:0}.art-panel:has(.pair-grid) h2{font-size:clamp(22px,6.5vw,30px)}.art-panel:has(.pair-grid) .panel-header{margin-bottom:14px}}
+
 #visualIndex{margin:0 0 1.1rem;border-block:1px solid var(--line);font:.94rem/1.45 var(--sans)}
 #visualIndex summary{padding:.75rem 0;color:var(--ink);cursor:pointer;font-weight:650}
 #visualIndex ul{list-style:none;margin:0;padding:0 0 .5rem;max-height:44vh;overflow:auto}
@@ -232,7 +243,7 @@ figure.samuel-map{margin:1.5em 0;padding:clamp(14px,3vw,24px);background:#f1ebdd
 <button type="button" id="returnToStudy" hidden></button>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-inner"><header class="panel-header"><span id="panelType" class="overline"></span><button type="button" id="closePanel"></button></header><h2 id="panelTitle"></h2><div id="panelContent"></div></div></dialog>
 <noscript>请用启用 JavaScript 的浏览器打开样章。Please enable JavaScript to read this edition.</noscript>
-<script type="application/json" id="chapter-data">{"meta":{"visualIndex":[{"id":"pool-of-gibeon","ch":2,"title":["在基遍池旁相遇","Meeting at Gibeon"],"v":13,"kind":"map"},{"id":"two-cities","ch":5,"title":["从希伯仑到耶路撒冷","From Hebron to Jerusalem"],"v":9,"kind":"map"},{"id":"ark-jerusalem","ch":6,"title":["大卫在约柜前跳舞","David Dancing Before the Ark"],"v":15,"kind":"art"},{"id":"mount-of-olives","ch":15,"title":["离城、过溪、上山","Out of the city, across the valley"],"v":30,"kind":"map"},{"id":"shelter-east","ch":17,"title":["渡河以后，谁来接待？","Who welcomes them across the Jordan?"],"v":29,"kind":"map"},{"id":"david-grief","ch":18,"title":["大卫哀悼押沙龙","David Mourning Absalom"],"v":33,"kind":"art"}],"book":"2SA","bookLength":24,"chapter":4,"length":12,"title":["撒母耳记下 4","2 Samuel 4"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["从伊施波设听见死讯读起，看到底是谁把另一桩死讯送到大卫面前。","Ish-Bosheth receives news of a death. Follow the next report as it reaches David."],"publisherStudy":true,"chineseEdition":"CUVS","defaultLanguage":"zh","parallels":{},"previousStart":31,"sources":[["https://www.bible.com/zh-CN/bible/48/2SA.4.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/2SA.4.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/2SA.4.NIV","NIV","NIV"],["https://www.esv.org/2+Samuel+4/","ESV 2025","ESV 2025"]]},"passages":[{"start":1,"end":12,"question":{"title":["利甲和巴拿怎样向大卫解释自己的行为？大卫却怎样称呼死去的伊施波设？","How do Rechab and Baanah explain their actions? How does David describe the man who died?"],"body":["",""],"refs":[8,9,10,11]},"quiet":{"title":["重读 4:11","Reread 4:11"],"ref":[11,11],"body":["留意大卫说到那个人在自己家里的情景。谁的安危容易被我的利益遮住？","Notice David’s mention of the man in his own home. Whose safety might my interests obscure?"],"chosenPrompt":["把所选的经节慢读一遍。哪一个词让你停下来？","Read your verse slowly. Which word makes you pause?"]}}],"editionInfo":{"editions":["简体和合本 · CUVS 校读","NIV · NASB 2020"],"readingLinks":["https://www.biblegateway.com/passage/?search=2%20Samuel%204&version=CUVS"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图示意经文中的地点，历史画作的作者和出处列在画旁。","Bible Visual Atlas provides the reading guides, questions and Quiet Time prompts. Maps are schematic. Historical artworks are credited alongside the images."]},"headings":[[1,"伊施波设被杀"]],"layout":{"zh":[["p",[[1,"扫罗的儿子伊施波设听见押尼珥死在希伯仑，手就发软；以色列众人也都惊惶","1"],[2,"扫罗的儿子伊施波设有两个军长，一名巴拿，一名利甲，是便雅悯支派、比录人临门的儿子。比录也属便雅悯。","2"],[3,"比录人早先逃到基他音，在那里寄居，直到今日。","3"]]],["p",[[4,"扫罗的儿子约拿单有一个儿子名叫米非波设，是瘸腿的。扫罗和约拿单死亡的消息从耶斯列传到的时候，他才五岁。他乳母抱着他逃跑；因为跑得太急，孩子掉在地上，腿就瘸了。","4"]]],["p",[[5,"一日，比录人临门的两个儿子利甲和巴拿出去，约在午热的时候到了伊施波设的家；伊施波设正睡午觉。","5"],[6,"他们进了房子，假作要取麦子，就刺透伊施波设的肚腹，逃跑了。","6"],[7,"他们进房子的时候，伊施波设正在卧房里躺在床上，他们将他杀死，割了他的首级，拿着首级在亚拉巴走了一夜，","7"],[8,"将伊施波设的首级拿到希伯仑见大卫王，说：王的仇敌扫罗曾寻索王的性命。看哪，这是他儿子伊施波设的首级；耶和华今日为我主我王在扫罗和他后裔的身上报了仇。","8"],[9,"大卫对比录人临门的儿子利甲和他兄弟巴拿说：我指着救我性命脱离一切苦难、永生的耶和华起誓：","9"],[10,"从前有人报告我说，扫罗死了，他自以为报好消息；我就拿住他，将他杀在洗革拉，这就作了他报消息的赏赐。","10"],[11,"何况恶人将义人杀在他的床上，我岂不向你们讨流他血的罪、从世上除灭你们呢？","11"],[12,"于是大卫吩咐少年人将他们杀了，砍断他们的手脚，挂在希伯仑的池旁，却将伊施波设的首级葬在希伯仑押尼珥的坟墓里。","12"]]]],"en":[]},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12]],"en":[]},"paintings":{}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
+<script type="application/json" id="chapter-data">{"meta":{"visualIndex":[{"id":"mourning-at-ziklag","ch":1,"title":["洗革拉的暮色","Dusk at Ziklag"],"v":12,"ref":[11,12],"original":true,"kind":"art"},{"id":"pool-of-gibeon","ch":2,"title":["在基遍池旁相遇","Meeting at Gibeon"],"v":13,"ref":null,"original":false,"kind":"map"},{"id":"two-cities","ch":5,"title":["从希伯仑到耶路撒冷","From Hebron to Jerusalem"],"v":9,"ref":null,"original":false,"kind":"map"},{"id":"ark-jerusalem","ch":6,"title":["大卫在约柜前跳舞","David Dancing Before the Ark"],"v":15,"ref":[14,15],"original":false,"kind":"art"},{"id":"cedar-house","ch":7,"title":["香柏木的宫中","In the House of Cedar"],"v":3,"ref":[2,3],"original":true,"kind":"art"},{"id":"a-place-at-the-table","ch":9,"title":["王席上的一个位置","A Place at the King’s Table"],"v":13,"ref":[11,13],"original":true,"kind":"art"},{"id":"nathan-speaks","ch":12,"title":["你就是那人","You Are the Man"],"v":14,"ref":[7,14],"original":true,"kind":"art"},{"id":"father-and-son","ch":14,"title":["父亲的一吻","A Father’s Kiss"],"v":33,"ref":[33,33],"original":true,"kind":"art"},{"id":"absalom-at-the-gate","ch":15,"title":["城门路旁","On the Road to the Gate"],"v":6,"ref":[2,6],"original":true,"kind":"art"},{"id":"mount-of-olives","ch":15,"title":["离城、过溪、上山","Out of the city, across the valley"],"v":30,"ref":null,"original":false,"kind":"map"},{"id":"shelter-east","ch":17,"title":["渡河以后，谁来接待？","Who welcomes them across the Jordan?"],"v":29,"ref":null,"original":false,"kind":"map"},{"id":"david-grief","ch":18,"title":["大卫哀悼押沙龙","David Mourning Absalom"],"v":33,"ref":[32,33],"original":false,"kind":"art"},{"id":"king-at-the-gate","ch":19,"title":["王又坐在城门口","The King Takes His Seat"],"v":8,"ref":[8,8],"original":true,"kind":"art"}],"book":"2SA","bookLength":24,"chapter":4,"length":12,"title":["撒母耳记下 4","2 Samuel 4"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["从伊施波设听见死讯读起，看到底是谁把另一桩死讯送到大卫面前。","Ish-Bosheth receives news of a death. Follow the next report as it reaches David."],"publisherStudy":true,"chineseEdition":"CUVS","defaultLanguage":"zh","parallels":{},"previousStart":31,"sources":[["https://www.bible.com/zh-CN/bible/48/2SA.4.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/2SA.4.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/2SA.4.NIV","NIV","NIV"],["https://www.esv.org/2+Samuel+4/","ESV 2025","ESV 2025"]]},"passages":[{"start":1,"end":12,"question":{"title":["利甲和巴拿怎样向大卫解释自己的行为？大卫却怎样称呼死去的伊施波设？","How do Rechab and Baanah explain their actions? How does David describe the man who died?"],"body":["",""],"refs":[8,9,10,11]},"quiet":{"title":["重读 4:11","Reread 4:11"],"ref":[11,11],"body":["留意大卫说到那个人在自己家里的情景。谁的安危容易被我的利益遮住？","Notice David’s mention of the man in his own home. Whose safety might my interests obscure?"],"chosenPrompt":["把所选的经节慢读一遍。哪一个词让你停下来？","Read your verse slowly. Which word makes you pause?"]}}],"editionInfo":{"editions":["简体和合本 · CUVS 校读","NIV · NASB 2020"],"readingLinks":["https://www.biblegateway.com/passage/?search=2%20Samuel%204&version=CUVS"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图为示意图，历史画作随图注明出处。AI 辅助绘画中，人物的容貌、年龄感和场景细节为艺术想象。","Bible Visual Atlas provides the reading guides, questions and Quiet Time prompts. Maps are schematic. Historical artworks are credited alongside the images. In AI-assisted illustrations, faces, apparent ages and settings are artistic interpretations."]},"headings":[[1,"伊施波设被杀"]],"layout":{"zh":[["p",[[1,"扫罗的儿子伊施波设听见押尼珥死在希伯仑，手就发软；以色列众人也都惊惶","1"],[2,"扫罗的儿子伊施波设有两个军长，一名巴拿，一名利甲，是便雅悯支派、比录人临门的儿子。比录也属便雅悯。","2"],[3,"比录人早先逃到基他音，在那里寄居，直到今日。","3"]]],["p",[[4,"扫罗的儿子约拿单有一个儿子名叫米非波设，是瘸腿的。扫罗和约拿单死亡的消息从耶斯列传到的时候，他才五岁。他乳母抱着他逃跑；因为跑得太急，孩子掉在地上，腿就瘸了。","4"]]],["p",[[5,"一日，比录人临门的两个儿子利甲和巴拿出去，约在午热的时候到了伊施波设的家；伊施波设正睡午觉。","5"],[6,"他们进了房子，假作要取麦子，就刺透伊施波设的肚腹，逃跑了。","6"],[7,"他们进房子的时候，伊施波设正在卧房里躺在床上，他们将他杀死，割了他的首级，拿着首级在亚拉巴走了一夜，","7"],[8,"将伊施波设的首级拿到希伯仑见大卫王，说：王的仇敌扫罗曾寻索王的性命。看哪，这是他儿子伊施波设的首级；耶和华今日为我主我王在扫罗和他后裔的身上报了仇。","8"],[9,"大卫对比录人临门的儿子利甲和他兄弟巴拿说：我指着救我性命脱离一切苦难、永生的耶和华起誓：","9"],[10,"从前有人报告我说，扫罗死了，他自以为报好消息；我就拿住他，将他杀在洗革拉，这就作了他报消息的赏赐。","10"],[11,"何况恶人将义人杀在他的床上，我岂不向你们讨流他血的罪、从世上除灭你们呢？","11"],[12,"于是大卫吩咐少年人将他们杀了，砍断他们的手脚，挂在希伯仑的池旁，却将伊施波设的首级葬在希伯仑押尼珥的坟墓里。","12"]]]],"en":[]},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12]],"en":[]},"paintings":{}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
 const AtlasNav = (() => {
   const root = new URL('../',location.href);
   const sections = [
@@ -304,7 +315,8 @@ function updatePublisherStudy(){
 
 
 function samuelHref(number,v=1){
-  return '2samuel'+number+'.html#2SA/'+number+'/'+v+'/'+lang;
+  const edition=useEnglish()?'?edition='+encodeURIComponent(AtlasText.selected):'';
+  return '2samuel'+number+'.html'+edition+'#2SA/'+number+'/'+v+'/'+lang;
 }
 function sectionRange(part){
   if(lang==='zh' && meta.split){
@@ -378,9 +390,9 @@ function drawVisualIndex(){
   const index=el('visualIndex');
   index.querySelector('summary').textContent=t('本卷画作与地图','Art and maps in 2 Samuel');
   index.querySelector('ul').innerHTML=meta.visualIndex.map(item=>{
-    const kind=item.kind==='map'?t('地图','Map'):t('作品','Art');
+    const kind=item.kind==='map'?t('地图','Map'):item.original?t('图谱原创 · AI','Atlas original · AI'):t('历史画作','Historical art');
     const url=samuelHref(item.ch,item.v)+'/'+item.id;
-    return '<li><a href="'+url+'" data-visual="'+item.id+'"><small>'+kind+' · '+item.ch+':'+item.v+'</small>'+escapeHTML(pick(item.title))+'</a></li>';
+    return '<li><a href="'+url+'" data-visual="'+item.id+'"><small>'+kind+' · '+(item.ref?artRef({chapter:item.ch,ref:item.ref}):item.ch+':'+item.v)+'</small>'+escapeHTML(pick(item.title))+'</a></li>';
   }).join('');
 }
 const water='<path d="M248 -5Q258 20 246 47T252 88Q260 103 248 121T251 167" fill="none" stroke="#78acb7" stroke-width="9"/>';
@@ -579,6 +591,46 @@ function jumpList(refs){return '<div class="anchor-links">'+refs.map(v=>verseBut
 function personButton(person){
   return '<button type="button" class="jump" id="person" data-open="person">'+t('人物对读 · ','Read about ')+escapeHTML(pick(person.name))+'</button>';
 }
+function artRef(work){
+  const [first,last]=work.ref;
+  const upper=lang==='zh' && work.chapter===19 && first===8;
+  return work.chapter+':'+first+(upper?'上':last===first?'':'–'+last);
+}
+function pairedAction(a,style='jump'){
+  if(!a.pair)return '';
+  const [first,second]=a.pair.works.map(w=>w.chapter);
+  const label=t('两幅对读 · 第'+first+'、'+second+'章','Compare paintings · '+first+' & '+second);
+  return '<button type="button" aria-haspopup="dialog" class="'+style+'" data-art-pair="'+a.id+'">'+escapeHTML(label)+'</button>';
+}
+function showPair(a,group){
+  const dialog=el('panel');
+  dialog.classList.add('art-panel');
+  el('closePanel').textContent=t('关闭','Close');
+  el('panelType').textContent=artType(a)+'　/　'+t('两幅对读','Compare paintings');
+  el('panelTitle').textContent=pick(a.pair.title);
+  const works=a.pair.works.map(work=>{
+    const verse=work.ref[0];
+    const label=t('回读 ','Read ')+artRef(work)+' ↗';
+    const link=work.id===a.id
+      ? '<button class="pair-link" type="button" data-art-jump="'+verse+'" data-group="'+group+'" data-current-plate="'+a.id+'">'+label+'</button>'
+      : '<a class="pair-link" href="'+escapeHTML(samuelHref(work.chapter,verse))+'">'+label+'</a>';
+    return '<figure><img width="1536" height="1024" alt="'+escapeHTML(pick(work.alt))+'" src="'+work.id+'.jpg">'+
+      '<figcaption><h3>'+escapeHTML(pick(work.title))+'</h3>'+link+'</figcaption></figure>';
+  }).join('');
+  el('panelContent').innerHTML='<p class="pair-question">'+escapeHTML(pick(a.pair.question))+'</p><div class="pair-grid">'+works+'</div>';
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+  el('closePanel').focus({preventScroll:true});
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-art-pair]');
+  if(!button)return;
+  for(const [group,entry] of (passage().illustrations||[]).entries()){
+    const a=entry.plates.find(p=>p.id===button.dataset.artPair);
+    if(a?.pair){showPair(a,group);return;}
+  }
+});
+
 function imageBlock(group,index){
   const a=group.plates[0], id='painting-'+index;
   const label=group.label?pick(group.label):t('放大画作','Enlarge painting');
@@ -589,7 +641,7 @@ function imageBlock(group,index){
   const person=passage().person;
   const personLink=person && person.verse===group.afterVerse ? personButton(person) : '';
   const companion=group.plates.length>1&&a.details?'<div class="companion-art">'+group.plates.slice(1).map(plate=>'<button '+open+' data-art-plate="'+plate.id+'"><img alt="" width="52" height="58" src="'+paintings[plate.id]+'"><span>'+t('同段作品','Companion work')+'<strong>'+escapeHTML(pick(plate.title))+'</strong></span></button>').join('')+'</div>':'';
-  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+range(a.ref)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+companion+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+range(a.ref))+personLink+'</div></figcaption></figure>';
+  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+artRef(a)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+companion+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+artRef(a))+personLink+pairedAction(a)+'</div></figcaption></figure>';
 }
 function chapterText(from,to,primary=false){
   if(useEnglish())return englishChapter(from,to,primary);
@@ -742,15 +794,15 @@ function openPanel(kind,groupIndex=0,plateId){
     const group=p.illustrations[groupIndex];
     const a=group.plates.find(item=>item.id===plateId)||group.plates[0];
     el('panelTitle').textContent=pick(a.title);
-    el('panelType').textContent=artType(a)+' · '+range(a.ref);
+    el('panelType').textContent=artType(a)+' · '+artRef(a);
     const switcher=group.plates.length>1?'<div class="compare" role="group" aria-label="'+t('选择画作','Select painting')+'">'+group.plates.map(plate=>
       '<button type="button" data-plate="'+plate.id+'" data-group="'+groupIndex+'" aria-pressed="'+(plate.id===a.id)+'">'+escapeHTML(pick(plate.title))+'</button>'
     ).join('')+'</div>':'';
-    const reread='<button class="panel-action" type="button" data-art-jump="'+a.ref[0]+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回读经文','Reread the passage')+' · '+range(a.ref)+'</button>';
+    const reread='<button class="panel-action" type="button" data-art-jump="'+a.ref[0]+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回读经文','Reread the passage')+' · '+artRef(a)+'</button>';
     const zoom=(a.kind==='historical-reproduction'||a.details?.length)?'<button type="button" class="panel-action" data-zoom aria-pressed="false">'+t('查看原尺寸细节','View full-resolution detail')+'</button>':'';
-    const compare=a.lookAgain?'<section class="related-reading art-reading"><h3>'+t('画与经文','Painting and passage')+' · '+range(a.ref)+'</h3>'+chapterText(...a.ref)+'<p class="reading-guide">'+escapeHTML(pick(a.lookAgain))+'</p></section>':'';
+    const compare=a.lookAgain?'<section class="related-reading art-reading"><h3>'+t('画与经文','Painting and passage')+' · '+artRef(a)+'</h3>'+chapterText(...a.ref)+'<p class="reading-guide">'+escapeHTML(pick(a.lookAgain))+'</p></section>':'';
     const resume=group.afterVerse!=null&&group.afterVerse!==a.ref[0]?'<button type="button" class="panel-action" data-art-resume="'+group.afterVerse+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回到画前的第 '+group.afterVerse+' 节','Resume at verse '+group.afterVerse)+'</button>':'';
-    el('panelContent').innerHTML=switcher+'<div class="painting-viewport"><img src="'+paintings[a.id]+'" alt="'+escapeHTML(pick(a.alt))+'"></div>'+artNotes(a)+zoom+compare+reread+resume;
+    el('panelContent').innerHTML=switcher+'<div class="painting-viewport"><img src="'+paintings[a.id]+'" alt="'+escapeHTML(pick(a.alt))+'"></div>'+artNotes(a)+zoom+compare+reread+resume+pairedAction(a,'panel-action');
     if(a.details?.length)mountArtDetails(a,groupIndex);
   } else if(kind==='person'){
     personPanel(p.person);

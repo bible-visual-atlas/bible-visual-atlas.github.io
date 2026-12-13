@@ -200,6 +200,17 @@ figure.samuel-map{margin:1.5em 0;padding:clamp(14px,3vw,24px);background:#f1ebdd
 .samuel-map text{font:15px var(--sans);text-anchor:middle;fill:#283b42}.samuel-map circle{fill:#785828}
 .samuel-map .contour,.samuel-map .travel,.samuel-map .arrow{fill:none;stroke:#aaa183;stroke-width:2}
 .samuel-map .travel,.samuel-map .arrow{stroke:#89653d}.samuel-map .travel{stroke-dasharray:5 4}.samuel-map p{font:.95rem/1.7 var(--sans)}
+.pair-question{font:1.08rem/1.75 var(--serif);border-left:2px solid #b2955b;padding-left:1em;margin:1rem 0 1.5rem}
+.pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.pair-grid figure{margin:0;min-width:0}
+.pair-grid img{height:auto;aspect-ratio:3/2;border-radius:2px}
+.pair-grid figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 0;gap:6px 12px;border-bottom:1px solid var(--line)}
+.pair-grid h3{font:600 1.19rem/1.4 var(--serif);margin:0}
+.pair-grid .pair-link{font:600 .9rem/1.5 var(--sans);color:#684911;border:1px solid #bba476;padding:8px 12px;min-height:40px;text-decoration:none;background:transparent;cursor:pointer;border-radius:2px}
+.pair-grid .pair-link:hover,.pair-grid .pair-link:focus-visible{background:#173342;border-color:#173342;color:#fff9eb}
+[data-art-pair]:focus-visible,.pair-grid .pair-link:focus-visible{outline:2px solid #715826;outline-offset:3px}
+@media(max-width:650px){.pair-grid{grid-template-columns:minmax(0,1fr)}.pair-question{font-size:1rem;margin:.8rem 0 1.15rem}.pair-grid .pair-link{min-height:44px}.art-panel .panel-header button{flex-shrink:0}.art-panel:has(.pair-grid) h2{font-size:clamp(22px,6.5vw,30px)}.art-panel:has(.pair-grid) .panel-header{margin-bottom:14px}}
+
 #visualIndex{margin:0 0 1.1rem;border-block:1px solid var(--line);font:.94rem/1.45 var(--sans)}
 #visualIndex summary{padding:.75rem 0;color:var(--ink);cursor:pointer;font-weight:650}
 #visualIndex ul{list-style:none;margin:0;padding:0 0 .5rem;max-height:44vh;overflow:auto}
@@ -232,7 +243,7 @@ figure.samuel-map{margin:1.5em 0;padding:clamp(14px,3vw,24px);background:#f1ebdd
 <button type="button" id="returnToStudy" hidden></button>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-inner"><header class="panel-header"><span id="panelType" class="overline"></span><button type="button" id="closePanel"></button></header><h2 id="panelTitle"></h2><div id="panelContent"></div></div></dialog>
 <noscript>请用启用 JavaScript 的浏览器打开样章。Please enable JavaScript to read this edition.</noscript>
-<script type="application/json" id="chapter-data">{"meta":{"visualIndex":[{"id":"pool-of-gibeon","ch":2,"title":["在基遍池旁相遇","Meeting at Gibeon"],"v":13,"kind":"map"},{"id":"two-cities","ch":5,"title":["从希伯仑到耶路撒冷","From Hebron to Jerusalem"],"v":9,"kind":"map"},{"id":"ark-jerusalem","ch":6,"title":["大卫在约柜前跳舞","David Dancing Before the Ark"],"v":15,"kind":"art"},{"id":"mount-of-olives","ch":15,"title":["离城、过溪、上山","Out of the city, across the valley"],"v":30,"kind":"map"},{"id":"shelter-east","ch":17,"title":["渡河以后，谁来接待？","Who welcomes them across the Jordan?"],"v":29,"kind":"map"},{"id":"david-grief","ch":18,"title":["大卫哀悼押沙龙","David Mourning Absalom"],"v":33,"kind":"art"}],"book":"2SA","bookLength":24,"chapter":18,"length":33,"title":["撒母耳记下 18","2 Samuel 18"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["众人出发前听到王的嘱咐。等人回来，守门处传来王的追问。","Listen to the king’s order before the men leave, then his question when news reaches the gate."],"publisherStudy":true,"chineseEdition":"CUVS","defaultLanguage":"zh","parallels":{},"previousStart":15,"sources":[["https://www.bible.com/zh-CN/bible/48/2SA.18.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/2SA.18.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/2SA.18.NIV","NIV","NIV"],["https://www.esv.org/2+Samuel+18/","ESV 2025","ESV 2025"]]},"passages":[{"start":1,"end":18,"question":{"title":["众人听见大卫怎样嘱咐将领？发现押沙龙的人和约押如何看待这道吩咐？","What do the troops hear David ask of his commanders? How do the witness and Joab respond to that request?"],"body":["",""],"refs":[5,10,12,14]},"quiet":{"title":["重读 18:12","Reread 18:12"],"ref":[12,12],"body":["在这个没有留下名字的人的回答前停下。哪句话使他记得自己的责任？","Pause at the unnamed man’s reply. Which words have stayed with him?"],"chosenPrompt":["把所选的经节慢读一遍。哪一个词让你停下来？","Read your verse slowly. Which word makes you pause?"]}},{"start":19,"end":33,"question":{"title":["报信的人所说的好消息，回答了大卫最想问的问题吗？","Does the runners’ good news answer the question that matters most to David?"],"body":["",""],"refs":[28,29,31,32,33]},"quiet":{"title":["重读 18:33","Reread 18:33"],"ref":[33,33],"body":["慢慢听大卫一遍遍呼唤儿子。若想起一位失去亲人的人，就为他留一刻安静。","Listen to David calling his son again and again. Hold a bereaved person in silence."],"chosenPrompt":["把所选的经节慢读一遍。哪一个词让你停下来？","Read your verse slowly. Which word makes you pause?"]},"illustrations":[{"afterVerse":33,"plates":[{"id":"david-grief","chapter":18,"kind":"historical-reproduction","medium":"engraving","size":[795,1000],"ref":[32,33],"title":["大卫哀悼押沙龙","David Mourning Absalom"],"byline":["据古斯塔夫·多雷作品制作的版画，19世纪。公版图像，经维基共享资源收录。","Engraving after Gustave Doré, 19th century. Public domain image via Wikimedia Commons."],"alt":["大卫背对人群，双手举过头顶。台阶前有人把头埋在手臂里。","David faces away with hands raised above his head. A figure rests his head on his arms below."],"caption":["报信的人说完了，父亲的呼喊才开始。多雷没有让观者看见大卫的脸。画中众人的姿态是画家对这一刻的想象。","The report ends and a father’s cry begins. Doré turns David’s face away from us. The gestures of the onlookers are the artist’s interpretation."],"links":[["https://commons.wikimedia.org/wiki/File:Gustave-Dore_David-Absalom.jpg","版画来源与原图","Source and full image"]],"details":[{"at":[48,28],"verse":33,"label":["高举的手","Upraised hands"],"text":["视线沿着衣褶向上，停在双手交叠的地方。再听一次大卫的呼喊。","Follow the folds up to the clasped hands. Listen again to David’s cry."]},{"at":[73,76],"verse":32,"label":["台阶下","At the steps"],"text":["台阶下的人低下头。回读报信人怎样回答王对儿子的追问。","A figure bows low at the steps. Reread the messenger’s answer to the king’s question about his son."]}]}]}]}],"editionInfo":{"editions":["简体和合本 · CUVS 校读","NIV · NASB 2020"],"readingLinks":["https://www.biblegateway.com/passage/?search=2%20Samuel%2018&version=CUVS"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图示意经文中的地点，历史画作的作者和出处列在画旁。","Bible Visual Atlas provides the reading guides, questions and Quiet Time prompts. Maps are schematic. Historical artworks are credited alongside the images."]},"headings":[[1,"押沙龙败亡"],[19,"大卫听闻押沙龙死讯"]],"layout":{"zh":[["p",[[1,"大卫数点跟随他的人，立千夫长、百夫长率领他们。","1"],[2,"大卫打发军兵出战，分为三队：一队在约押手下，一队在洗鲁雅的儿子、约押兄弟亚比筛手下，一队在迦特人以太手下。大卫对军兵说：我必与你们一同出战。","2"],[3,"军兵却说：你不可出战。若是我们逃跑，敌人必不介意；我们阵亡一半，敌人也不介意。因为你一人强似我们万人，你不如在城里预备帮助我们。","3"],[4,"王向他们说：你们以为怎样好，我就怎样行。于是王站在城门旁，军兵或百或千地挨次出去了。","4"],[5,"王嘱咐约押、亚比筛、以太说：你们要为我的缘故宽待那少年人押沙龙。王为押沙龙嘱咐众将的话，兵都听见了。","5"]]],["p",[[6,"兵就出到田野迎着以色列人，在以法莲树林里交战。","6"],[7,"以色列人败在大卫的仆人面前；那日阵亡的甚多，共有二万人。","7"],[8,"因为在那里四面打仗，死于树林的比死于刀剑的更多。","8"]]],["p",[[9,"押沙龙偶然遇见大卫的仆人。押沙龙骑着骡子，从大橡树密枝底下经过，他的头发被树枝绕住，就悬挂起来，所骑的骡子便离他去了。","9"],[10,"有个人看见，就告诉约押说：我看见押沙龙挂在橡树上了。","10"],[11,"约押对报信的人说：你既看见他，为甚么不将他打死落在地上呢？你若打死他，我就赏你十舍客勒银子，一条带子。","11"],[12,"那人对约押说：我就是得你一千舍客勒银子，我也不敢伸手害王的儿子；因为我们听见王嘱咐你和亚比筛并以太说：你们要谨慎，不可害那少年人押沙龙。","12"],[13,"我若妄为害了他的性命，就是你自己也必与我为敌（原来，无论何事都瞒不过王。）","13"],[14,"约押说：我不能与你留连。约押手拿三杆短枪，趁押沙龙在橡树上还活着，就刺透他的心。","14"],[15,"给约押拿兵器的十个少年人围绕押沙龙，将他杀死。","15"]]],["p",[[16,"约押吹角，拦阻众人，他们就回来，不再追赶以色列人。","16"],[17,"他们将押沙龙丢在林中一个大坑里，上头堆起一大堆石头。以色列众人都逃跑，各回各家去了。","17"]]],["p",[[18,"押沙龙活着的时候，在王谷立了一根石柱，因他说：我没有儿子为我留名。他就以自己的名称那石柱叫押沙龙柱，直到今日。","18"]]],["p",[[19,"撒督的儿子亚希玛斯说：容我跑去，将耶和华向仇敌给王报仇的信息报与王知。","19"],[20,"约押对他说：你今日不可去报信，改日可以报信；因为今日王的儿子死了，所以你不可去报信。","20"],[21,"约押对古示人说：你去将你所看见的告诉王。古示人在约押面前下拜，就跑去了。","21"],[22,"撒督的儿子亚希玛斯又对约押说：无论怎样，求你容我随着古示人跑去。约押说：我儿，你报这信息，既不得赏赐，何必要跑去呢？","22"],[23,"他又说：无论怎样，我要跑去。约押说：你跑去罢！亚希玛斯就从平原往前跑，跑过古示人去了。","23"]]],["p",[[24,"大卫正坐在城瓮里。守望的人上城门楼的顶上，举目观看，见有一个人独自跑来。","24"],[25,"守望的人就大声告诉王。王说：他若独自来，必是报口信的。那人跑得渐渐近了。","25"],[26,"守望的人又见一人跑来，就对守城门的人说：又有一人独自跑来。王说：这也必是报信的。","26"],[27,"守望的人说：我看前头人的跑法，好像撒督的儿子亚希玛斯的跑法一样。王说：他是个好人，必是报好信息。","27"]]],["p",[[28,"亚希玛斯向王呼叫说：平安了！就在王面前脸伏于地叩拜，说：耶和华─你的神是应当称颂的，因他已将那举手攻击我主我王的人交给王了。","28"],[29,"王问说：少年人押沙龙平安不平安？亚希玛斯回答说：约押打发王的仆人，那时仆人听见众民大声喧哗，却不知道是甚么事。","29"],[30,"王说：你退去，站在旁边。他就退去，站在旁边。","30"]]],["p",[[31,"古示人也来到，说：有信息报给我主我王！耶和华今日向一切兴起攻击你的人给你报仇了。","31"],[32,"王问古示人说：少年人押沙龙平安不平安？古示人回答说：愿我主我王的仇敌，和一切兴起要杀害你的人，都与那少年人一样。","32"],[33,"王就心里伤恸，上城门楼去哀哭，一面走一面说：我儿押沙龙啊！我儿，我儿押沙龙啊！我恨不得替你死，押沙龙啊，我儿！我儿！","33"]]]],"en":[]},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20],[21],[22],[23],[24],[25],[26],[27],[28],[29],[30],[31],[32],[33]],"en":[]},"paintings":{"david-grief":"david-grief.jpg"}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
+<script type="application/json" id="chapter-data">{"meta":{"visualIndex":[{"id":"mourning-at-ziklag","ch":1,"title":["洗革拉的暮色","Dusk at Ziklag"],"v":12,"ref":[11,12],"original":true,"kind":"art"},{"id":"pool-of-gibeon","ch":2,"title":["在基遍池旁相遇","Meeting at Gibeon"],"v":13,"ref":null,"original":false,"kind":"map"},{"id":"two-cities","ch":5,"title":["从希伯仑到耶路撒冷","From Hebron to Jerusalem"],"v":9,"ref":null,"original":false,"kind":"map"},{"id":"ark-jerusalem","ch":6,"title":["大卫在约柜前跳舞","David Dancing Before the Ark"],"v":15,"ref":[14,15],"original":false,"kind":"art"},{"id":"cedar-house","ch":7,"title":["香柏木的宫中","In the House of Cedar"],"v":3,"ref":[2,3],"original":true,"kind":"art"},{"id":"a-place-at-the-table","ch":9,"title":["王席上的一个位置","A Place at the King’s Table"],"v":13,"ref":[11,13],"original":true,"kind":"art"},{"id":"nathan-speaks","ch":12,"title":["你就是那人","You Are the Man"],"v":14,"ref":[7,14],"original":true,"kind":"art"},{"id":"father-and-son","ch":14,"title":["父亲的一吻","A Father’s Kiss"],"v":33,"ref":[33,33],"original":true,"kind":"art"},{"id":"absalom-at-the-gate","ch":15,"title":["城门路旁","On the Road to the Gate"],"v":6,"ref":[2,6],"original":true,"kind":"art"},{"id":"mount-of-olives","ch":15,"title":["离城、过溪、上山","Out of the city, across the valley"],"v":30,"ref":null,"original":false,"kind":"map"},{"id":"shelter-east","ch":17,"title":["渡河以后，谁来接待？","Who welcomes them across the Jordan?"],"v":29,"ref":null,"original":false,"kind":"map"},{"id":"david-grief","ch":18,"title":["大卫哀悼押沙龙","David Mourning Absalom"],"v":33,"ref":[32,33],"original":false,"kind":"art"},{"id":"king-at-the-gate","ch":19,"title":["王又坐在城门口","The King Takes His Seat"],"v":8,"ref":[8,8],"original":true,"kind":"art"}],"book":"2SA","bookLength":24,"chapter":18,"length":33,"title":["撒母耳记下 18","2 Samuel 18"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["众人出发前听到王的嘱咐。等人回来，守门处传来王的追问。","Listen to the king’s order before the men leave, then his question when news reaches the gate."],"publisherStudy":true,"chineseEdition":"CUVS","defaultLanguage":"zh","parallels":{},"previousStart":15,"sources":[["https://www.bible.com/zh-CN/bible/48/2SA.18.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/2SA.18.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/2SA.18.NIV","NIV","NIV"],["https://www.esv.org/2+Samuel+18/","ESV 2025","ESV 2025"]]},"passages":[{"start":1,"end":18,"question":{"title":["众人听见大卫怎样嘱咐将领？发现押沙龙的人和约押如何看待这道吩咐？","What do the troops hear David ask of his commanders? How do the witness and Joab respond to that request?"],"body":["",""],"refs":[5,10,12,14]},"quiet":{"title":["重读 18:12","Reread 18:12"],"ref":[12,12],"body":["在这个没有留下名字的人的回答前停下。哪句话使他记得自己的责任？","Pause at the unnamed man’s reply. Which words have stayed with him?"],"chosenPrompt":["把所选的经节慢读一遍。哪一个词让你停下来？","Read your verse slowly. Which word makes you pause?"]}},{"start":19,"end":33,"question":{"title":["报信的人所说的好消息，回答了大卫最想问的问题吗？","Does the runners’ good news answer the question that matters most to David?"],"body":["",""],"refs":[28,29,31,32,33]},"quiet":{"title":["重读 18:33","Reread 18:33"],"ref":[33,33],"body":["慢慢听大卫一遍遍呼唤儿子。若想起一位失去亲人的人，就为他留一刻安静。","Listen to David calling his son again and again. Hold a bereaved person in silence."],"chosenPrompt":["把所选的经节慢读一遍。哪一个词让你停下来？","Read your verse slowly. Which word makes you pause?"]},"illustrations":[{"afterVerse":33,"plates":[{"id":"david-grief","chapter":18,"kind":"historical-reproduction","medium":"engraving","size":[795,1000],"ref":[32,33],"title":["大卫哀悼押沙龙","David Mourning Absalom"],"byline":["据古斯塔夫·多雷作品制作的版画，19世纪。公版图像，经维基共享资源收录。","Engraving after Gustave Doré, 19th century. Public domain image via Wikimedia Commons."],"alt":["大卫背对人群，双手举过头顶。台阶前有人把头埋在手臂里。","David faces away with hands raised above his head. A figure rests his head on his arms below."],"caption":["报信的人说完了，父亲的呼喊才开始。多雷没有让观者看见大卫的脸。画中众人的姿态是画家对这一刻的想象。","The report ends and a father’s cry begins. Doré turns David’s face away from us. The gestures of the onlookers are the artist’s interpretation."],"links":[["https://commons.wikimedia.org/wiki/File:Gustave-Dore_David-Absalom.jpg","版画来源与原图","Source and full image"]],"details":[{"at":[48,28],"verse":33,"label":["高举的手","Upraised hands"],"text":["视线沿着衣褶向上，停在双手交叠的地方。再听一次大卫的呼喊。","Follow the folds up to the clasped hands. Listen again to David’s cry."]},{"at":[73,76],"verse":32,"label":["台阶下","At the steps"],"text":["台阶下的人低下头。回读报信人怎样回答王对儿子的追问。","A figure bows low at the steps. Reread the messenger’s answer to the king’s question about his son."]}]}]}]}],"editionInfo":{"editions":["简体和合本 · CUVS 校读","NIV · NASB 2020"],"readingLinks":["https://www.biblegateway.com/passage/?search=2%20Samuel%2018&version=CUVS"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图为示意图，历史画作随图注明出处。AI 辅助绘画中，人物的容貌、年龄感和场景细节为艺术想象。","Bible Visual Atlas provides the reading guides, questions and Quiet Time prompts. Maps are schematic. Historical artworks are credited alongside the images. In AI-assisted illustrations, faces, apparent ages and settings are artistic interpretations."]},"headings":[[1,"押沙龙败亡"],[19,"大卫听闻押沙龙死讯"]],"layout":{"zh":[["p",[[1,"大卫数点跟随他的人，立千夫长、百夫长率领他们。","1"],[2,"大卫打发军兵出战，分为三队：一队在约押手下，一队在洗鲁雅的儿子、约押兄弟亚比筛手下，一队在迦特人以太手下。大卫对军兵说：我必与你们一同出战。","2"],[3,"军兵却说：你不可出战。若是我们逃跑，敌人必不介意；我们阵亡一半，敌人也不介意。因为你一人强似我们万人，你不如在城里预备帮助我们。","3"],[4,"王向他们说：你们以为怎样好，我就怎样行。于是王站在城门旁，军兵或百或千地挨次出去了。","4"],[5,"王嘱咐约押、亚比筛、以太说：你们要为我的缘故宽待那少年人押沙龙。王为押沙龙嘱咐众将的话，兵都听见了。","5"]]],["p",[[6,"兵就出到田野迎着以色列人，在以法莲树林里交战。","6"],[7,"以色列人败在大卫的仆人面前；那日阵亡的甚多，共有二万人。","7"],[8,"因为在那里四面打仗，死于树林的比死于刀剑的更多。","8"]]],["p",[[9,"押沙龙偶然遇见大卫的仆人。押沙龙骑着骡子，从大橡树密枝底下经过，他的头发被树枝绕住，就悬挂起来，所骑的骡子便离他去了。","9"],[10,"有个人看见，就告诉约押说：我看见押沙龙挂在橡树上了。","10"],[11,"约押对报信的人说：你既看见他，为甚么不将他打死落在地上呢？你若打死他，我就赏你十舍客勒银子，一条带子。","11"],[12,"那人对约押说：我就是得你一千舍客勒银子，我也不敢伸手害王的儿子；因为我们听见王嘱咐你和亚比筛并以太说：你们要谨慎，不可害那少年人押沙龙。","12"],[13,"我若妄为害了他的性命，就是你自己也必与我为敌（原来，无论何事都瞒不过王。）","13"],[14,"约押说：我不能与你留连。约押手拿三杆短枪，趁押沙龙在橡树上还活着，就刺透他的心。","14"],[15,"给约押拿兵器的十个少年人围绕押沙龙，将他杀死。","15"]]],["p",[[16,"约押吹角，拦阻众人，他们就回来，不再追赶以色列人。","16"],[17,"他们将押沙龙丢在林中一个大坑里，上头堆起一大堆石头。以色列众人都逃跑，各回各家去了。","17"]]],["p",[[18,"押沙龙活着的时候，在王谷立了一根石柱，因他说：我没有儿子为我留名。他就以自己的名称那石柱叫押沙龙柱，直到今日。","18"]]],["p",[[19,"撒督的儿子亚希玛斯说：容我跑去，将耶和华向仇敌给王报仇的信息报与王知。","19"],[20,"约押对他说：你今日不可去报信，改日可以报信；因为今日王的儿子死了，所以你不可去报信。","20"],[21,"约押对古示人说：你去将你所看见的告诉王。古示人在约押面前下拜，就跑去了。","21"],[22,"撒督的儿子亚希玛斯又对约押说：无论怎样，求你容我随着古示人跑去。约押说：我儿，你报这信息，既不得赏赐，何必要跑去呢？","22"],[23,"他又说：无论怎样，我要跑去。约押说：你跑去罢！亚希玛斯就从平原往前跑，跑过古示人去了。","23"]]],["p",[[24,"大卫正坐在城瓮里。守望的人上城门楼的顶上，举目观看，见有一个人独自跑来。","24"],[25,"守望的人就大声告诉王。王说：他若独自来，必是报口信的。那人跑得渐渐近了。","25"],[26,"守望的人又见一人跑来，就对守城门的人说：又有一人独自跑来。王说：这也必是报信的。","26"],[27,"守望的人说：我看前头人的跑法，好像撒督的儿子亚希玛斯的跑法一样。王说：他是个好人，必是报好信息。","27"]]],["p",[[28,"亚希玛斯向王呼叫说：平安了！就在王面前脸伏于地叩拜，说：耶和华─你的神是应当称颂的，因他已将那举手攻击我主我王的人交给王了。","28"],[29,"王问说：少年人押沙龙平安不平安？亚希玛斯回答说：约押打发王的仆人，那时仆人听见众民大声喧哗，却不知道是甚么事。","29"],[30,"王说：你退去，站在旁边。他就退去，站在旁边。","30"]]],["p",[[31,"古示人也来到，说：有信息报给我主我王！耶和华今日向一切兴起攻击你的人给你报仇了。","31"],[32,"王问古示人说：少年人押沙龙平安不平安？古示人回答说：愿我主我王的仇敌，和一切兴起要杀害你的人，都与那少年人一样。","32"],[33,"王就心里伤恸，上城门楼去哀哭，一面走一面说：我儿押沙龙啊！我儿，我儿押沙龙啊！我恨不得替你死，押沙龙啊，我儿！我儿！","33"]]]],"en":[]},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20],[21],[22],[23],[24],[25],[26],[27],[28],[29],[30],[31],[32],[33]],"en":[]},"paintings":{"david-grief":"david-grief.jpg"}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
 const AtlasNav = (() => {
   const root = new URL('../',location.href);
   const sections = [
@@ -304,7 +315,8 @@ function updatePublisherStudy(){
 
 
 function samuelHref(number,v=1){
-  return '2samuel'+number+'.html#2SA/'+number+'/'+v+'/'+lang;
+  const edition=useEnglish()?'?edition='+encodeURIComponent(AtlasText.selected):'';
+  return '2samuel'+number+'.html'+edition+'#2SA/'+number+'/'+v+'/'+lang;
 }
 function sectionRange(part){
   if(lang==='zh' && meta.split){
@@ -378,9 +390,9 @@ function drawVisualIndex(){
   const index=el('visualIndex');
   index.querySelector('summary').textContent=t('本卷画作与地图','Art and maps in 2 Samuel');
   index.querySelector('ul').innerHTML=meta.visualIndex.map(item=>{
-    const kind=item.kind==='map'?t('地图','Map'):t('作品','Art');
+    const kind=item.kind==='map'?t('地图','Map'):item.original?t('图谱原创 · AI','Atlas original · AI'):t('历史画作','Historical art');
     const url=samuelHref(item.ch,item.v)+'/'+item.id;
-    return '<li><a href="'+url+'" data-visual="'+item.id+'"><small>'+kind+' · '+item.ch+':'+item.v+'</small>'+escapeHTML(pick(item.title))+'</a></li>';
+    return '<li><a href="'+url+'" data-visual="'+item.id+'"><small>'+kind+' · '+(item.ref?artRef({chapter:item.ch,ref:item.ref}):item.ch+':'+item.v)+'</small>'+escapeHTML(pick(item.title))+'</a></li>';
   }).join('');
 }
 const water='<path d="M248 -5Q258 20 246 47T252 88Q260 103 248 121T251 167" fill="none" stroke="#78acb7" stroke-width="9"/>';
@@ -579,6 +591,46 @@ function jumpList(refs){return '<div class="anchor-links">'+refs.map(v=>verseBut
 function personButton(person){
   return '<button type="button" class="jump" id="person" data-open="person">'+t('人物对读 · ','Read about ')+escapeHTML(pick(person.name))+'</button>';
 }
+function artRef(work){
+  const [first,last]=work.ref;
+  const upper=lang==='zh' && work.chapter===19 && first===8;
+  return work.chapter+':'+first+(upper?'上':last===first?'':'–'+last);
+}
+function pairedAction(a,style='jump'){
+  if(!a.pair)return '';
+  const [first,second]=a.pair.works.map(w=>w.chapter);
+  const label=t('两幅对读 · 第'+first+'、'+second+'章','Compare paintings · '+first+' & '+second);
+  return '<button type="button" aria-haspopup="dialog" class="'+style+'" data-art-pair="'+a.id+'">'+escapeHTML(label)+'</button>';
+}
+function showPair(a,group){
+  const dialog=el('panel');
+  dialog.classList.add('art-panel');
+  el('closePanel').textContent=t('关闭','Close');
+  el('panelType').textContent=artType(a)+'　/　'+t('两幅对读','Compare paintings');
+  el('panelTitle').textContent=pick(a.pair.title);
+  const works=a.pair.works.map(work=>{
+    const verse=work.ref[0];
+    const label=t('回读 ','Read ')+artRef(work)+' ↗';
+    const link=work.id===a.id
+      ? '<button class="pair-link" type="button" data-art-jump="'+verse+'" data-group="'+group+'" data-current-plate="'+a.id+'">'+label+'</button>'
+      : '<a class="pair-link" href="'+escapeHTML(samuelHref(work.chapter,verse))+'">'+label+'</a>';
+    return '<figure><img width="1536" height="1024" alt="'+escapeHTML(pick(work.alt))+'" src="'+work.id+'.jpg">'+
+      '<figcaption><h3>'+escapeHTML(pick(work.title))+'</h3>'+link+'</figcaption></figure>';
+  }).join('');
+  el('panelContent').innerHTML='<p class="pair-question">'+escapeHTML(pick(a.pair.question))+'</p><div class="pair-grid">'+works+'</div>';
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+  el('closePanel').focus({preventScroll:true});
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-art-pair]');
+  if(!button)return;
+  for(const [group,entry] of (passage().illustrations||[]).entries()){
+    const a=entry.plates.find(p=>p.id===button.dataset.artPair);
+    if(a?.pair){showPair(a,group);return;}
+  }
+});
+
 function imageBlock(group,index){
   const a=group.plates[0], id='painting-'+index;
   const label=group.label?pick(group.label):t('放大画作','Enlarge painting');
@@ -589,7 +641,7 @@ function imageBlock(group,index){
   const person=passage().person;
   const personLink=person && person.verse===group.afterVerse ? personButton(person) : '';
   const companion=group.plates.length>1&&a.details?'<div class="companion-art">'+group.plates.slice(1).map(plate=>'<button '+open+' data-art-plate="'+plate.id+'"><img alt="" width="52" height="58" src="'+paintings[plate.id]+'"><span>'+t('同段作品','Companion work')+'<strong>'+escapeHTML(pick(plate.title))+'</strong></span></button>').join('')+'</div>':'';
-  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+range(a.ref)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+companion+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+range(a.ref))+personLink+'</div></figcaption></figure>';
+  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+artRef(a)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+companion+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+artRef(a))+personLink+pairedAction(a)+'</div></figcaption></figure>';
 }
 function chapterText(from,to,primary=false){
   if(useEnglish())return englishChapter(from,to,primary);
@@ -742,15 +794,15 @@ function openPanel(kind,groupIndex=0,plateId){
     const group=p.illustrations[groupIndex];
     const a=group.plates.find(item=>item.id===plateId)||group.plates[0];
     el('panelTitle').textContent=pick(a.title);
-    el('panelType').textContent=artType(a)+' · '+range(a.ref);
+    el('panelType').textContent=artType(a)+' · '+artRef(a);
     const switcher=group.plates.length>1?'<div class="compare" role="group" aria-label="'+t('选择画作','Select painting')+'">'+group.plates.map(plate=>
       '<button type="button" data-plate="'+plate.id+'" data-group="'+groupIndex+'" aria-pressed="'+(plate.id===a.id)+'">'+escapeHTML(pick(plate.title))+'</button>'
     ).join('')+'</div>':'';
-    const reread='<button class="panel-action" type="button" data-art-jump="'+a.ref[0]+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回读经文','Reread the passage')+' · '+range(a.ref)+'</button>';
+    const reread='<button class="panel-action" type="button" data-art-jump="'+a.ref[0]+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回读经文','Reread the passage')+' · '+artRef(a)+'</button>';
     const zoom=(a.kind==='historical-reproduction'||a.details?.length)?'<button type="button" class="panel-action" data-zoom aria-pressed="false">'+t('查看原尺寸细节','View full-resolution detail')+'</button>':'';
-    const compare=a.lookAgain?'<section class="related-reading art-reading"><h3>'+t('画与经文','Painting and passage')+' · '+range(a.ref)+'</h3>'+chapterText(...a.ref)+'<p class="reading-guide">'+escapeHTML(pick(a.lookAgain))+'</p></section>':'';
+    const compare=a.lookAgain?'<section class="related-reading art-reading"><h3>'+t('画与经文','Painting and passage')+' · '+artRef(a)+'</h3>'+chapterText(...a.ref)+'<p class="reading-guide">'+escapeHTML(pick(a.lookAgain))+'</p></section>':'';
     const resume=group.afterVerse!=null&&group.afterVerse!==a.ref[0]?'<button type="button" class="panel-action" data-art-resume="'+group.afterVerse+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回到画前的第 '+group.afterVerse+' 节','Resume at verse '+group.afterVerse)+'</button>':'';
-    el('panelContent').innerHTML=switcher+'<div class="painting-viewport"><img src="'+paintings[a.id]+'" alt="'+escapeHTML(pick(a.alt))+'"></div>'+artNotes(a)+zoom+compare+reread+resume;
+    el('panelContent').innerHTML=switcher+'<div class="painting-viewport"><img src="'+paintings[a.id]+'" alt="'+escapeHTML(pick(a.alt))+'"></div>'+artNotes(a)+zoom+compare+reread+resume+pairedAction(a,'panel-action');
     if(a.details?.length)mountArtDetails(a,groupIndex);
   } else if(kind==='person'){
     personPanel(p.person);

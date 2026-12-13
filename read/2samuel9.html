@@ -200,6 +200,17 @@ figure.samuel-map{margin:1.5em 0;padding:clamp(14px,3vw,24px);background:#f1ebdd
 .samuel-map text{font:15px var(--sans);text-anchor:middle;fill:#283b42}.samuel-map circle{fill:#785828}
 .samuel-map .contour,.samuel-map .travel,.samuel-map .arrow{fill:none;stroke:#aaa183;stroke-width:2}
 .samuel-map .travel,.samuel-map .arrow{stroke:#89653d}.samuel-map .travel{stroke-dasharray:5 4}.samuel-map p{font:.95rem/1.7 var(--sans)}
+.pair-question{font:1.08rem/1.75 var(--serif);border-left:2px solid #b2955b;padding-left:1em;margin:1rem 0 1.5rem}
+.pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.pair-grid figure{margin:0;min-width:0}
+.pair-grid img{height:auto;aspect-ratio:3/2;border-radius:2px}
+.pair-grid figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 0;gap:6px 12px;border-bottom:1px solid var(--line)}
+.pair-grid h3{font:600 1.19rem/1.4 var(--serif);margin:0}
+.pair-grid .pair-link{font:600 .9rem/1.5 var(--sans);color:#684911;border:1px solid #bba476;padding:8px 12px;min-height:40px;text-decoration:none;background:transparent;cursor:pointer;border-radius:2px}
+.pair-grid .pair-link:hover,.pair-grid .pair-link:focus-visible{background:#173342;border-color:#173342;color:#fff9eb}
+[data-art-pair]:focus-visible,.pair-grid .pair-link:focus-visible{outline:2px solid #715826;outline-offset:3px}
+@media(max-width:650px){.pair-grid{grid-template-columns:minmax(0,1fr)}.pair-question{font-size:1rem;margin:.8rem 0 1.15rem}.pair-grid .pair-link{min-height:44px}.art-panel .panel-header button{flex-shrink:0}.art-panel:has(.pair-grid) h2{font-size:clamp(22px,6.5vw,30px)}.art-panel:has(.pair-grid) .panel-header{margin-bottom:14px}}
+
 #visualIndex{margin:0 0 1.1rem;border-block:1px solid var(--line);font:.94rem/1.45 var(--sans)}
 #visualIndex summary{padding:.75rem 0;color:var(--ink);cursor:pointer;font-weight:650}
 #visualIndex ul{list-style:none;margin:0;padding:0 0 .5rem;max-height:44vh;overflow:auto}
@@ -232,7 +243,7 @@ figure.samuel-map{margin:1.5em 0;padding:clamp(14px,3vw,24px);background:#f1ebdd
 <button type="button" id="returnToStudy" hidden></button>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-inner"><header class="panel-header"><span id="panelType" class="overline"></span><button type="button" id="closePanel"></button></header><h2 id="panelTitle"></h2><div id="panelContent"></div></div></dialog>
 <noscript>请用启用 JavaScript 的浏览器打开样章。Please enable JavaScript to read this edition.</noscript>
-<script type="application/json" id="chapter-data">{"meta":{"visualIndex":[{"id":"pool-of-gibeon","ch":2,"title":["在基遍池旁相遇","Meeting at Gibeon"],"v":13,"kind":"map"},{"id":"two-cities","ch":5,"title":["从希伯仑到耶路撒冷","From Hebron to Jerusalem"],"v":9,"kind":"map"},{"id":"ark-jerusalem","ch":6,"title":["大卫在约柜前跳舞","David Dancing Before the Ark"],"v":15,"kind":"art"},{"id":"mount-of-olives","ch":15,"title":["离城、过溪、上山","Out of the city, across the valley"],"v":30,"kind":"map"},{"id":"shelter-east","ch":17,"title":["渡河以后，谁来接待？","Who welcomes them across the Jordan?"],"v":29,"kind":"map"},{"id":"david-grief","ch":18,"title":["大卫哀悼押沙龙","David Mourning Absalom"],"v":33,"kind":"art"}],"book":"2SA","bookLength":24,"chapter":9,"length":13,"title":["撒母耳记下 9","2 Samuel 9"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["从大卫的一个问题读到王的饭桌，留意约拿单的名字何时出现。","Follow David’s question to the royal table. Listen for Jonathan’s name along the way."],"publisherStudy":true,"chineseEdition":"CUVS","defaultLanguage":"zh","parallels":{},"previousStart":1,"sources":[["https://www.bible.com/zh-CN/bible/48/2SA.9.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/2SA.9.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/2SA.9.NIV","NIV","NIV"],["https://www.esv.org/2+Samuel+9/","ESV 2025","ESV 2025"]]},"passages":[{"start":1,"end":13,"question":{"title":["米非波设俯伏时怎样看自己？大卫为他安排的位置如何回应他的惧怕？","How does Mephibosheth describe himself? How does the place David gives him answer his fear?"],"body":["",""],"refs":[7,8,11,13]},"quiet":{"title":["重读 9:11","Reread 9:11"],"ref":[11,11],"body":["想象王桌旁长久留着的那个位置。你愿意常常邀请谁同桌？","Picture a permanent place at the king’s table. Whom could you welcome regularly?"],"chosenPrompt":["把所选的经节慢读一遍。哪一个词让你停下来？","Read your verse slowly. Which word makes you pause?"]}}],"editionInfo":{"editions":["简体和合本 · CUVS 校读","NIV · NASB 2020"],"readingLinks":["https://www.biblegateway.com/passage/?search=2%20Samuel%209&version=CUVS"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图示意经文中的地点，历史画作的作者和出处列在画旁。","Bible Visual Atlas provides the reading guides, questions and Quiet Time prompts. Maps are schematic. Historical artworks are credited alongside the images."]},"headings":[[1,"大卫和米非波设"]],"layout":{"zh":[["p",[[1,"大卫问说：扫罗家还有剩下的人没有？我要因约拿单的缘故向他施恩。","1"],[2,"扫罗家有一个仆人，名叫洗巴，有人叫他来见大卫，王问他说：你是洗巴么。回答说：仆人是。","2"],[3,"王说：扫罗家还有人没有？我要照神的慈爱恩待他。洗巴对王说：还有约拿单的一个儿子，是瘸腿的。","3"],[4,"王说：他在哪里？洗巴对王说：他在罗底巴，亚米利的儿子玛吉家里。","4"],[5,"于是大卫王打发人去，从罗底巴亚米利的儿子玛吉家里召了他来。","5"],[6,"扫罗的孙子、约拿单的儿子米非波设来见大卫，伏地叩拜。大卫说：米非波设！米非波设说：仆人在此。","6"],[7,"大卫说：你不要惧怕，我必因你父亲约拿单的缘故施恩与你，将你祖父扫罗的一切田地都归还你；你也可以常与我同席吃饭。","7"],[8,"米非波设又叩拜，说：仆人算甚么，不过如死狗一般，竟蒙王这样眷顾！","8"]]],["p",[[9,"王召了扫罗的仆人洗巴来，对他说：我已将属扫罗和他的一切家产都赐给你主人的儿子了。","9"],[10,"你和你的众子、仆人要为你主人的儿子米非波设耕种田地，把所产的拿来供他食用；他却要常与我同席吃饭。洗巴有十五个儿子，二十个仆人。","10"],[11,"洗巴对王说：凡我主我王吩咐仆人的，仆人都必遵行。王又说：米非波设必与我同席吃饭，如王的儿子一样。","11"],[12,"米非波设有一个小儿子，名叫米迦。凡住在洗巴家里的人都作了米非波设的仆人。","12"],[13,"于是米非波设住在耶路撒冷，常与王同席吃饭。他两腿都是瘸的。","13"]]]],"en":[]},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13]],"en":[]},"paintings":{}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
+<script type="application/json" id="chapter-data">{"meta":{"visualIndex":[{"id":"mourning-at-ziklag","ch":1,"title":["洗革拉的暮色","Dusk at Ziklag"],"v":12,"ref":[11,12],"original":true,"kind":"art"},{"id":"pool-of-gibeon","ch":2,"title":["在基遍池旁相遇","Meeting at Gibeon"],"v":13,"ref":null,"original":false,"kind":"map"},{"id":"two-cities","ch":5,"title":["从希伯仑到耶路撒冷","From Hebron to Jerusalem"],"v":9,"ref":null,"original":false,"kind":"map"},{"id":"ark-jerusalem","ch":6,"title":["大卫在约柜前跳舞","David Dancing Before the Ark"],"v":15,"ref":[14,15],"original":false,"kind":"art"},{"id":"cedar-house","ch":7,"title":["香柏木的宫中","In the House of Cedar"],"v":3,"ref":[2,3],"original":true,"kind":"art"},{"id":"a-place-at-the-table","ch":9,"title":["王席上的一个位置","A Place at the King’s Table"],"v":13,"ref":[11,13],"original":true,"kind":"art"},{"id":"nathan-speaks","ch":12,"title":["你就是那人","You Are the Man"],"v":14,"ref":[7,14],"original":true,"kind":"art"},{"id":"father-and-son","ch":14,"title":["父亲的一吻","A Father’s Kiss"],"v":33,"ref":[33,33],"original":true,"kind":"art"},{"id":"absalom-at-the-gate","ch":15,"title":["城门路旁","On the Road to the Gate"],"v":6,"ref":[2,6],"original":true,"kind":"art"},{"id":"mount-of-olives","ch":15,"title":["离城、过溪、上山","Out of the city, across the valley"],"v":30,"ref":null,"original":false,"kind":"map"},{"id":"shelter-east","ch":17,"title":["渡河以后，谁来接待？","Who welcomes them across the Jordan?"],"v":29,"ref":null,"original":false,"kind":"map"},{"id":"david-grief","ch":18,"title":["大卫哀悼押沙龙","David Mourning Absalom"],"v":33,"ref":[32,33],"original":false,"kind":"art"},{"id":"king-at-the-gate","ch":19,"title":["王又坐在城门口","The King Takes His Seat"],"v":8,"ref":[8,8],"original":true,"kind":"art"}],"book":"2SA","bookLength":24,"chapter":9,"length":13,"title":["撒母耳记下 9","2 Samuel 9"],"context":["旧约　／　历史书","Old Testament　/　Historical books"],"lead":["从大卫的一个问题读到王的饭桌，留意约拿单的名字何时出现。","Follow David’s question to the royal table. Listen for Jonathan’s name along the way."],"publisherStudy":true,"chineseEdition":"CUVS","defaultLanguage":"zh","parallels":{},"previousStart":1,"sources":[["https://www.bible.com/zh-CN/bible/48/2SA.9.CUNPSS-%E7%A5%9E","简体神版","Simplified Shen edition"],["https://www.bible.com/bible/2692/2SA.9.NASB2020","NASB 2020","NASB 2020"],["https://www.bible.com/bible/111/2SA.9.NIV","NIV","NIV"],["https://www.esv.org/2+Samuel+9/","ESV 2025","ESV 2025"]]},"passages":[{"start":1,"end":13,"question":{"title":["米非波设俯伏时怎样看自己？大卫为他安排的位置如何回应他的惧怕？","How does Mephibosheth describe himself? How does the place David gives him answer his fear?"],"body":["",""],"refs":[7,8,11,13]},"quiet":{"title":["重读 9:11","Reread 9:11"],"ref":[11,11],"body":["想象王桌旁长久留着的那个位置。你愿意常常邀请谁同桌？","Picture a permanent place at the king’s table. Whom could you welcome regularly?"],"chosenPrompt":["把所选的经节慢读一遍。哪一个词让你停下来？","Read your verse slowly. Which word makes you pause?"]},"illustrations":[{"afterVerse":13,"plates":[{"id":"a-place-at-the-table","chapter":9,"kind":"ai-original","medium":"digital-oil","size":[1536,1024],"ref":[11,13],"title":["王席上的一个位置","A Place at the King’s Table"],"alt":["米非波设身披灰绿色衣衫，与大卫隔桌相对，两人面前有陶碗和掰开的饼。","Mephibosheth in sage green faces David across a wooden table. Clay bowls and broken bread sit between them."],"caption":["约拿单的儿子米非波设也已为人父。经文两次说到他常在王席上吃饭，画里取的是这许多顿饭中平常的一顿。","Jonathan’s son Mephibosheth is now a father himself. The passage returns to his regular place at the king’s table. This painting imagines one ordinary meal among many."],"details":[{"at":[24,28],"verse":12,"label":["米非波设","Mephibosheth"],"text":["第12节也记下了他的儿子米迦。把这对父子的名字和第7节大卫提到的约拿单连起来读。","Verse 12 names his son Mika. Trace the family back to Jonathan, whom David mentions in verse 7."]},{"at":[47,77],"verse":13,"label":["同一张桌子","A shared table"],"text":["桌上两只陶碗是画家选取的细节。第13节怎样概括这顿饭以外的日子？","The matching bowls are imagined. What does verse 13 tell us about the days beyond this meal?"]}]}]}]}],"editionInfo":{"editions":["简体和合本 · CUVS 校读","NIV · NASB 2020"],"readingLinks":["https://www.biblegateway.com/passage/?search=2%20Samuel%209&version=CUVS"],"artCredit":["导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图为示意图，历史画作随图注明出处。AI 辅助绘画中，人物的容貌、年龄感和场景细节为艺术想象。","Bible Visual Atlas provides the reading guides, questions and Quiet Time prompts. Maps are schematic. Historical artworks are credited alongside the images. In AI-assisted illustrations, faces, apparent ages and settings are artistic interpretations."]},"headings":[[1,"大卫和米非波设"]],"layout":{"zh":[["p",[[1,"大卫问说：扫罗家还有剩下的人没有？我要因约拿单的缘故向他施恩。","1"],[2,"扫罗家有一个仆人，名叫洗巴，有人叫他来见大卫，王问他说：你是洗巴么。回答说：仆人是。","2"],[3,"王说：扫罗家还有人没有？我要照神的慈爱恩待他。洗巴对王说：还有约拿单的一个儿子，是瘸腿的。","3"],[4,"王说：他在哪里？洗巴对王说：他在罗底巴，亚米利的儿子玛吉家里。","4"],[5,"于是大卫王打发人去，从罗底巴亚米利的儿子玛吉家里召了他来。","5"],[6,"扫罗的孙子、约拿单的儿子米非波设来见大卫，伏地叩拜。大卫说：米非波设！米非波设说：仆人在此。","6"],[7,"大卫说：你不要惧怕，我必因你父亲约拿单的缘故施恩与你，将你祖父扫罗的一切田地都归还你；你也可以常与我同席吃饭。","7"],[8,"米非波设又叩拜，说：仆人算甚么，不过如死狗一般，竟蒙王这样眷顾！","8"]]],["p",[[9,"王召了扫罗的仆人洗巴来，对他说：我已将属扫罗和他的一切家产都赐给你主人的儿子了。","9"],[10,"你和你的众子、仆人要为你主人的儿子米非波设耕种田地，把所产的拿来供他食用；他却要常与我同席吃饭。洗巴有十五个儿子，二十个仆人。","10"],[11,"洗巴对王说：凡我主我王吩咐仆人的，仆人都必遵行。王又说：米非波设必与我同席吃饭，如王的儿子一样。","11"],[12,"米非波设有一个小儿子，名叫米迦。凡住在洗巴家里的人都作了米非波设的仆人。","12"],[13,"于是米非波设住在耶路撒冷，常与王同席吃饭。他两腿都是瘸的。","13"]]]],"en":[]},"scripture":{"zh":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13]],"en":[]},"paintings":{"a-place-at-the-table":"a-place-at-the-table.jpg"}}</script><script>/* Shared navigation for the public gallery and the Scripture reader. */
 const AtlasNav = (() => {
   const root = new URL('../',location.href);
   const sections = [
@@ -304,7 +315,8 @@ function updatePublisherStudy(){
 
 
 function samuelHref(number,v=1){
-  return '2samuel'+number+'.html#2SA/'+number+'/'+v+'/'+lang;
+  const edition=useEnglish()?'?edition='+encodeURIComponent(AtlasText.selected):'';
+  return '2samuel'+number+'.html'+edition+'#2SA/'+number+'/'+v+'/'+lang;
 }
 function sectionRange(part){
   if(lang==='zh' && meta.split){
@@ -378,9 +390,9 @@ function drawVisualIndex(){
   const index=el('visualIndex');
   index.querySelector('summary').textContent=t('本卷画作与地图','Art and maps in 2 Samuel');
   index.querySelector('ul').innerHTML=meta.visualIndex.map(item=>{
-    const kind=item.kind==='map'?t('地图','Map'):t('作品','Art');
+    const kind=item.kind==='map'?t('地图','Map'):item.original?t('图谱原创 · AI','Atlas original · AI'):t('历史画作','Historical art');
     const url=samuelHref(item.ch,item.v)+'/'+item.id;
-    return '<li><a href="'+url+'" data-visual="'+item.id+'"><small>'+kind+' · '+item.ch+':'+item.v+'</small>'+escapeHTML(pick(item.title))+'</a></li>';
+    return '<li><a href="'+url+'" data-visual="'+item.id+'"><small>'+kind+' · '+(item.ref?artRef({chapter:item.ch,ref:item.ref}):item.ch+':'+item.v)+'</small>'+escapeHTML(pick(item.title))+'</a></li>';
   }).join('');
 }
 const water='<path d="M248 -5Q258 20 246 47T252 88Q260 103 248 121T251 167" fill="none" stroke="#78acb7" stroke-width="9"/>';
@@ -579,6 +591,46 @@ function jumpList(refs){return '<div class="anchor-links">'+refs.map(v=>verseBut
 function personButton(person){
   return '<button type="button" class="jump" id="person" data-open="person">'+t('人物对读 · ','Read about ')+escapeHTML(pick(person.name))+'</button>';
 }
+function artRef(work){
+  const [first,last]=work.ref;
+  const upper=lang==='zh' && work.chapter===19 && first===8;
+  return work.chapter+':'+first+(upper?'上':last===first?'':'–'+last);
+}
+function pairedAction(a,style='jump'){
+  if(!a.pair)return '';
+  const [first,second]=a.pair.works.map(w=>w.chapter);
+  const label=t('两幅对读 · 第'+first+'、'+second+'章','Compare paintings · '+first+' & '+second);
+  return '<button type="button" aria-haspopup="dialog" class="'+style+'" data-art-pair="'+a.id+'">'+escapeHTML(label)+'</button>';
+}
+function showPair(a,group){
+  const dialog=el('panel');
+  dialog.classList.add('art-panel');
+  el('closePanel').textContent=t('关闭','Close');
+  el('panelType').textContent=artType(a)+'　/　'+t('两幅对读','Compare paintings');
+  el('panelTitle').textContent=pick(a.pair.title);
+  const works=a.pair.works.map(work=>{
+    const verse=work.ref[0];
+    const label=t('回读 ','Read ')+artRef(work)+' ↗';
+    const link=work.id===a.id
+      ? '<button class="pair-link" type="button" data-art-jump="'+verse+'" data-group="'+group+'" data-current-plate="'+a.id+'">'+label+'</button>'
+      : '<a class="pair-link" href="'+escapeHTML(samuelHref(work.chapter,verse))+'">'+label+'</a>';
+    return '<figure><img width="1536" height="1024" alt="'+escapeHTML(pick(work.alt))+'" src="'+work.id+'.jpg">'+
+      '<figcaption><h3>'+escapeHTML(pick(work.title))+'</h3>'+link+'</figcaption></figure>';
+  }).join('');
+  el('panelContent').innerHTML='<p class="pair-question">'+escapeHTML(pick(a.pair.question))+'</p><div class="pair-grid">'+works+'</div>';
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+  el('closePanel').focus({preventScroll:true});
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-art-pair]');
+  if(!button)return;
+  for(const [group,entry] of (passage().illustrations||[]).entries()){
+    const a=entry.plates.find(p=>p.id===button.dataset.artPair);
+    if(a?.pair){showPair(a,group);return;}
+  }
+});
+
 function imageBlock(group,index){
   const a=group.plates[0], id='painting-'+index;
   const label=group.label?pick(group.label):t('放大画作','Enlarge painting');
@@ -589,7 +641,7 @@ function imageBlock(group,index){
   const person=passage().person;
   const personLink=person && person.verse===group.afterVerse ? personButton(person) : '';
   const companion=group.plates.length>1&&a.details?'<div class="companion-art">'+group.plates.slice(1).map(plate=>'<button '+open+' data-art-plate="'+plate.id+'"><img alt="" width="52" height="58" src="'+paintings[plate.id]+'"><span>'+t('同段作品','Companion work')+'<strong>'+escapeHTML(pick(plate.title))+'</strong></span></button>').join('')+'</div>':'';
-  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+range(a.ref)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+companion+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+range(a.ref))+personLink+'</div></figcaption></figure>';
+  return '<figure class="art" id="'+id+'" data-anchor><button '+open+' class="art-image" aria-label="'+escapeHTML(label)+'"><img width="'+a.size[0]+'" height="'+a.size[1]+'" alt="'+escapeHTML(pick(a.alt))+'" src="'+paintings[a.id]+'"><span>'+escapeHTML(label)+' ⤢</span></button><figcaption><div class="overline">'+artType(a)+' · '+artRef(a)+'</div><h3>'+escapeHTML(pick(a.title))+'</h3>'+artNotes(a)+companion+'<div class="anchor-links">'+verseButton(a.ref[0],t('回读','Reread')+' '+artRef(a))+personLink+pairedAction(a)+'</div></figcaption></figure>';
 }
 function chapterText(from,to,primary=false){
   if(useEnglish())return englishChapter(from,to,primary);
@@ -742,15 +794,15 @@ function openPanel(kind,groupIndex=0,plateId){
     const group=p.illustrations[groupIndex];
     const a=group.plates.find(item=>item.id===plateId)||group.plates[0];
     el('panelTitle').textContent=pick(a.title);
-    el('panelType').textContent=artType(a)+' · '+range(a.ref);
+    el('panelType').textContent=artType(a)+' · '+artRef(a);
     const switcher=group.plates.length>1?'<div class="compare" role="group" aria-label="'+t('选择画作','Select painting')+'">'+group.plates.map(plate=>
       '<button type="button" data-plate="'+plate.id+'" data-group="'+groupIndex+'" aria-pressed="'+(plate.id===a.id)+'">'+escapeHTML(pick(plate.title))+'</button>'
     ).join('')+'</div>':'';
-    const reread='<button class="panel-action" type="button" data-art-jump="'+a.ref[0]+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回读经文','Reread the passage')+' · '+range(a.ref)+'</button>';
+    const reread='<button class="panel-action" type="button" data-art-jump="'+a.ref[0]+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回读经文','Reread the passage')+' · '+artRef(a)+'</button>';
     const zoom=(a.kind==='historical-reproduction'||a.details?.length)?'<button type="button" class="panel-action" data-zoom aria-pressed="false">'+t('查看原尺寸细节','View full-resolution detail')+'</button>':'';
-    const compare=a.lookAgain?'<section class="related-reading art-reading"><h3>'+t('画与经文','Painting and passage')+' · '+range(a.ref)+'</h3>'+chapterText(...a.ref)+'<p class="reading-guide">'+escapeHTML(pick(a.lookAgain))+'</p></section>':'';
+    const compare=a.lookAgain?'<section class="related-reading art-reading"><h3>'+t('画与经文','Painting and passage')+' · '+artRef(a)+'</h3>'+chapterText(...a.ref)+'<p class="reading-guide">'+escapeHTML(pick(a.lookAgain))+'</p></section>':'';
     const resume=group.afterVerse!=null&&group.afterVerse!==a.ref[0]?'<button type="button" class="panel-action" data-art-resume="'+group.afterVerse+'" data-group="'+groupIndex+'" data-current-plate="'+a.id+'">'+t('回到画前的第 '+group.afterVerse+' 节','Resume at verse '+group.afterVerse)+'</button>':'';
-    el('panelContent').innerHTML=switcher+'<div class="painting-viewport"><img src="'+paintings[a.id]+'" alt="'+escapeHTML(pick(a.alt))+'"></div>'+artNotes(a)+zoom+compare+reread+resume;
+    el('panelContent').innerHTML=switcher+'<div class="painting-viewport"><img src="'+paintings[a.id]+'" alt="'+escapeHTML(pick(a.alt))+'"></div>'+artNotes(a)+zoom+compare+reread+resume+pairedAction(a,'panel-action');
     if(a.details?.length)mountArtDetails(a,groupIndex);
   } else if(kind==='person'){
     personPanel(p.person);
