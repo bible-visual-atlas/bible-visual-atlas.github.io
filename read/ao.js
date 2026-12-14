@@ -1,7 +1,7 @@
 /* The browser fetches one specific HelloAO chapter, never a whole Bible. */
 window.AtlasChinese=(()=>{
  'use strict';
- const db=window.AtlasIndex, codes=['cmn_cu1','cmn_cuv'], editions=['新标点和合本 · 简体（神）','新標點和合本 · 繁體（上帝）'];
+ const db=window.AtlasIndex, codes=['cmn_cu1','cmn_cuv'], editions=['新标点和合本 · 简体（神版）','新標點和合本 · 繁體（上帝版）'];
  const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const cache=new Map(), key='bva-chinese-edition';
  let selected=0;
@@ -19,13 +19,32 @@ window.AtlasChinese=(()=>{
    const group='<div class="ao-toggle" role="group" aria-label="中文经文版本">'+['简体','繁體'].map((t,k)=>'<button type="button" data-ao="'+k+'" lang="'+(k?'zh-Hant':'zh-Hans')+'" aria-pressed="'+(k===i)+'">'+t+'</button>').join('')+'</div>';
    return '<div class="ao-menu">'+group+'<span lang="'+(i?'zh-Hant':'zh-Hans')+'">'+editions[i]+'</span></div>';
  }
- function src(i){return 'https://ebible.org/Scriptures/details.php?id=cmn-cu89'+(i?'t':'s')}
+ const pubNames=['简体神版','繁體上帝版'];
+ const locale=i=>i?'zh-Hant':'zh-Hans';
+ function src(i){return 'https://www.bible.com/'+(i?'zh-TW/versions/414':'zh-CN/versions/48')}
+ function compare(b,n,i=selected,verse=''){
+   const chapter=b+'.'+n+(verse?'.'+verse:'');
+   return 'https://www.bible.com/'+(i?'zh-TW/bible/414/'+chapter+'.CUNP-%E4%B8%8A%E5%B8%9D':'zh-CN/bible/48/'+chapter+'.CUNPSS-%E7%A5%9E');
+ }
  function extern(url,label){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>'}
- function refs(){return extern(src(0),'新标点和合本 · 简体')+extern(src(1),'新標點和合本 · 繁體')}
- const description='中文按章读取 HelloAO 新标点和合本。简体用「神」，繁體用「上帝」。简体神版供对照，校订见章内说明。';
+ function refs(b,n,lang='zh',i=selected){
+   if(lang==='en')return extern(compare(b,n,0),'CUNPSS-神')+extern(compare(b,n,1),'CUNP-上帝');
+   return extern(compare(b,n,i),pubNames[i]);
+ }
+ function description(i=selected){
+   return i?'繁體經文由 HelloAO 提供，對照香港聖經公會《新標點和合本》繁體上帝版（CUNP-上帝）。譯註隨原句顯示。':
+   '简体经文由 HelloAO 提供，对照香港圣经公会《新标点和合本》简体神版（CUNPSS-神）。译注随原句显示。';
+ }
+ function labels(lang='zh',i=selected){
+   if(lang==='en')return ['Editions and editorial notes','Edition references'];
+   return i?['版本與創作說明','版本參考']:['版本与创作说明','版本参考'];
+ }
+ function creation(){
+   return '導讀、思考題與 Quiet Time 由《聖經視覺圖譜》編寫。地圖幫助辨認經文中的地點，配圖旁註明創作方式或作品來源。';
+ }
  function address(b,n,i){return 'https://bible.helloao.org/api/'+codes[i]+'/'+b+'/'+n+'.json'}
  function status(b,n,i,err=false){
-   return '<p class="ao-msg" role="'+(err?'alert':'status')+'">'+(err?'本章暂时无法完整载入。 <button data-ao-retry type="button">重试</button> '+extern(src(i),'查阅本版'):'正在读取'+esc(db.books[b][i])+' '+n+'…')+'</p>';
+   return '<p class="ao-msg" role="'+(err?'alert':'status')+'">'+(err?'本章暂时无法完整载入。 <button data-ao-retry type="button">重试</button> '+extern(compare(b,n,i),i?'查閱公會對照版':'查阅公会对照版'):'正在读取'+esc(db.books[b][i])+' '+n+'…')+'</p>';
  }
  function range(id,v){const end=db.merge[id]?.[v];return end?v+'–'+end:String(v)}
  function anchor(id,v){
@@ -70,6 +89,19 @@ window.AtlasChinese=(()=>{
        fixes.push((h?'小标题':'第 '+num+' 节')+'「'+before.trim()+'」改为「'+after.trim()+'」');
       }
     }
+    // Only update a verified excerpt within its source edition and verse.
+    if(!h){
+     for(const [num,old,value] of (db.pairs[i].fixes[id]||[])){
+       if(num!==v)continue;
+       for(let j=0;j<parts.length;j++){
+         const piece=parts[j],s=typeof piece==='string'?piece:piece?.text;
+         if(!s?.includes(old))continue;
+         const t=s.split(old).join(value);
+         parts[j]=typeof piece==='string'?t:{...piece,text:t};
+         fixes.push('第 '+v+(i?' 節':' 节')+'　「'+old.trim()+'」'+(i?'據':'据')+pubNames[i]+(i?'校為':'校为')+'「'+value+'」。');
+       }
+     }
+    }
     if(h){
      const title=parts.map(x=>typeof x==='string'?x:x.text||'').join('');
      waiting.push([item.type,title]);block=null;continue
@@ -85,7 +117,10 @@ window.AtlasChinese=(()=>{
       const obj=notes.get(piece.noteId);if(!obj)throw Error('note');
       used.add(piece.noteId);let text=obj.text;
       if(id==='2SA.3'&&v===3&&/在[历歷]代上三章/.test(text)){
-        text=text.replace('代上','代志上');fixes.push('第 3 节译注书名补「志」');
+        text=text.replace('代上','代志上');fixes.push(i?'第 3 節譯註書名補「志」':'第 3 节译注书名补「志」');
+      }
+      if(!i&&id==='ISA.11'&&v===1&&text==='原文是ⶍ'){
+        text='原文是𣎴';fixes.push('第 1 节译注「ⶍ」据简体神版校为「𣎴」。');
       }
       inner+='<small class="ao-note" role="note">（'+esc(text)+'）</small>';
      }else if(piece.heading!=null){
@@ -118,11 +153,14 @@ window.AtlasChinese=(()=>{
    cache.set(url,task);return task
  }
  function credit(doc){
-   const {id,i,fixes,b,n}=doc;
-   const variants=i?[]:(db.review[id]||[]).map(([v,a,z])=>'第 '+v+' 节本版为「'+a+'」，简体神版为「'+z+'」');
-   const text=Array.from(new Set(fixes.concat(variants)));
-   const details=text.length?'<details class="ao-check"><summary>本章校对记录</summary><ul>'+text.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>':'';
-   return '<div class="ao-credit">'+extern(address(b,n,i),'HelloAO · '+codes[i])+'　'+extern(src(i),'eBible')+'<span>　平行经文据 eBible 交叉索引</span>'+details+'</div>';
+   const {id,i,fixes}=doc;
+   const variants=(db.pairs[i].variants[id]||[]).map(([v,old,value,kind])=>{
+     const label=(kind==='note'?(i?'譯註':'译注'):'');
+     return '第 '+v+' '+(i?'節':'节')+label+'　'+'本版作'+'「'+old+'」，'+pubNames[i]+'作「'+value+'」。';
+   });
+   const text=Array.from(new Set(fixes.concat(variants,db.pairs[i].info[id]||[])));
+   const details=text.length?'<details class="ao-check"><summary>'+(i?'本章校對記錄':'本章校对记录')+'</summary><ul>'+text.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>':'';
+   return '<div lang="'+locale(i)+'" class="ao-credit"'+(text.length?'':' hidden')+'>'+details+'</div>';
  }
  function chapter(doc){
    const {active,id,i}=doc;let s='',p=false;
@@ -137,5 +175,5 @@ window.AtlasChinese=(()=>{
    }
    end();return s
  }
- return {select,bar,refs,description,status,load,parse,chapter,credit,anchor,range,editions,parallel,esc,src,get choice(){return selected}}
+ return {select,bar,refs,description,status,load,parse,chapter,credit,anchor,range,editions,parallel,esc,src,compare,locale,labels,creation,pubNames,get choice(){return selected}}
 })();

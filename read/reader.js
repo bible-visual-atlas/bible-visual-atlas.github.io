@@ -90,21 +90,28 @@ function render() {
   const passage = book.id+'.'+chapter;
   const esvBook = book.id === 'PSA' ? 'Psalm' : book.en;
   const esvPath = esvBook.replaceAll(' ','+')+'+'+chapter;
-  const shen=(verseNumber)=>'https://www.bible.com/zh-CN/bible/48/'+passage+(verseNumber?'.'+verseNumber:'')+'.CUNPSS-%E7%A5%9E';
   function link(label, url) {
     const a=element('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
   }
-  const refs=element('details','');
-  refs.className='edition-more';
-  refs.append(element('summary',text('版本参考','Edition references')));
-  const links=element('div','');
-  links.append(link(text('简体神版','Simplified Shen edition'),shen()),link('ESV 2025','https://www.esv.org/'+esvPath+'/'));
-  refs.append(links);
-  const versions=get('versions');
-  versions.replaceChildren();
-  links.insertAdjacentHTML('afterbegin',AtlasChinese.refs());
-  ordinary(book,chapter,verse,zh);
-  versions.append(refs);
+  function renderNotes(i){
+    const panel=get('versions'), A=AtlasChinese;
+    const expanded=panel.querySelector('details')?.open, refsOpen=panel.querySelector('.edition-more')?.open;
+    const [title,label]=A.labels(lang,i);
+    const notes=element('details','');notes.className='reader-sources';notes.lang=zh?A.locale(i):'en';
+    const refs=element('details','');refs.className='edition-more';
+    refs.append(element('summary',label));
+    const links=element('div','');
+    links.innerHTML=A.refs(book.id,chapter,lang,i);
+    links.append(link('ESV 2025','https://www.esv.org/'+esvPath+'/'));
+    refs.append(links);
+    if(zh){
+      notes.append(element('summary',title),element('p',A.description(i)),element('p',i?A.creation():'导读、思考题与 Quiet Time 由《圣经视觉图谱》编写。地图帮助辨认经文中的地点，配图旁注明创作方式或作品来源。'),refs);
+      notes.open=!!expanded;refs.open=!!refsOpen;
+      panel.replaceChildren(notes);
+    }else panel.replaceChildren(refs);
+  }
+  renderNotes(AtlasChinese.choice);
+  ordinary(book,chapter,verse,zh,renderNotes);
   if(typeof AtlasText!=='undefined')openEnglishChapter(book,chapter,verse,zh);
   const guide = catalog.guides[passage] || [];
   get('guides').hidden = guide.length === 0;
@@ -173,7 +180,7 @@ async function openEnglishChapter(book,chapter,verse,zh){
 }
 
 let aoRev=0;
-async function ordinary(book,n,v,zh){
+async function ordinary(book,n,v,zh,renderNotes){
   const rev=++aoRev,box=get('ao-box'),A=AtlasChinese,id=book.id+'.'+n,idx=AtlasIndex;
   box.hidden=!zh;box.replaceChildren();
   if(!zh)return;
@@ -182,6 +189,7 @@ async function ordinary(book,n,v,zh){
     const serial=++request;
     const prev=box.querySelector('.ao-body')?.getBoundingClientRect().top;
     const want=Math.min(idx.books[book.id][2][n-1],Number(location.hash.split('/')[2])||v);
+    renderNotes(i);
     box.innerHTML=A.bar(i)+A.status(book.id,n,i);
     let doc;
     try{doc=await A.load(book.id,n,i)}catch{

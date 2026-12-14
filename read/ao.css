@@ -15,3 +15,10 @@
 .ao-verse{scroll-margin-top:115px}.ao-verse.marked,.ao-body .ao-note.marked{background:#f5e3b9;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .ao-verse sup{font:600 12px/1.2 system-ui}.ao-verse button{font:inherit;min-width:24px;min-height:24px;padding:0 .35em;border:none;background:none;color:#885a20;cursor:pointer}
 @media(max-width:520px){.ao-menu{gap:8px;font-size:13px}.ao-toggle button{padding-inline:14px}.ao-credit span{display:block}.ao-credit a{white-space:nowrap}}
+
+.ao-credit[hidden]{display:none}
+#versions .reader-sources{width:100%;font-size:15px;line-height:1.85;color:#4e5755;border-top:1px solid #ded3bf;padding-top:.85rem}
+#versions .reader-sources>summary{cursor:pointer;width:fit-content;font-weight:600;color:#493c2c}
+#versions .reader-sources p{margin:.5rem 0}
+#versions .reader-sources .edition-more{margin-top:.25em}
+#versions .reader-sources .edition-more a{display:inline-block;width:auto;max-width:100%}
