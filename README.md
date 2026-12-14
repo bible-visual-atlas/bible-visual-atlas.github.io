@@ -1,9 +1,16 @@
 # Bible Visual Atlas · 圣经视觉图谱
 
-[公开展厅](https://bible-visual-atlas.github.io/) · [逐章阅读入口](https://bible-visual-atlas.github.io/read/) · [双章画册](https://bible-visual-atlas.github.io/folio/)
+[公开展厅](https://bible-visual-atlas.github.io/) · [逐章阅读](https://bible-visual-atlas.github.io/read/) · [双章画册](https://bible-visual-atlas.github.io/folio/)
 
-展厅提供 66 卷、1,189 章的在线阅读。中文可切换《新标点和合本》[简体（神）](https://bible-visual-atlas.github.io/read/?zh=cmn_cu1#GEN/1/1/zh)和[繁體（上帝）](https://bible-visual-atlas.github.io/read/?zh=cmn_cuv#GEN/1/1/zh)。译注随原句显示。点击小标题下的平行经文可前往对应章节，章末的校对记录列出本章涉及的文字调整和异文。
+展厅提供 66 卷、1,189 章的在线阅读。中文经文由 [HelloAO](https://bible.helloao.org/docs/) 按章提供，译注随原句显示。两版各自对照香港圣经公会提供的《新标点和合本》。点击「版本参考」中的中文链接，可打开对应章页。
 
-中文经文由 [HelloAO](https://bible.helloao.org/docs/) 按章提供。其[译本目录](https://bible.helloao.org/api/available_translations.json)将 `cmn_cu1` 与 `cmn_cuv` 标为公有领域。底本见 eBible 的[简体版](https://ebible.org/Scriptures/details.php?id=cmn-cu89s)与[繁體版](https://ebible.org/Scriptures/details.php?id=cmn-cu89t)。平行经文索引来自 eBible 简体版，专名缺字参照简繁两版校订。[《新标点和合本》简体神版](https://www.bible.com/zh-CN/bible/48/JHN.20.CUNPSS-%E7%A5%9E)仅用于对照及外链，其版权归原权利人所有。
+| 展厅试读 | 经文来源 | 香港圣经公会对照版 |
+| --- | --- | --- |
+| [简体（神版）](https://bible-visual-atlas.github.io/read/?zh=cmn_cu1#GEN/1/1/zh) | `cmn_cu1` | [简体神版 · CUNPSS-神](https://www.bible.com/zh-CN/versions/48) |
+| [繁體（上帝版）](https://bible-visual-atlas.github.io/read/?zh=cmn_cuv#GEN/1/1/zh) | `cmn_cuv` | [繁體上帝版 · CUNP-上帝](https://www.bible.com/zh-TW/versions/414) |
 
-英文章节由 API.Bible 在线提供，可在 NIV 与 NASB 2020 之间切换。ESV 2025 仅作为版本参考，链接至 Crossway。展厅收录本项目的原创画作、导读和默想。
+「神」与「上帝」沿用两份底本各自的译名。已分别对照 145 章，涵盖全部 60 个图谱导读章及专名、字形等抽查章节。已查证的缺字和异文见章内校对记录。平行经文的跳转索引取自 eBible，校对以对应的香港圣经公会版本为准。
+
+HelloAO 的[译本目录](https://bible.helloao.org/api/available_translations.json)将上述两份电子文本列为公有领域。来源记录见 eBible 的[简体版](https://ebible.org/Scriptures/details.php?id=cmn-cu89s)与[繁體版](https://ebible.org/Scriptures/details.php?id=cmn-cu89t)。香港圣经公会两版仅用于对照与外链，版权归原权利人所有。
+
+英文由 API.Bible 在线提供，可在 NIV 与 NASB 2020 之间切换。ESV 2025 仅作为版本参考，链接至 Crossway。导读、思考题与 Quiet Time 由《圣经视觉图谱》编写，画作来源另见图注。
