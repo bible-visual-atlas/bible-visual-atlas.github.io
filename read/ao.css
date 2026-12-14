@@ -1,0 +1,17 @@
+#ao-box[hidden],.ao-select[hidden]{display:none!important}
+.ao-menu{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;margin:0 0 1.15rem;border-bottom:1px solid #d8cdb7;padding:.3rem 0 1rem;font:14px/1.55 -apple-system,"PingFang SC",sans-serif;color:#5b5b4e}
+.ao-toggle{display:inline-flex;flex-shrink:0;border:1px solid #977443;border-radius:5px;overflow:hidden;background:#fffdf7}
+.ao-toggle button,.ao-msg button{font:600 15px/1.35 -apple-system,"PingFang SC",sans-serif;color:#203947;border:0;background:transparent;border-radius:0;min-height:40px;padding:8px 21px;cursor:pointer}
+.ao-toggle button[aria-pressed=true],.ao-msg button{background:#183341;color:#fff3d4}
+.ao-toggle button:focus-visible{outline:2px solid #bf8d3a;outline-offset:-4px}
+.ao-msg,.ao-credit,.ao-links{font:14px/1.8 -apple-system,"PingFang SC",sans-serif;color:#5c635e}
+.ao-links{display:flex;flex-wrap:wrap;gap:0 .35rem;margin:.5rem 0 1.35rem}.ao-links a,.ao-msg a,.ao-credit a,.ao-nav a{color:#77521d;text-underline-offset:.22em}
+.ao-credit{font-size:13px;border-top:1px solid #d8cdb7;padding:.8rem 0 0;margin:2rem 0 1rem}.ao-check{margin-top:.65em}.ao-check summary{cursor:pointer;color:#714c18}.ao-check ul{padding-left:1.4em}
+.ao-note{font: .78em/1.7 -apple-system,"PingFang SC",sans-serif;color:#745429;overflow-wrap:anywhere}
+.ao-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.55rem;font-size:15px;margin:20px 0}.ao-nav a{padding:.4rem 0}
+.ao-body{font:clamp(19px,2.3vw,23px)/2 "Songti SC","Songti TC",Georgia,serif;color:#213744}
+.ao-body h3,.ao-inline{display:block;font-weight:600;font-size:1.18em;margin:1.55em 0 .45em;line-height:1.45}.ao-body p{margin:.8em 0}.ao-body .ao-q1{margin:.23em 0 .23em .85em}
+.ao-psalm{font-size:.85em;font-style:italic;color:#685633;margin:.25em 0 1em}
+.ao-verse{scroll-margin-top:115px}.ao-verse.marked,.ao-body .ao-note.marked{background:#f5e3b9;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ao-verse sup{font:600 12px/1.2 system-ui}.ao-verse button{font:inherit;min-width:24px;min-height:24px;padding:0 .35em;border:none;background:none;color:#885a20;cursor:pointer}
+@media(max-width:520px){.ao-menu{gap:8px;font-size:13px}.ao-toggle button{padding-inline:14px}.ao-credit span{display:block}.ao-credit a{white-space:nowrap}}

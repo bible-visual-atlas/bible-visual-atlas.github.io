@@ -19,8 +19,10 @@ function render() {
   const lang = (language || initialLanguage) === 'en' ? 'en' : 'zh';
   const zh = lang === 'zh';
   const text = (chinese, english) => zh ? chinese : english;
+  ++aoRev; ++readingRevision;
   if(book.id==='1SA'||book.id==='2SA'){
     const study=new URL((book.id==='2SA'?'2samuel':'1samuel')+chapter+'.html',location.href);
+    if(lang==='zh' && new URLSearchParams(location.search).has('zh'))study.searchParams.set('zh',AtlasChinese.choice?'cmn_cuv':'cmn_cu1');
     study.hash=fragment(book.id,chapter,verse,lang);
     if(lang==='en' && typeof AtlasText!=='undefined')study.searchParams.set('edition',AtlasText.selected);
     location.replace(study.href);
@@ -28,6 +30,7 @@ function render() {
   }
   if(book.id==='RUT'){
     const study=new URL('ruth'+chapter+'.html',location.href);
+    if(lang==='zh' && new URLSearchParams(location.search).has('zh'))study.searchParams.set('zh',AtlasChinese.choice?'cmn_cuv':'cmn_cu1');
     study.hash=fragment('RUT',chapter,Math.min(verse,[22,23,18,22][chapter-1]),lang);
     if(lang==='en' && typeof AtlasText!=='undefined')study.searchParams.set('edition',AtlasText.selected);
     location.replace(study.href);
@@ -35,6 +38,7 @@ function render() {
   }
   if(book.id==='JHN' && chapter===20){
     const study=new URL('john20.html',location.href);
+    if(lang==='zh' && new URLSearchParams(location.search).has('zh'))study.searchParams.set('zh',AtlasChinese.choice?'cmn_cuv':'cmn_cu1');
     study.hash=fragment('JHN',20,Math.min(verse,31),lang);
     if(lang==='en' && typeof AtlasText!=='undefined')study.searchParams.set('edition',AtlasText.selected);
     location.replace(study.href);
@@ -86,7 +90,6 @@ function render() {
   const passage = book.id+'.'+chapter;
   const esvBook = book.id === 'PSA' ? 'Psalm' : book.en;
   const esvPath = esvBook.replaceAll(' ','+')+'+'+chapter;
-  const gateway=(edition,verseNumber)=>'https://www.biblegateway.com/passage/?'+new URLSearchParams({search:esvBook+' '+chapter+(verseNumber?':'+verseNumber:''),version:edition});
   const shen=(verseNumber)=>'https://www.bible.com/zh-CN/bible/48/'+passage+(verseNumber?'.'+verseNumber:'')+'.CUNPSS-%E7%A5%9E';
   function link(label, url) {
     const a=element('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
@@ -99,10 +102,8 @@ function render() {
   refs.append(links);
   const versions=get('versions');
   versions.replaceChildren();
-  if(zh){
-    versions.append(link('简体和合本 · CUVS',gateway('CUVS')));
-    if(verse>1)versions.append(link('转到第 '+verse+' 节',gateway('CUVS',verse)),link('简体神版对照 · 第 '+verse+' 节',shen(verse)));
-  }
+  links.insertAdjacentHTML('afterbegin',AtlasChinese.refs());
+  ordinary(book,chapter,verse,zh);
   versions.append(refs);
   if(typeof AtlasText!=='undefined')openEnglishChapter(book,chapter,verse,zh);
   const guide = catalog.guides[passage] || [];
@@ -169,6 +170,55 @@ async function openEnglishChapter(book,chapter,verse,zh){
     box.innerHTML=header+AtlasText.error(e,ref);
     box.querySelector('[data-niv-retry]').onclick=()=>openEnglishChapter(book,chapter,verse,zh);
   }
+}
+
+let aoRev=0;
+async function ordinary(book,n,v,zh){
+  const rev=++aoRev,box=get('ao-box'),A=AtlasChinese,id=book.id+'.'+n,idx=AtlasIndex;
+  box.hidden=!zh;box.replaceChildren();
+  if(!zh)return;
+  const slot=books.indexOf(book);
+  async function show(i){
+    const serial=++request;
+    const prev=box.querySelector('.ao-body')?.getBoundingClientRect().top;
+    const want=Math.min(idx.books[book.id][2][n-1],Number(location.hash.split('/')[2])||v);
+    box.innerHTML=A.bar(i)+A.status(book.id,n,i);
+    let doc;
+    try{doc=await A.load(book.id,n,i)}catch{
+      if(rev===aoRev&&serial===request)box.innerHTML=A.bar(i)+A.status(book.id,n,i,true);
+      return;
+    }
+    if(rev!==aoRev||serial!==request)return;
+    A.select(i);
+    const neighbors=[-1,1].map(step=>{
+      const j=n+step,t=(j<1||j>book.chapters)?books[slot+step]:book;
+      if(!t)return '';
+      const ch=t===book?j:step<0?t.chapters:1;
+      const name=idx.books[t.id][i]+' '+ch;
+      return '<a href="'+fragment(t.id,ch,1,'zh')+'">'+(step<0?'← '+name:name+' →')+'</a>';
+    }).join('');
+    get('reference').textContent=idx.books[book.id][i]+' '+n;
+    for(const opt of get('book').options)if(idx.books[opt.value])opt.textContent=idx.books[opt.value][i];
+    document.title=get('reference').textContent+' · Bible Visual Atlas';
+    box.innerHTML=A.bar(i)+'<div class="ao-body" lang="'+(i?'zh-Hant':'zh-Hans')+'">'+A.chapter(doc)+'</div>'+A.credit(doc)+'<nav class="ao-nav" aria-label="切换章节">'+neighbors+'</nav>';
+    if(want>1){
+      const mark=get('v'+A.anchor(id,want));
+      const node=idx.notesOnly[id]?.[want]?mark.querySelector('.ao-note')||mark:mark;
+      node?.classList.add('marked');node?.scrollIntoView({block:'center'});
+    }else if(prev!==undefined)box.querySelector('.ao-toggle [aria-pressed=true]')?.focus({preventScroll:true});
+  }
+  let request=0;
+  box.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.ao!==undefined){show(Number(b.dataset.ao));return}
+    if(b.hasAttribute('data-ao-retry')){show(Number(box.querySelector('[aria-pressed=true]').dataset.ao));return}
+    if(b.dataset.aoVerse){
+      box.querySelector('.marked')?.classList.remove('marked');
+      get('v'+b.dataset.aoVerse).classList.add('marked');
+      history.replaceState(null,'',fragment(book.id,n,b.dataset.aoVerse,'zh'));
+    }
+  };
+  await show(A.choice);
 }
 
 window.addEventListener('hashchange', render);
