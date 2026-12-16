@@ -1,0 +1,21 @@
+.house-svg{width:100%;height:auto;display:block;max-width:585px;margin:12px auto;font-family:Georgia,"Songti SC",serif}
+.house-inventory{font:16px/1.72 var(--sans,Arial,sans-serif);color:#2c434d}
+.house-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0}
+.house-tabs button{cursor:pointer;flex:1 1 auto;border:1px solid #c6b390;border-radius:3px;padding:9px 10px;min-height:44px;font:600 15px/1.35 var(--sans,Arial,sans-serif);color:#283e46;background:#fffcf5}
+.house-tabs [aria-pressed=true]{color:#fff4de;background:#1b3c4b;border-color:#1b3c4b}
+.house-row{border-top:1px solid #ded3bd;padding:14px 0}
+.house-row>div{display:flex;flex-wrap:wrap;gap:4px 1rem;align-items:baseline;justify-content:space-between}
+.house-row strong{font-size:1.05rem}
+.house-row a,.house-visit{font:600 .92rem/1.6 var(--sans,Arial,sans-serif);color:#805321;text-underline-offset:3px}
+.house-row p{font:1rem/1.75 var(--sans,Arial,sans-serif);margin:5px 0 0}
+.house-inventory [hidden]{display:none}
+.house-sheet{border-block:1px solid #d4c4a6;padding:21px 0;margin:2rem 0;scroll-margin-top:calc(var(--atlas-nav-height,70px) + 18px)}
+.house-sheet h3{font:600 1.45rem/1.5 Georgia,"Songti SC",serif;color:#1c3543;margin:6px 0}
+.house-sheet p{font:1rem/1.75 var(--sans,Arial,sans-serif);margin:6px 0 0}
+.house-sheet .house-visit{display:inline-block;padding:8px 0}
+.house-sheet .house-foot{font:.91rem/1.75 var(--sans,Arial,sans-serif);color:#615748}
+.house-sheet .house-links{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+@media(max-width:470px){.house-tabs button{font-size:.87rem;padding:8px 5px}.house-row a{font-size:.87rem}.house-sheet h3{font-size:1.24rem}}
+
+.house-sheet:focus{outline:2px solid #b28a4e;outline-offset:5px}
+.house-sheet .house-svg text{font-weight:500}
