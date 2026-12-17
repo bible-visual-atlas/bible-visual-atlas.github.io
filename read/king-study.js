@@ -44,6 +44,8 @@ function drawBookNavigation(){
   if(meta.chapter===6||meta.chapter===7){
     const guide=document.createElement('a');guide.href=housePath(meta.chapter===6?'intro':'inventory');
     guide.textContent=t('圣殿图册与清单 ↗','Temple guide and inventory ↗');guide.className='house-visit';chapterPicker.append(guide);
+    const palace=document.createElement('a');palace.href=housePath('palace');
+    palace.className='house-visit';palace.textContent=t('王宫与圣殿对读 ↗','Compare with the palace ↗');chapterPicker.append(palace);
   }
   drawVisualIndex();
   el('ref').textContent=sectionRange(passage());
@@ -419,6 +421,9 @@ function illustratedPassage(p){
   plates.forEach((group,index)=>{
     if(group.afterVerse!=null)placements.push([group.afterVerse,imageBlock(group,index)]);
   });
+  if(meta.chapter===7&&p.start===1&&typeof RoyalHouse!=='undefined'){
+    placements.push([12,RoyalHouse.compare(t,samuelHref)]);
+  }
   for(const [at,entry] of p.notes||[])placements.push([at,kingsNote(entry)]);
   if(p.person && !plates.some(group=>!group.compact && group.afterVerse===p.person.verse)){
     placements.push([p.person.verse,'<div class="anchor-links">'+personButton(p.person)+'</div>']);
@@ -796,6 +801,9 @@ document.addEventListener('click',e=>{
 });
 
 const ao=AtlasChinese, volumeId=meta.book+'.'+meta.chapter;
+const palaceEntries=[{"id":"forest","ch":7,"v":5,"title":["黎巴嫩林宫的光影","Light in the House of the Forest of Lebanon"],"ref":[2,5],"kind":"art","original":true},{"id":"porch","ch":7,"v":6,"title":["有柱子的廊子","The Hall of Pillars"],"ref":[6,6],"kind":"art","original":true},{"id":"judgment","ch":7,"v":7,"title":["审判的座位","The seat of judgment"],"ref":[7,7],"kind":"art","original":true},{"id":"court","ch":7,"v":12,"title":["廊后的院落","The courtyard beyond the hall"],"ref":[8,12],"kind":"art","original":true},{"id":"palace","ch":7,"v":12,"title":["圣殿与王宫","Temple and palace"],"ref":null,"kind":"diagram","original":false}];
+meta.visualIndex.push(...palaceEntries);
+meta.visualIndex.sort((a,b)=>a.ch-b.ch||a.v-b.v);
 let aoDoc=null,aoTicket=0;
 const choiceEl=document.getElementById('ao-select');
 const startEnglish=()=>{aoTicket++;location.hash=hashFor(parseHash()[0],'en');fromHistory()};

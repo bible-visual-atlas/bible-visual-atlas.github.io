@@ -30,6 +30,16 @@ function drawBookNavigation(){
       link.before(heading);
     }
   }
+  if(lang==='zh'){
+    const from=passage().start;
+    const section=headings.filter(([v])=>v<=from).at(-1);
+    if(section&&section[0]!==from){
+      const note=document.createElement('p');
+      note.className='section-continuation';note.style.cssText='font:500 1.05rem/1.6 var(--serif);margin:.75rem 0;color:#735222';
+      note.textContent=section[1]+(ao.choice?'（續）':'（续）');
+      el('verses').prepend(note);
+    }
+  }
   const turns=el('turns');
   if(!partIndex&&meta.chapter>1)turns.insertAdjacentHTML('afterbegin','<a class="previous" href="'+bookHref(meta.chapter-1,meta.chapter===2?19:meta.chapter===3?17:14)+'">'+t('← 上一章末段','← Previous chapter')+'</a>');
   if(partIndex===passages.length-1){
