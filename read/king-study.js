@@ -770,7 +770,7 @@ async function requestText(revision){
   draw();
   if(chapterError)return;
 
-  if(requested&&target===requestedVerse&&meta.visualIndex.some(x=>x.id===requested&&x.ch===meta.chapter&&x.v===target)){focusBookVisual(requested);return;}
+  if(requested&&target===requestedVerse&&meta.visualIndex.some(x=>x.id===requested&&x.ch===meta.chapter&&(x.v===target||(x.id==="cloak"&&target===31)||(x.id==="cities"&&target===17)))){focusBookVisual(requested);return;}
   if(old?.pos && old.v===target && (old.pos.startsWith('v') || old.pos.startsWith('painting-') || old.pos.startsWith('route-'))&&el(old.pos))restore(old);
   else if(!keep && target!==passage().start)verseTarget(target).scrollIntoView({block:'start'});
   if(target!==passage().start)el('v'+target)?.classList.add('marked');
@@ -801,7 +801,13 @@ document.addEventListener('click',e=>{
 });
 
 const ao=AtlasChinese, volumeId=meta.book+'.'+meta.chapter;
-const palaceEntries=[{"id":"forest","ch":7,"v":5,"title":["黎巴嫩林宫的光影","Light in the House of the Forest of Lebanon"],"ref":[2,5],"kind":"art","original":true},{"id":"porch","ch":7,"v":6,"title":["有柱子的廊子","The Hall of Pillars"],"ref":[6,6],"kind":"art","original":true},{"id":"judgment","ch":7,"v":7,"title":["审判的座位","The seat of judgment"],"ref":[7,7],"kind":"art","original":true},{"id":"court","ch":7,"v":12,"title":["廊后的院落","The courtyard beyond the hall"],"ref":[8,12],"kind":"art","original":true},{"id":"palace","ch":7,"v":12,"title":["圣殿与王宫","Temple and palace"],"ref":null,"kind":"diagram","original":false}];
+const palaceEntries=[{"id":"forest","ch":7,"v":5,"title":["黎巴嫩林宫的光影","Light in the House of the Forest of Lebanon"],"ref":[2,5],"kind":"art","original":true},{"id":"porch","ch":7,"v":6,"title":["有柱子的廊子","The Hall of Pillars"],"ref":[6,6],"kind":"art","original":true},{"id":"judgment","ch":7,"v":7,"title":["审判的座位","The seat of judgment"],"ref":[7,7],"kind":"art","original":true},{"id":"court","ch":7,"v":12,"title":["宫室与大院的墙","Dwellings and the great court wall"],"ref":[8,12],"kind":"art","original":true},{"id":"palace","ch":7,"v":12,"title":["圣殿与王宫","Temple and palace"],"ref":null,"kind":"diagram","original":false}];
+// The passage a picture illustrates can end before the reading pause.
+for(const item of meta.visualIndex){
+  if(item.id==='cities'){item.v=19;item.ref=[15,17]}
+  if(item.id==='cloak')item.v=32;
+}
+if(!meta.visualIndex.some(x=>x.id==='shechem-egypt'))meta.visualIndex.push({"id":"shechem-egypt","ch":12,"title":["示剑的集会与埃及的消息","An assembly at Shechem, news in Egypt"],"v":2,"ref":[1,2],"kind":"map","original":false});
 meta.visualIndex.push(...palaceEntries);
 meta.visualIndex.sort((a,b)=>a.ch-b.ch||a.v-b.v);
 let aoDoc=null,aoTicket=0;

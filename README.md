@@ -9,7 +9,7 @@
 | [简体（神版）](https://bible-visual-atlas.github.io/read/?zh=cmn_cu1#GEN/1/1/zh) | `cmn_cu1` | [简体神版 · CUNPSS-神](https://www.bible.com/zh-CN/versions/48) |
 | [繁體（上帝版）](https://bible-visual-atlas.github.io/read/?zh=cmn_cuv#GEN/1/1/zh) | `cmn_cuv` | [繁體上帝版 · CUNP-上帝](https://www.bible.com/zh-TW/versions/414) |
 
-「神」与「上帝」沿用两份底本各自的译名。已分别对照 163 章，涵盖全部 82 个图谱导读章及专名、字形等抽查章节。已查证的缺字和异文见章内校对记录。平行经文的跳转索引取自 eBible，校对以对应的香港圣经公会版本为准。
+「神」与「上帝」沿用两份底本各自的译名。已分别对照 188 章，涵盖全部 107 个图谱导读章及专名、字形等抽查章节。已查证的缺字和异文见章内校对记录。平行经文的跳转索引取自 eBible，校对以对应的香港圣经公会版本为准。
 
 HelloAO 的[译本目录](https://bible.helloao.org/api/available_translations.json)将上述两份电子文本列为公有领域。来源记录见 eBible 的[简体版](https://ebible.org/Scriptures/details.php?id=cmn-cu89s)与[繁體版](https://ebible.org/Scriptures/details.php?id=cmn-cu89t)。香港圣经公会两版仅用于对照与外链，版权归原权利人所有。
 

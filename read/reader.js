@@ -20,8 +20,8 @@ function render() {
   const zh = lang === 'zh';
   const text = (chinese, english) => zh ? chinese : english;
   ++aoRev; ++readingRevision;
-  if(['1SA','2SA','1KI'].includes(book.id)){
-    const study=new URL(({'1SA':'1samuel','2SA':'2samuel','1KI':'1kings'}[book.id])+chapter+'.html',location.href);
+  if(['1SA','2SA','1KI','2KI'].includes(book.id)){
+    const study=new URL(({'1SA':'1samuel','2SA':'2samuel','1KI':'1kings','2KI':'2kings'}[book.id])+chapter+'.html',location.href);
     if(lang==='zh' && new URLSearchParams(location.search).has('zh'))study.searchParams.set('zh',AtlasChinese.choice?'cmn_cuv':'cmn_cu1');
     study.hash=fragment(book.id,chapter,verse,lang);
     if(lang==='en' && typeof AtlasText!=='undefined')study.searchParams.set('edition',AtlasText.selected);
@@ -74,6 +74,11 @@ function render() {
   if(kings){
     kings.href=fragment('1KI',1,1,lang);
     kings.textContent=text('列王纪上 · 全卷22章','1 Kings · All 22 chapters');
+  }
+  const lower=get('lower');
+  if(lower){
+    lower.href=fragment('2KI',1,1,lang);
+    lower.textContent=text('列王纪下 · 全卷25章','2 Kings · All 25 chapters');
   }
   const sample=get('sample');
   sample.href=fragment('JHN',20,1,lang);

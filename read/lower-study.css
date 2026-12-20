@@ -1,0 +1,37 @@
+.king-plan,.king-note{margin:2rem auto;padding:clamp(14px,3.2vw,28px);border:1px solid #d9ccb4;background:#fbf8ef;color:#213946;border-radius:5px;scroll-margin-top:calc(var(--atlas-nav-height,70px) + 22px)}
+.king-note h3,.king-plan h3{font:600 clamp(1.2rem,2vw,1.5rem)/1.45 Georgia,"Songti SC",serif;margin:.45rem 0 1rem}
+.king-note>div,.plan-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.king-note a{flex:1 1 145px;padding:.65rem 0 0;text-decoration:none;border-top:2px solid #c8af7f;font:1rem/1.65 var(--sans);color:#314750}
+.king-note a:hover strong{text-decoration:underline}
+.king-note a strong{display:block;color:#835c24;margin-bottom:.25rem}
+.king-plan svg{width:100%;display:block;margin:0 auto .7rem;max-width:580px;font:500 24px Georgia,"Songti SC",serif;fill:#183747;text-anchor:middle}
+.king-plan svg g{cursor:pointer}
+.king-plan svg g rect{fill:#efe7d1;stroke:#86632d;stroke-width:3}
+.king-plan svg .is-current rect{fill:#1c414a}
+.king-plan svg .is-current text{fill:#fff1cf}
+.king-plan svg g text{font-size:31px}
+.plan-buttons{gap:5px}
+.plan-buttons button{flex:auto;min-height:42px;padding:5px;background:#fffdf9;border:1px solid #c7b895;border-radius:3px;color:#244354;cursor:pointer;font:500 .95rem/1.35 var(--sans)}
+.plan-buttons [aria-pressed=true]{background:#1c414a;color:#fff}
+.king-plan section p{font:1rem/1.75 var(--sans);margin:.9rem 0 .35rem}
+.king-plan .plan-caption{font:.85rem/1.65 var(--sans);color:#605a4f;border-top:1px solid #ded2b7;padding-top:.7rem;margin:.9rem 0 0}
+.king-plan section[hidden]{display:none}
+.king-years table{width:100%;border-collapse:collapse;font:1rem/1.4 var(--sans);text-align:left;font-variant-numeric:tabular-nums}
+.king-years :is(th,td){padding:.52rem .25rem;border-bottom:1px solid #ded2b7}
+.king-years thead{background:#1c414a;color:#fff;font-size:.92rem}
+.king-years tr>*:first-child{padding-left:.65rem}
+.king-years tr>*:last-child{text-align:right;padding-right:.65rem}
+.king-years a{display:inline-block;color:#7b5522;text-decoration:underline;text-underline-offset:3px;padding:.32rem 0}
+.king-years tbody tr:hover{background:#f0e5cf}
+#parts .ki-carry{color:#847251;font-style:italic;font-weight:400;font-size:.92em}
+@media (max-width:380px){
+ #atlas-header .atlas-links{justify-content:space-between;gap:0 5px}
+ #atlas-header .atlas-links a{font-size:clamp(11px,3.15vw,12px)}
+}
+.trace .tracelist{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:1em 0}
+.trace .tracelist button{flex:1 1 100px;min-height:44px;border:1px solid #cbbb9b;background:transparent;color:#223e49;border-radius:3px;padding:9px 11px;font:500 15px/1.5 var(--sans);cursor:pointer}
+.trace .tracelist button[aria-pressed=true]{background:#1c3743;color:#f8edcf;border-color:#1c3743}
+.trace .trace-row{padding:.8em 1em;border-left:3px solid #c59b5c;background:#f3ede0}
+.trace [hidden]{display:none!important}.trace .trace-row p{margin:.4em 0;font-size:1rem;line-height:1.7}
+.trace a,.compass-link{font:500 .95rem/1.55 var(--sans);color:#7b521c;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:.6em 0}
+.trace button:focus-visible{outline:3px solid #b28243;outline-offset:2px}
